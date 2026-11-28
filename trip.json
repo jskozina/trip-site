@@ -117,7 +117,8 @@
           "lng": 135.5054844,
           "image": "https://images.unsplash.com/photo-1720529409192-587a1ef766b2?q=80&w=1600&auto=format&fit=crop",
           "body": "Hammer a genuine vintage coin into a handmade ring while you wait, in Shinsekai.",
-          "status": "idea"
+          "status": "shortlist",
+          "date": "2026-12-05"
         },
         {
           "id": "osaka-dotonbori",
@@ -164,7 +165,8 @@
           "lat": 34.6516013,
           "lng": 135.5059562,
           "image": "https://images.unsplash.com/photo-1741514229718-0a7d92098bdd?q=80&w=1600&auto=format&fit=crop",
-          "status": "idea"
+          "status": "shortlist",
+          "date": "2026-12-05"
         },
         {
           "id": "osaka-katsuoji",
@@ -356,7 +358,8 @@
           "priceAud": 13,
           "image": "https://images.unsplash.com/photo-1776608721705-3a529722aea5?q=80&w=1600&auto=format&fit=crop",
           "body": "About 45 minutes from Kyoto by train. Deer roam Nara Park and will nudge for food. Price is the return JR fare, paid with an IC card on the day.",
-          "status": "idea"
+          "status": "shortlist",
+          "date": "2026-12-08"
         },
         {
           "id": "kyoto-rennosuke",
@@ -406,7 +409,8 @@
           "lng": 135.7791876,
           "image": "https://images.unsplash.com/photo-1746335825227-a8ad7b6f9a38?q=80&w=1600&auto=format&fit=crop",
           "body": "Thousands of vermilion torii gates climbing the mountain - free entry, open 24 hours.",
-          "status": "idea"
+          "status": "shortlist",
+          "date": "2026-12-07"
         },
         {
           "id": "kyoto-glanta",
@@ -446,7 +450,8 @@
           "lng": 135.7824263,
           "image": "https://images.unsplash.com/photo-1754672519581-6cc77e8a3a00?q=80&w=1600&auto=format&fit=crop",
           "body": "Vermilion shrine with one of Japan's largest torii gates and a strolling garden behind it.",
-          "status": "idea"
+          "status": "shortlist",
+          "date": "2026-12-06"
         },
         {
           "id": "kyoto-blue-bottle",
@@ -465,7 +470,8 @@
           "lng": 135.7944841,
           "image": "https://images.unsplash.com/photo-1753544998359-ebb32c65ae47?q=80&w=1600&auto=format&fit=crop",
           "body": "Zen temple with a brick Meiji-era aqueduct running through the grounds.",
-          "status": "idea"
+          "status": "shortlist",
+          "date": "2026-12-06"
         },
         {
           "id": "kyoto-philosophers-path",
@@ -475,7 +481,8 @@
           "lng": 135.7942948,
           "image": "https://images.unsplash.com/photo-1757829316010-029a3476512a?q=80&w=1600&auto=format&fit=crop",
           "body": "Canal-side walking path between Ginkaku-ji and Nanzen-ji, named for a philosophy professor who walked it daily.",
-          "status": "idea"
+          "status": "shortlist",
+          "date": "2026-12-06"
         },
         {
           "id": "kyoto-flow-nosy-coffee",
@@ -515,7 +522,8 @@
           "lng": 135.777245,
           "image": "https://images.unsplash.com/photo-1759200263591-3e5394f4b4ff?q=80&w=1600&auto=format&fit=crop",
           "body": "Kyoto's geisha district - best explored early evening.",
-          "status": "idea"
+          "status": "shortlist",
+          "date": "2026-12-06"
         },
         {
           "id": "kyoto-gion-duck-rice",
@@ -546,7 +554,8 @@
           "lng": 135.666773,
           "image": "https://images.unsplash.com/photo-1707082233672-bef67a7a2e21?q=80&w=1600&auto=format&fit=crop",
           "body": "Bamboo grove and the Togetsukyo Bridge over the Katsura River.",
-          "status": "idea"
+          "status": "shortlist",
+          "date": "2026-12-07"
         },
         {
           "id": "nara-todaiji",
@@ -556,7 +565,8 @@
           "lng": 135.8398158,
           "image": "https://images.unsplash.com/photo-1578639755533-2c52ba911914?q=80&w=1600&auto=format&fit=crop",
           "body": "Houses the Great Buddha, one of the largest bronze statues in the world.",
-          "status": "idea"
+          "status": "shortlist",
+          "date": "2026-12-08"
         },
         {
           "id": "nara-nakatanidou",
@@ -799,6 +809,14 @@
           "image": "https://images.unsplash.com/photo-1695061710237-5f7a76ef37b7?q=80&w=1600&auto=format&fit=crop",
           "body": "No public transport, need a taxi to get there.",
           "status": "idea"
+        },
+        {
+          "id": "takayama-old-town",
+          "title": "Takayama old town (Sanmachi Suji)",
+          "category": "See",
+          "date": "2026-12-09",
+          "body": "Old merchant streets and sake breweries, an easy walk from the bus centre. You arrive around 12:15, so this is the afternoon.",
+          "status": "shortlist"
         }
       ]
     },
@@ -864,7 +882,16 @@
           "status": "booked"
         }
       ],
-      "spots": []
+      "spots": [
+        {
+          "id": "kanazawa-higashi-chaya",
+          "title": "Higashi Chaya district",
+          "category": "See",
+          "date": "2026-12-10",
+          "body": "Old tea-house streets, best after the 16:35 arrival for dinner. Omicho Market and Kenroku-en will probably be closed by then.",
+          "status": "shortlist"
+        }
+      ]
     },
     {
       "id": "kanazawa-nagano",
@@ -1134,17 +1161,6 @@
       ],
       "spots": [
         {
-          "id": "fuji-day-trip",
-          "title": "Mount Fuji",
-          "category": "Day trip",
-          "lat": 35.517,
-          "lng": 138.7677,
-          "priceAud": 41,
-          "image": "https://images.unsplash.com/photo-1752395480128-8c15c9364a03?q=80&w=1600&auto=format&fit=crop",
-          "body": "About 2 hours from Tokyo to Kawaguchiko by direct bus. Price is the return bus fare. Often cloud-covered, mornings give the best chance of a clear view.",
-          "status": "idea"
-        },
-        {
           "id": "tokyo-amamdacotan",
           "title": "Amam Dacotan",
           "category": "Eat",
@@ -1162,7 +1178,8 @@
           "lng": 139.7879645,
           "image": "https://images.unsplash.com/photo-1659512087057-7c4ce619307e?q=80&w=1600&auto=format&fit=crop",
           "body": "Kitchenware and restaurant-supply street, walkable from Asakusa.",
-          "status": "idea"
+          "status": "shortlist",
+          "date": "2026-12-13"
         },
         {
           "id": "tokyo-kotaro",
@@ -1212,7 +1229,8 @@
           "lng": 139.7897739,
           "image": "https://images.unsplash.com/photo-1748334455032-1fbc62295ead?q=80&w=1600&auto=format&fit=crop",
           "body": "Immersive digital art museum - check which location (Planets or Borderless) before booking.",
-          "status": "idea"
+          "status": "shortlist",
+          "date": "2026-12-13"
         },
         {
           "id": "tokyo-innsyoutei",
@@ -1235,6 +1253,29 @@
           "image": "https://www.isehiro.co.jp/images/honten_img001.jpg",
           "body": "Yakitori restaurant open for over a century, more casual than Innsyoutei. The website is Japanese only.",
           "status": "idea"
+        },
+        {
+          "id": "tokyo-asakusa",
+          "title": "Asakusa and Senso-ji",
+          "category": "See",
+          "date": "2026-12-13",
+          "status": "shortlist"
+        },
+        {
+          "id": "tokyo-takao",
+          "title": "Mt Takao",
+          "category": "Day trip",
+          "date": "2026-12-14",
+          "body": "Keio Line limited express from Shinjuku to Takaosanguchi, about 50 minutes. Cable car up, then Trail 1 past Yakuoin Temple to the 599 m summit, with Fuji views on a clear day. Start early, sunset is around 16:30.",
+          "status": "shortlist"
+        },
+        {
+          "id": "tokyo-takao-onsen",
+          "title": "Keio Takaosan Onsen Gokurakuyu",
+          "category": "Do",
+          "date": "2026-12-14",
+          "body": "Onsen next to Takaosanguchi Station, open 8:00 to 22:30 with last entry 21:45, and towels can be rented. Sources disagree on tattoos, so check the policy first if it applies. It's an easy soak after the hike before heading back to Shinjuku.",
+          "status": "shortlist"
         }
       ]
     },
