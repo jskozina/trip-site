@@ -1244,20 +1244,27 @@
           "status": "idea"
         },
         {
-          "id": "tokyo-fuji-hakkei-no-yu",
-          "title": "Fuji Hakkei no Yu",
+          "id": "tokyo-konohana-no-yu",
+          "title": "Konohana no Yu, Gotemba",
           "category": "Do",
           "date": "2026-12-13",
-          "body": "Day-use onsen near Gotemba with open-air baths facing Fuji. About 1h45 from Shinjuku by bus or Romancecar, then a free shuttle from Gotemba Station (it doesn't run on Mondays). Choose between this and Kirakubo on Saturday night from the forecast.",
+          "body": "Day-use onsen inside Gotemba Premium Outlets, with two open-air baths facing Fuji. Open 10:30 to 22:00, last entry 21:00, and no phones or cameras in the baths. Highway bus from Shinjuku is about 1h45 each way.",
           "status": "shortlist"
         },
         {
-          "id": "tokyo-kirakubo",
-          "title": "Kirakubo (Tokinosumika)",
-          "category": "Do",
-          "date": "2026-12-13",
-          "body": "Large day-use onsen near Gotemba with seven kinds of bath, including a carbonated bath and saunas, and Fuji views from the open-air bath on clear days. A free shuttle runs from Gotemba and Mishima stations, no booking needed.",
+          "id": "tokyo-ueno-park",
+          "title": "Ueno Park",
+          "category": "See",
+          "date": "2026-12-14",
+          "body": "The museums and zoo are closed on Mondays, but the park, Shinobazu Pond and Ameyoko market are open. Easiest if the campus visit is at Yushima, which is close by.",
           "status": "shortlist"
+        },
+        {
+          "id": "tokyo-yoyogi-meiji",
+          "title": "Yoyogi Park and Meiji Jingu",
+          "category": "See",
+          "body": "Big green walk through the park to the shrine, open every day. A good swap for Ueno if the campus is elsewhere.",
+          "status": "idea"
         },
         {
           "id": "tokyo-science-tokyo",
