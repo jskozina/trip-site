@@ -1262,10 +1262,17 @@
           "status": "shortlist"
         },
         {
+          "id": "tokyo-science-tokyo",
+          "title": "Science Tokyo campus tour and lunch",
+          "category": "Do",
+          "date": "2026-12-14",
+          "body": "Campus tour and lunch with some of the staff there, on the invitation of a contact. Campus and meeting time still to confirm.",
+          "status": "booked"
+        },
+        {
           "id": "tokyo-takao",
           "title": "Mt Takao",
           "category": "Day trip",
-          "date": "2026-12-14",
           "body": "Keio Line limited express from Shinjuku to Takaosanguchi, about 50 minutes. Cable car up, then Trail 1 past Yakuoin Temple to the 599 m summit, with Fuji views on a clear day. Start early, sunset is around 16:30.",
           "status": "shortlist"
         },
@@ -1273,7 +1280,6 @@
           "id": "tokyo-takao-onsen",
           "title": "Keio Takaosan Onsen Gokurakuyu",
           "category": "Do",
-          "date": "2026-12-14",
           "body": "Onsen next to Takaosanguchi Station, open 8:00 to 22:30 with last entry 21:45, and towels can be rented. Sources disagree on tattoos, so check the policy first if it applies. It's an easy soak after the hike before heading back to Shinjuku.",
           "status": "shortlist"
         }
