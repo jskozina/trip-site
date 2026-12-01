@@ -1178,8 +1178,7 @@
           "lng": 139.7879645,
           "image": "https://images.unsplash.com/photo-1659512087057-7c4ce619307e?q=80&w=1600&auto=format&fit=crop",
           "body": "Kitchenware and restaurant-supply street, walkable from Asakusa.",
-          "status": "shortlist",
-          "date": "2026-12-14"
+          "status": "shortlist"
         },
         {
           "id": "tokyo-kotaro",
@@ -1255,23 +1254,23 @@
           "id": "tokyo-ueno-park",
           "title": "Ueno Park",
           "category": "See",
-          "date": "2026-12-14",
-          "body": "The museums and zoo are closed on Mondays, but the park, Shinobazu Pond and Ameyoko market are open. Easiest if the campus visit is at Yushima, which is close by.",
-          "status": "shortlist"
+          "body": "The museums and zoo are closed on Mondays, but the park, Shinobazu Pond and Ameyoko market are open. Too far from Ookayama for the Monday visit, so a spare option only.",
+          "status": "idea"
         },
         {
           "id": "tokyo-yoyogi-meiji",
           "title": "Yoyogi Park and Meiji Jingu",
           "category": "See",
-          "body": "Big green walk through the park to the shrine, open every day. A good swap for Ueno if the campus is elsewhere.",
-          "status": "idea"
+          "date": "2026-12-14",
+          "body": "Big green walk through the park to the shrine, open every day. A morning here fits before the noon meeting: Harajuku is a few minutes from Okubo, and Meguro is on the way to Ookayama.",
+          "status": "shortlist"
         },
         {
           "id": "tokyo-science-tokyo",
           "title": "Science Tokyo campus tour and lunch",
           "category": "Do",
           "date": "2026-12-14",
-          "body": "Campus tour and lunch with some of the staff there, on the invitation of a contact. Campus and meeting time still to confirm.",
+          "body": "Campus tour and lunch with some of the staff there, on the invitation of a contact. Meet at Ookayama Station at 12 noon, just outside the ticket gates; the campus is across the street. From Okubo it is Yamanote to Meguro, then the Tokyu Meguro line, about 35 minutes.",
           "status": "booked"
         },
         {
