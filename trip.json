@@ -1179,7 +1179,7 @@
           "image": "https://images.unsplash.com/photo-1659512087057-7c4ce619307e?q=80&w=1600&auto=format&fit=crop",
           "body": "Kitchenware and restaurant-supply street, walkable from Asakusa.",
           "status": "shortlist",
-          "date": "2026-12-13"
+          "date": "2026-12-14"
         },
         {
           "id": "tokyo-kotaro",
@@ -1222,17 +1222,6 @@
           "status": "idea"
         },
         {
-          "id": "tokyo-teamlab",
-          "title": "teamLab",
-          "category": "See",
-          "lat": 35.6491207,
-          "lng": 139.7897739,
-          "image": "https://images.unsplash.com/photo-1748334455032-1fbc62295ead?q=80&w=1600&auto=format&fit=crop",
-          "body": "Immersive digital art museum - check which location (Planets or Borderless) before booking.",
-          "status": "shortlist",
-          "date": "2026-12-13"
-        },
-        {
           "id": "tokyo-innsyoutei",
           "title": "Innsyoutei",
           "category": "Eat",
@@ -1255,10 +1244,19 @@
           "status": "idea"
         },
         {
-          "id": "tokyo-asakusa",
-          "title": "Asakusa and Senso-ji",
-          "category": "See",
+          "id": "tokyo-fuji-hakkei-no-yu",
+          "title": "Fuji Hakkei no Yu",
+          "category": "Do",
           "date": "2026-12-13",
+          "body": "Day-use onsen near Gotemba with open-air baths facing Fuji. About 1h45 from Shinjuku by bus or Romancecar, then a free shuttle from Gotemba Station (it doesn't run on Mondays). Choose between this and Kirakubo on Saturday night from the forecast.",
+          "status": "shortlist"
+        },
+        {
+          "id": "tokyo-kirakubo",
+          "title": "Kirakubo (Tokinosumika)",
+          "category": "Do",
+          "date": "2026-12-13",
+          "body": "Large day-use onsen near Gotemba with seven kinds of bath, including a carbonated bath and saunas, and Fuji views from the open-air bath on clear days. A free shuttle runs from Gotemba and Mishima stations, no booking needed.",
           "status": "shortlist"
         },
         {
