@@ -593,10 +593,6 @@ footer{
     </div>
     <div class="summary" id="summary"></div>
   </header>
-  <section class="buy" id="buyWrap" hidden>
-    <p class="section-label">Still to buy</p>
-    <div class="buy-list" id="buyList"></div>
-  </section>
   <section class="calendar" id="calendarWrap" hidden>
     <p class="section-label">Calendar</p>
     <p class="cal-hint">Tap a day for the stay and travel details.</p>
@@ -1330,26 +1326,9 @@ function render(data){
       <span class="lbl">${esc(c.title)}</span>
     </a>`).join('');
 
-  const spotBuys = cities.flatMap(c => (c.spots||[]).filter(s => s.buyAhead && s.status !== 'booked').map(s => ({...s, mode:'Day trip', _city:c.title, _spot:true})));
-  const toBuy = legs.filter(needsPurchase).concat(spotBuys);
   $('summary').innerHTML = `
     <div>Cities<b>${cities.length}</b></div>
-    <div>Nights<b>${totalNights}</b></div>
-    ${toBuy.length ? `<div>To buy<b style="color:var(--buy)">${toBuy.length}</b></div>` : ''}`;
-
-  if(toBuy.length){
-    $('buyWrap').hidden = false;
-    $('buyList').innerHTML = toBuy.map(l => {
-      const price = l.priceAud ? money(l.priceAud) + ((l.mode||'').toLowerCase()==='flight' ? ' pp' : '') : '';
-      const sub = [l.mode, l.bookVia ? 'via ' + l.bookVia : ''].filter(Boolean).join(' · ');
-      return `<a class="buy-item" href="#${l._spot ? 'item-' + esc(l.id) : 'leg-' + esc(ANCHOR_MAP[l.id] || l.id)}">
-        <span class="bi-d">${l._spot ? (l.date ? esc(dayDate(l.date)) : 'Pick a day') : esc(dayDate(l.start))}</span>
-        <p class="bi-t">${esc(l.title)}</p>
-        ${price ? `<span class="bi-p">est. ${price}</span>` : ''}
-        <p class="bi-s">${esc(sub)}</p>
-      </a>`;
-    }).join('');
-  }
+    <div>Nights<b>${totalNights}</b></div>`;
 
   // now-mode
   const today = new Date(); today.setHours(0,0,0,0);
