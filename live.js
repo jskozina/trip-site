@@ -91,7 +91,7 @@
     const n = S.next[0]; if (!n) return '';
     const when = C.fmtDelta(n.at - now());
     const at = `${dayLabel(n.at, n.tz)}${n.time ? ' · ' + n.time : ''}`;
-    return `<div class="nc-sep"></div><div class="nc-next"><span style="font:10px var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:3px">Next up · in ${esc(when)}</span><b>${esc(n.title)}</b><br><span style="color:var(--muted)">${esc(at)}</span></div>`;
+    return `<div class="nc-sep"></div><div class="nc-next"><span class="lb2">Next up · in ${esc(when)}</span><b>${esc(n.title)}</b><br><span style="color:var(--muted)">${esc(at)}</span></div>`;
   }
   function dayBlock(st) {
     const td = tripDay(st); if (!td) return '';
@@ -135,7 +135,7 @@
       place = 'Home';
       body = `<div class="now-grid">${clk(st.tz)}${wxBlock(st)}</div>`;
     }
-    return `<button class="now-handle" aria-label="Show or hide details" id="nowHandle"></button>${pill}<h2 class="now-place">${place}</h2>${body}`;
+    return `${pill}<h2 class="now-place">${place}</h2>${body}`;
   }
 
   function updateCard(full) {
@@ -151,10 +151,8 @@
   function buildMap() {
     const L = window.L; if (!L) return;
     const map = S.map = L.map('heroMap', { zoomControl: false, scrollWheelZoom: false, zoomSnap: 0.25 });
-    L.control.zoom({ position: 'topright' }).addTo(map);
-    const esri = (svc, extra) => L.tileLayer(`https://server.arcgisonline.com/ArcGIS/rest/services/${svc}/MapServer/tile/{z}/{y}/{x}`, Object.assign({ attribution: 'Tiles &copy; Esri', maxZoom: 18 }, extra || {}));
-    S.base = { street: esri('World_Street_Map'), sat: L.layerGroup([esri('World_Imagery'), esri('Reference/World_Boundaries_and_Places', { maxZoom: 18, opacity: .95 })]) };
-    S.base.street.addTo(map); S.baseOn = 'street';
+    L.control.zoom({ position: 'topleft' }).addTo(map);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', { attribution: 'Tiles &copy; Esri', maxZoom: 18 }).addTo(map);
     S.layers = { route: L.layerGroup().addTo(map), pins: L.layerGroup().addTo(map), photos: L.layerGroup().addTo(map) };
     S.me = L.marker([0, 0], { zIndexOffset: 1000, keyboard: false }).addTo(map);
     S.model.cities.forEach((c, i) => {
@@ -199,15 +197,9 @@
     document.querySelectorAll('.pin').forEach(p => p.classList.toggle('here', st.kind === 'city' && p.dataset.pin === st.leg.id));
   }
 
-  function offsetCenter(ll, zoom) {
-    const map = S.map, card = $('#nowCard');
-    const p = map.project(ll, zoom);
-    if (innerWidth <= 680) { const h = card && !card.classList.contains('min') ? Math.min(card.offsetHeight, innerHeight * .5) : 128; return map.unproject(p.add([0, h / 2 - 10]), zoom); }
-    return map.unproject(p.subtract([Math.min(420, innerWidth * .35) / 2, 0]), zoom);
-  }
   function flyTo(ll, zoom, animate) {
     const map = S.map; if (!map) return;
-    const c = offsetCenter(window.L.latLng(ll), zoom);
+    const c = window.L.latLng(ll);
     if (animate === false) map.setView(c, zoom, { animate: false }); else map.flyTo(c, zoom, { duration: 1.6 });
   }
   function focusNow(animate) {
@@ -224,7 +216,7 @@
     const L = window.L, pts = [];
     S.model.cities.forEach(c => pts.push([c.leg.lat, c.leg.lng]));
     S.model.moves.forEach(m => { if (C.isFlight(m.t) && m.from && m.to) pts.push([m.from.lat, m.from.lng], [m.to.lat, m.to.lng]); });
-    S.map.flyToBounds(L.latLngBounds(pts), { duration: 1.6, paddingTopLeft: [30, 70], paddingBottomRight: [30, innerWidth <= 680 ? 180 : 40] });
+    S.map.flyToBounds(L.latLngBounds(pts), { duration: 1.6, padding: [30, 30] });
     setToggle('trip');
   }
   function focusCity(id, scroll) {
@@ -232,25 +224,15 @@
     flyTo([c.leg.lat, c.leg.lng], 11.5); setToggle('');
     if (scroll) $('#hero').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
-  function setToggle(k) { document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('on', b.dataset.view === k)); }
+  function setToggle(k) { S.view = k; const b = $('#viewToggle'); if (b) b.textContent = k === 'trip' ? 'Zoom to now' : 'Whole trip'; }
 
   /* ---------- sections ---------- */
   function buildHero() {
-    const trip = S.model.trip;
-    const hero = document.createElement('section');
-    hero.className = 'hero'; hero.id = 'hero';
-    hero.innerHTML = `<div id="heroMap" aria-label="Map showing where the trip is right now"></div>
-      <div class="hero-top">
-        <span class="chip title">${esc(trip.title || '')} <small>${esc(trip.depart ? dRange(trip.depart, trip.return) : '')}</small></span>
-        <span class="hero-btns">
-          <button class="chip on" data-view="now" type="button">Now</button>
-          <button class="chip" data-view="trip" type="button">Whole trip</button>
-          <button class="chip" id="satToggle" type="button" aria-pressed="false">Satellite</button>
-          <button class="chip on" id="phToggle" type="button" aria-pressed="true">Photos</button>
-        </span>
-      </div>
-      <div class="now-card" id="nowCard" aria-live="polite"></div>`;
-    return hero;
+    const sec = document.createElement('section');
+    sec.className = 'nowsec'; sec.id = 'hero';
+    sec.innerHTML = `<div class="label-row"><p class="section-label">Now</p><button class="lnk" id="viewToggle" type="button">Whole trip</button></div>
+      <div class="now-layout"><div id="heroMap" aria-label="Map showing where the trip is right now"></div><div class="now-card" id="nowCard" aria-live="polite"></div></div>`;
+    return sec;
   }
 
   function cityStripHtml() {
@@ -276,7 +258,7 @@
         <div class="bd"><div class="clk"><span data-clk="${esc(c.tz)}">${esc(clock(t, c.tz))}</span><small>${esc(tzAbbr(t, c.tz))}</small></div>
         <div class="dates">${esc(dRange(l.start, l.end))}</div>${wx}</div></button>`;
     }).join('');
-    return `<h2>Places</h2><p class="sub">Local time and weather in each stop.</p><div class="city-strip">${cards}</div>`;
+    return `<p class="section-label">Places</p><p class="lhint">Local time and weather in each stop.</p><div class="city-strip">${cards}</div>`;
   }
 
   const airlineCode = (data, flightNo) => {
@@ -302,7 +284,7 @@
         <div class="fl-times"><div class="t">${esc(depT)}<small>${esc(fromLbl)}</small></div><div class="fl-mid">${ico('plane')}</div><div class="t r">${esc(arrT)}<small>${esc(toLbl)}</small></div></div>
         ${status}<div class="fl-links"><a href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener">Google status</a>${fr ? `<a href="${fr}" target="_blank" rel="noopener">Flightradar24</a>` : ''}</div></article>`;
     }).join('');
-    return `<h2>Flights</h2><p class="sub">Times are local to each airport. Tap through for live gates and delays.</p><div class="fl-list">${cards}</div>`;
+    return `<p class="section-label">Flights</p><p class="lhint">Times are local to each airport. Tap through for live gates and delays.</p><div class="fl-list">${cards}</div>`;
   }
 
   function localLabel(p) {
@@ -314,11 +296,11 @@
     const photos = S.photos.slice().sort(byNewest);
     let owner = '';
     try { if (localStorage.getItem('trip-post-token')) owner = '<a href="/post">Post a photo</a>'; } catch (e) {}
-    if (!photos.length) return `<div class="sec-head"><h2>Journal</h2>${owner}</div><p class="sub">Photos from the road land here as they are posted.</p><div class="empty">Nothing posted yet. Check back once the trip is under way.</div>`;
+    if (!photos.length) return `<div class="label-row"><p class="section-label">Journal</p>${owner ? owner.replace('<a ', '<a class="lnk" ') : ''}</div><p class="lhint">Photos from the road land here as they are posted.</p><div class="empty">Nothing posted yet. Check back once the trip is under way.</div>`;
     const places = {}; photos.forEach(p => { if (p.place) places[p.place] = 1; });
     const chips = ['All'].concat(Object.keys(places)).map(k => { const v = k === 'All' ? 'all' : k; return `<button type="button" class="${S.filter === v ? 'on' : ''}" data-filter="${esc(v)}">${esc(k)}</button>`; }).join('');
     const grid = photos.filter(p => S.filter === 'all' || p.place === S.filter).map(p => `<button class="ph-card" type="button" data-photo="${esc(p.id)}"><img src="/api/photo?id=${esc(p.id)}&size=thumb" alt="${esc(p.caption || p.place || 'Trip photo')}" loading="lazy"><span class="ph-cap">${esc(p.caption || '')}<small>${esc([p.place, localLabel(p)].filter(Boolean).join(' · '))}</small></span></button>`).join('');
-    return `<div class="sec-head"><h2>Journal</h2>${owner}</div><p class="sub">${photos.length} photo${photos.length === 1 ? '' : 's'} so far, newest first.</p><div class="filters">${chips}</div><div class="jr">${grid}</div>`;
+    return `<div class="label-row"><p class="section-label">Journal</p>${owner ? owner.replace('<a ', '<a class="lnk" ') : ''}</div><p class="lhint">${photos.length} photo${photos.length === 1 ? '' : 's'} so far, newest first.</p><div class="filters">${chips}</div><div class="jr">${grid}</div>`;
   }
   function photoMarkers() {
     const L = window.L; if (!S.layers) return; S.layers.photos.clearLayers();
@@ -364,19 +346,17 @@
     if (!S.model.cities.length) return;
     refreshState();
     document.body.classList.add('live-on');
-    const wrap = $('.wrap');
-    const mk = (id, html) => { const s = document.createElement('section'); s.className = 'live-section'; s.id = id; s.innerHTML = html; return s; };
-    [buildHero(), mk('cities', cityStripHtml()), mk('flightsLive', flightsHtml()), mk('journal', journalHtml())].forEach(n => document.body.insertBefore(n, wrap));
-    const hide = document.createElement('style'); hide.textContent = '.live-on #mapWrap{display:none!important}'; document.head.appendChild(hide);
+    const mk = (id, html) => { const x = document.createElement('section'); x.className = 'live-block'; x.id = id; x.innerHTML = html; return x; };
+    const head = $('.masthead'), legsEl = $('#timeline');
+    head.after(buildHero());
+    [mk('cities', cityStripHtml()), mk('flightsLive', flightsHtml()), mk('journal', journalHtml())].forEach(n => legsEl.before(n));
+    const hide = document.createElement('style'); hide.textContent = ''; document.head.appendChild(hide);
     updateCard(true);
     buildMap();
 
     document.addEventListener('click', e => {
-      const v = e.target.closest('[data-view]'); if (v) { v.dataset.view === 'now' ? focusNow(true) : focusTrip(); return; }
-      if (e.target.closest('#satToggle')) { const b = $('#satToggle'), sat = S.baseOn === 'street'; S.map.removeLayer(S.base[S.baseOn]); S.baseOn = sat ? 'sat' : 'street'; S.base[S.baseOn].addTo(S.map); S.base[S.baseOn].bringToBack && S.base[S.baseOn].bringToBack(); b.classList.toggle('on', sat); b.setAttribute('aria-pressed', sat); return; }
-      if (e.target.closest('#phToggle')) { const b = $('#phToggle'), on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); b.classList.toggle('on', on); on ? S.layers.photos.addTo(S.map) : S.map.removeLayer(S.layers.photos); return; }
+      if (e.target.closest('#viewToggle')) { S.view === 'trip' ? focusNow(true) : focusTrip(); return; }
       const c = e.target.closest('[data-city]'); if (c) { focusCity(c.dataset.city, true); return; }
-      if (e.target.closest('#nowHandle')) { $('#nowCard').classList.toggle('min'); return; }
       const f = e.target.closest('[data-filter]'); if (f) { S.filter = f.dataset.filter; $('#journal').innerHTML = journalHtml(); return; }
       const p = e.target.closest('[data-photo]'); if (p) openPhoto(p.dataset.photo);
     });

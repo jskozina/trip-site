@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 const require = createRequire(import.meta.url);
 const data = JSON.parse(readFileSync(new URL('../trip.json', import.meta.url)));
 
-function el() { const e = { innerHTML: '', className: '', id: '', dataset: {}, style: {}, children: [], classList: { _s: new Set(), add(c) { this._s.add(c); }, toggle(c, on) { on === undefined ? (this._s.has(c) ? this._s.delete(c) : this._s.add(c)) : (on ? this._s.add(c) : this._s.delete(c)); }, contains(c) { return this._s.has(c); } }, appendChild() {}, setAttribute() {}, getAttribute() { return 'true'; } }; return e; }
+function el() { const e = { innerHTML: '', className: '', id: '', dataset: {}, style: {}, children: [], classList: { _s: new Set(), add(c) { this._s.add(c); }, toggle(c, on) { on === undefined ? (this._s.has(c) ? this._s.delete(c) : this._s.add(c)) : (on ? this._s.add(c) : this._s.delete(c)); }, contains(c) { return this._s.has(c); } }, appendChild() {}, after(n) { if (n && n.id) reg[n.id] = n; }, before(n) { if (n && n.id) reg[n.id] = n; }, setAttribute() {}, getAttribute() { return 'true'; } }; return e; }
 const reg = {};
 globalThis.window = globalThis;
 globalThis.innerWidth = 1200; globalThis.innerHeight = 800;
