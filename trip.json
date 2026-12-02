@@ -4,14 +4,7 @@
     "depart": "2026-12-04",
     "return": "2026-12-30",
     "travellers": 1,
-    "homeTz": "Australia/Brisbane",
-    "budget": {
-      "flights": 2146,
-      "accom": 1601,
-      "food": 1040,
-      "transport": 708,
-      "activities": 520
-    }
+    "homeTz": "Australia/Brisbane"
   },
   "airports": {
     "BNE": {

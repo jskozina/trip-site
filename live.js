@@ -157,7 +157,7 @@
     S.me = L.marker([0, 0], { zIndexOffset: 1000, keyboard: false }).addTo(map);
     S.model.cities.forEach((c, i) => {
       const icon = L.divIcon({ className: '', html: `<div class="pin" data-pin="${esc(c.leg.id)}">${i + 1}</div>`, iconSize: [26, 26], iconAnchor: [13, 13] });
-      L.marker([c.leg.lat, c.leg.lng], { icon }).addTo(S.layers.pins).on('click', () => focusCity(c.leg.id, true));
+      L.marker([c.leg.lat, c.leg.lng], { icon }).addTo(S.layers.pins).on('click', () => scrollToLeg(c.leg.id));
     });
     const seen = {};
     S.model.moves.forEach(m => [m.t.from, m.t.to].forEach(code => {
@@ -219,11 +219,6 @@
     S.map.flyToBounds(L.latLngBounds(pts), { duration: 1.6, padding: [30, 30] });
     setToggle('trip');
   }
-  function focusCity(id, scroll) {
-    const c = cityById(id); if (!c) return;
-    flyTo([c.leg.lat, c.leg.lng], 11.5); setToggle('');
-    if (scroll) $('#hero').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
   function setToggle(k) { S.view = k; const b = $('#viewToggle'); if (b) b.textContent = k === 'trip' ? 'Zoom to now' : 'Whole trip'; }
 
   /* ---------- sections ---------- */
@@ -235,73 +230,11 @@
     return sec;
   }
 
-  function cityStripHtml() {
-    const t = now();
-    const cards = S.model.cities.map(c => {
-      const l = c.leg, here = S.state.kind === 'city' && S.state.leg.id === l.id;
-      const w = S.wx['leg:' + l.id];
-      let wx = '';
-      if (w) {
-        const first = w.daily[l.start];
-        if (here) { const [lab, key] = C.wmo(w.cur.code); wx = `<div class="wxr">${ico(key)}<b>${temp(w.cur.temp)}</b><span>${esc(lab)}</span></div>`; }
-        else if (first) { const [lab, key] = C.wmo(first.code); wx = `<div class="wxr">${ico(key)}<b>${temp(first.max)} / ${temp(first.min)}</b><span>${esc(lab)} on arrival</span></div>`; }
-        const from = here ? C.localParts(t, c.tz).date : l.start;
-        const days = Object.keys(w.daily).filter(d => d > from).slice(0, 3);
-        if (wx && days.length) wx += `<div class="fc">${days.map(d => { const x = w.daily[d]; return `<span title="${esc(d)}">${DOW[new Date(d + 'T12:00:00Z').getUTCDay()]} ${ico(C.wmo(x.code)[1])}${temp(x.max)}</span>`; }).join('')}</div>`;
-      }
-      if (!wx) {
-        const opens = new Date(Date.parse(l.start + 'T00:00:00Z') - 15 * 864e5);
-        wx = `<div class="nofc">${w ? 'Forecast' : 'Forecast'} opens ${opens.getUTCDate()} ${MONTHS[opens.getUTCMonth()]}</div>`;
-      }
-      return `<button class="cc ${here ? 'here' : ''}" type="button" data-city="${esc(l.id)}">
-        <div class="im" style="background-image:url('${esc(l.image ? resizeImg(l.image, 600) : '')}')">${here ? '<em>Here now</em>' : ''}<b>${esc(l.title)}</b></div>
-        <div class="bd"><div class="clk"><span data-clk="${esc(c.tz)}">${esc(clock(t, c.tz))}</span><small>${esc(tzAbbr(t, c.tz))}</small></div>
-        <div class="dates">${esc(dRange(l.start, l.end))}</div>${wx}</div></button>`;
-    }).join('');
-    return `<p class="section-label">Places</p><p class="lhint">Local time and weather in each stop.</p><div class="city-strip">${cards}</div>`;
-  }
-
-  const airlineCode = (data, flightNo) => {
-    const m = /^(.*?)\s*(\d{1,4})$/.exec(flightNo || ''); if (!m) return null;
-    const a = (data.airlines || {})[m[1].trim()];
-    return a ? { iata: a.iata + m[2], icao: a.icao + m[2], label: `${m[1].trim()} ${m[2]}` } : { iata: null, icao: null, label: flightNo };
-  };
-  function flightsHtml() {
-    const flights = S.model.moves.filter(m => C.isFlight(m.t));
-    if (!flights.length) return '';
-    const t = now();
-    const cards = flights.map(m => {
-      const f = m.t, ac = airlineCode(S.data, f.flightNo);
-      const dep = m.dep, arr = m.arr;
-      const soon = dep != null && t > dep - 24 * 3600e3 && t < (arr || dep) + 6 * 3600e3;
-      const q = encodeURIComponent((ac && ac.iata ? ac.iata : (f.flightNo || f.title)) + ' flight status');
-      const fr = ac && ac.iata ? `https://www.flightradar24.com/data/flights/${ac.iata.toLowerCase()}` : null;
-      const fromLbl = f.from || m.fromName, toLbl = f.to || m.toName;
-      const depT = f.departTime || (dep != null ? clock(dep, m.fromTz) : '–'), arrT = f.arriveTime || (arr != null ? (m.est ? '~' : '') + clock(arr, m.toTz) : '–');
-      const tag = (dep != null && t > (arr || dep)) ? '<span class="badge">Done</span>' : soon ? '<span class="badge late">Within 24 h</span>' : '';
-      const status = (!soon && dep != null && dep > t) ? `<p class="fl-note">Departs in ${esc(C.fmtDelta(dep - t))}.</p>` : '';
-      return `<article class="fl ${soon ? 'soon' : ''}"><div class="fl-top"><div><div class="fl-title">${esc(f.title)}</div><div class="fl-no">${esc(ac ? ac.label : (f.flightNo || ''))} · ${esc(dRange(f.start, f.end))}</div></div>${tag}</div>
-        <div class="fl-times"><div class="t">${esc(depT)}<small>${esc(fromLbl)}</small></div><div class="fl-mid">${ico('plane')}</div><div class="t r">${esc(arrT)}<small>${esc(toLbl)}</small></div></div>
-        ${status}<div class="fl-links"><a href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener">Google status</a>${fr ? `<a href="${fr}" target="_blank" rel="noopener">Flightradar24</a>` : ''}</div></article>`;
-    }).join('');
-    return `<p class="section-label">Flights</p><p class="lhint">Times are local to each airport. Tap through for live gates and delays.</p><div class="fl-list">${cards}</div>`;
-  }
-
   function localLabel(p) {
     const m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}:\d{2})/.exec(p.localTime || ''); if (!m) return '';
     return `${+m[3]} ${MONTHS[+m[2] - 1]}, ${m[4]}`;
   }
   const byNewest = (a, b) => String(b.takenAt).localeCompare(String(a.takenAt));
-  function journalHtml() {
-    const photos = S.photos.slice().sort(byNewest);
-    let owner = '';
-    try { if (localStorage.getItem('trip-post-token')) owner = '<a href="/post">Post a photo</a>'; } catch (e) {}
-    if (!photos.length) return `<div class="label-row"><p class="section-label">Journal</p>${owner ? owner.replace('<a ', '<a class="lnk" ') : ''}</div><p class="lhint">Photos from the road land here as they are posted.</p><div class="empty">Nothing posted yet. Check back once the trip is under way.</div>`;
-    const places = {}; photos.forEach(p => { if (p.place) places[p.place] = 1; });
-    const chips = ['All'].concat(Object.keys(places)).map(k => { const v = k === 'All' ? 'all' : k; return `<button type="button" class="${S.filter === v ? 'on' : ''}" data-filter="${esc(v)}">${esc(k)}</button>`; }).join('');
-    const grid = photos.filter(p => S.filter === 'all' || p.place === S.filter).map(p => `<button class="ph-card" type="button" data-photo="${esc(p.id)}"><img src="/api/photo?id=${esc(p.id)}&size=thumb" alt="${esc(p.caption || p.place || 'Trip photo')}" loading="lazy"><span class="ph-cap">${esc(p.caption || '')}<small>${esc([p.place, localLabel(p)].filter(Boolean).join(' · '))}</small></span></button>`).join('');
-    return `<div class="label-row"><p class="section-label">Journal</p>${owner ? owner.replace('<a ', '<a class="lnk" ') : ''}</div><p class="lhint">${photos.length} photo${photos.length === 1 ? '' : 's'} so far, newest first.</p><div class="filters">${chips}</div><div class="jr">${grid}</div>`;
-  }
   function photoMarkers() {
     const L = window.L; if (!S.layers) return; S.layers.photos.clearLayers();
     S.photos.filter(p => p.lat != null && p.lng != null).forEach(p => {
@@ -330,14 +263,56 @@
     try {
       const r = await fetch('/api/photos?_=' + Math.floor(Date.now() / 30000)); if (!r.ok) throw 0;
       const list = await r.json(); if (!Array.isArray(list)) throw 0;
-      if (JSON.stringify(list.map(p => p.id)) !== JSON.stringify(S.photos.map(p => p.id))) { S.photos = list; $('#journal').innerHTML = journalHtml(); photoMarkers(); }
+      if (JSON.stringify(list.map(p => p.id)) !== JSON.stringify(S.photos.map(p => p.id))) { S.photos = list; photoMarkers(); decoratePhotos(); }
     } catch (e) {}
   }
   async function weatherLoop() {
     const pts = S.model.cities.map(c => ({ key: 'leg:' + c.leg.id, lat: c.leg.lat, lng: c.leg.lng }));
     const st = S.state; if (st.pos && st.kind !== 'moving') pts.push({ key: 'now', lat: st.pos.lat, lng: st.pos.lng });
-    try { S.wx = await loadWeather(pts); $('#cities').innerHTML = cityStripHtml(); updateCard(true); } catch (e) {}
+    try { S.wx = await loadWeather(pts); decorateLegs(); updateCard(true); } catch (e) {}
   }
+
+  /* ---------- the sequence: live bits go inside each stop, in order ---------- */
+  function legWeather(c) {
+    const w = S.wx['leg:' + c.leg.id], l = c.leg, st = S.state;
+    const here = st.kind === 'city' && st.leg.id === l.id;
+    if (w) {
+      if (here) { const [lab, key] = C.wmo(w.cur.code); return `${ico(key)}<b>${temp(w.cur.temp)}</b><span>${esc(lab)} now</span>`; }
+      const d = w.daily[l.start]; if (d) { const [lab, key] = C.wmo(d.code); return `${ico(key)}<b>${temp(d.max)} / ${temp(d.min)}</b><span>${esc(lab)} on arrival</span>`; }
+    }
+    const opens = new Date(Date.parse(l.start + 'T00:00:00Z') - 15 * 864e5);
+    return `<span class="nofc">Forecast opens ${opens.getUTCDate()} ${MONTHS[opens.getUTCMonth()]}</span>`;
+  }
+  function decorateLegs() {
+    const t = now();
+    S.model.cities.forEach(c => {
+      const el = document.getElementById('leg-' + c.leg.id); if (!el) return;
+      const sum = el.querySelector('.leg-summary'); if (!sum) return;
+      sum.querySelectorAll('.localtime').forEach(x => x.remove());
+      let box = sum.querySelector('.live-leg');
+      if (!box) {
+        box = document.createElement('div'); box.className = 'live-leg';
+        const stats = sum.querySelector('.leg-stats');
+        if (stats) stats.after(box); else sum.appendChild(box);
+      }
+      const past = c.to < t && c.to !== Infinity;
+      box.innerHTML = `<span class="lt"><span data-clk="${esc(c.tz)}">${esc(clock(t, c.tz))}</span><small>${esc(tzAbbr(t, c.tz))} local</small></span>${past ? '' : `<span class="lw">${legWeather(c)}</span>`}`;
+    });
+  }
+  function decoratePhotos() {
+    S.model.cities.forEach(c => {
+      const el = document.getElementById('leg-' + c.leg.id); if (!el) return;
+      const sum = el.querySelector('.leg-summary'); if (!sum) return;
+      const old = el.querySelector('.leg-photos'); if (old) old.remove();
+      const mine = S.photos.filter(p => p.legId === c.leg.id || (!p.legId && p.place === c.leg.title)).sort(byNewest);
+      if (!mine.length) return;
+      const box = document.createElement('div'); box.className = 'leg-photos';
+      box.innerHTML = `<p class="grp-label">From the road</p><div class="lp-grid">${mine.map(p => `<button class="lp" type="button" data-photo="${esc(p.id)}" title="${esc(p.caption || '')}"><img src="/api/photo?id=${esc(p.id)}&size=thumb" alt="${esc(p.caption || 'Trip photo')}" loading="lazy"><span>${esc(p.caption || '')}${localLabel(p) ? `<small>${esc(localLabel(p))}</small>` : ''}</span></button>`).join('')}</div>`;
+      const live = el.querySelector('.live-leg') || sum;
+      sum.after(box);
+    });
+  }
+  function scrollToLeg(id) { const el = document.getElementById('leg-' + id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 
   /* ---------- init ---------- */
   function init(data) {
@@ -346,24 +321,19 @@
     if (!S.model.cities.length) return;
     refreshState();
     document.body.classList.add('live-on');
-    const mk = (id, html) => { const x = document.createElement('section'); x.className = 'live-block'; x.id = id; x.innerHTML = html; return x; };
-    const head = $('.masthead'), legsEl = $('#timeline');
-    head.after(buildHero());
-    [mk('cities', cityStripHtml()), mk('flightsLive', flightsHtml()), mk('journal', journalHtml())].forEach(n => legsEl.before(n));
-    const hide = document.createElement('style'); hide.textContent = ''; document.head.appendChild(hide);
+    $('.masthead').after(buildHero());
     updateCard(true);
+    decorateLegs();
     buildMap();
 
     document.addEventListener('click', e => {
       if (e.target.closest('#viewToggle')) { S.view === 'trip' ? focusNow(true) : focusTrip(); return; }
-      const c = e.target.closest('[data-city]'); if (c) { focusCity(c.dataset.city, true); return; }
-      const f = e.target.closest('[data-filter]'); if (f) { S.filter = f.dataset.filter; $('#journal').innerHTML = journalHtml(); return; }
       const p = e.target.closest('[data-photo]'); if (p) openPhoto(p.dataset.photo);
     });
 
     const sig = () => JSON.stringify([S.state.kind, S.state.leg && S.state.leg.id, Math.round((S.state.progress || 0) * 200)]);
     setInterval(() => updateCard(false), 1000);
-    setInterval(() => { const a = sig(); refreshState(); if (a !== sig()) { placeMe(); drawRoute(); updateCard(true); } }, 15000);
+    setInterval(() => { const a = sig(); refreshState(); if (a !== sig()) { placeMe(); drawRoute(); updateCard(true); decorateLegs(); } }, 15000);
     setInterval(loadPhotos, 60000);
     setInterval(weatherLoop, 20 * 60e3);
     weatherLoop(); loadPhotos();
