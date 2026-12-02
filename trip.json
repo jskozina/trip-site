@@ -137,7 +137,7 @@
         "https://images.unsplash.com/photo-1759746334715-fae30ec56600?q=80&w=1600&auto=format&fit=crop",
         "https://images.unsplash.com/photo-1782641246639-de594a187a03?q=80&w=1600&auto=format&fit=crop"
       ],
-      "body": "",
+      "body": "Day one: land at 19:00, train to the hotel, walk through Shinsekai, then on to Umeda for the night. Day two: Shinsaibashi and Namba, maybe Osaka Castle and Katsuoji Temple, then the train to Kyoto around 7pm.",
       "stays": [
         {
           "id": "osaka-hotel-pivot",
@@ -198,7 +198,8 @@
           "lat": 34.6725086,
           "lng": 135.5013657,
           "image": "https://images.unsplash.com/photo-1522972592771-e273fa3e95b0?q=80&w=1600&auto=format&fit=crop",
-          "status": "idea"
+          "status": "shortlist",
+          "date": "2026-12-05"
         },
         {
           "id": "osaka-namba",
@@ -207,7 +208,8 @@
           "lat": 34.6657531,
           "lng": 135.5010362,
           "image": "https://images.unsplash.com/photo-1758964112730-c0288baa8ac0?q=80&w=1600&auto=format&fit=crop",
-          "status": "idea"
+          "status": "shortlist",
+          "date": "2026-12-05"
         },
         {
           "id": "osaka-object",
@@ -227,7 +229,16 @@
           "lng": 135.5059562,
           "image": "https://images.unsplash.com/photo-1741514229718-0a7d92098bdd?q=80&w=1600&auto=format&fit=crop",
           "status": "shortlist",
-          "date": "2026-12-05"
+          "date": "2026-12-04"
+        },
+        {
+          "id": "osaka-umeda",
+          "title": "Umeda",
+          "category": "See",
+          "lat": 34.7055,
+          "lng": 135.4983,
+          "status": "shortlist",
+          "date": "2026-12-04"
         },
         {
           "id": "osaka-katsuoji",
@@ -236,8 +247,9 @@
           "lat": 34.8657752,
           "lng": 135.491087,
           "image": "https://images.unsplash.com/photo-1759373286168-e104625bd8fd?q=80&w=1600&auto=format&fit=crop",
-          "body": "Known for the thousands of daruma dolls covering the hillside.",
-          "status": "idea"
+          "body": "Known for the thousands of daruma dolls covering the hillside. Out in Minoh, north of central Osaka, so it takes a good chunk of the afternoon.",
+          "status": "idea",
+          "date": "2026-12-05"
         },
         {
           "id": "osaka-namba-yasaka",
@@ -316,7 +328,8 @@
           "lat": 34.6872571,
           "lng": 135.5258546,
           "image": "https://images.unsplash.com/photo-1772169702269-b21b09282573?q=80&w=1600&auto=format&fit=crop",
-          "status": "idea"
+          "status": "idea",
+          "date": "2026-12-05"
         },
         {
           "id": "osaka-shitennoji",
@@ -356,7 +369,7 @@
       "start": "2026-12-05",
       "end": "2026-12-05",
       "priceAud": 5,
-      "body": "JR Special Rapid Service, direct between Osaka and Kyoto stations.",
+      "body": "JR Special Rapid Service, direct between Osaka and Kyoto stations. Planning to leave around 7pm.",
       "payOnDay": true,
       "status": "idea"
     },
