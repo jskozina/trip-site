@@ -1,0 +1,8 @@
+{
+  "name": "trip-site",
+  "private": true,
+  "description": "Static itinerary site. The only dependency is for the Netlify functions in netlify/functions (photo journal).",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}

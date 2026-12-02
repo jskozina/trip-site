@@ -13,6 +13,74 @@
       "activities": 520
     }
   },
+  "airports": {
+    "BNE": {
+      "name": "Brisbane",
+      "lat": -27.3942,
+      "lng": 153.1218,
+      "tz": "Australia/Brisbane"
+    },
+    "CNS": {
+      "name": "Cairns",
+      "lat": -16.8858,
+      "lng": 145.7553,
+      "tz": "Australia/Brisbane"
+    },
+    "KIX": {
+      "name": "Osaka Kansai",
+      "lat": 34.4273,
+      "lng": 135.244,
+      "tz": "Asia/Tokyo"
+    },
+    "NRT": {
+      "name": "Tokyo Narita",
+      "lat": 35.772,
+      "lng": 140.3929,
+      "tz": "Asia/Tokyo"
+    },
+    "HAN": {
+      "name": "Hanoi",
+      "lat": 21.2212,
+      "lng": 105.8072,
+      "tz": "Asia/Ho_Chi_Minh"
+    },
+    "DAD": {
+      "name": "Da Nang",
+      "lat": 16.0439,
+      "lng": 108.1994,
+      "tz": "Asia/Ho_Chi_Minh"
+    },
+    "SGN": {
+      "name": "Ho Chi Minh City",
+      "lat": 10.8188,
+      "lng": 106.652,
+      "tz": "Asia/Ho_Chi_Minh"
+    },
+    "DPS": {
+      "name": "Bali",
+      "lat": -8.7482,
+      "lng": 115.1672,
+      "tz": "Asia/Makassar"
+    }
+  },
+  "airlines": {
+    "Virgin Australia": {
+      "iata": "VA",
+      "icao": "VOZ"
+    },
+    "Jetstar": {
+      "iata": "JQ",
+      "icao": "JST"
+    },
+    "VietJet Air": {
+      "iata": "VJ",
+      "icao": "VJC"
+    },
+    "Vietravel Airlines": {
+      "iata": "VU",
+      "icao": "VAG"
+    }
+  },
   "legs": [
     {
       "id": "bne-cns",
@@ -833,7 +901,12 @@
       "end": "2026-12-10",
       "group": "Via Shirakawa-go",
       "body": "Car 1, seat 07A, from Takayama Nohi Bus Center. Print the e-ticket email and be at the stop 10 minutes early, as you have to rebuy the ticket if you can't show it. No toilet on board.",
-      "status": "booked"
+      "status": "booked",
+      "toPoint": {
+        "name": "Shirakawa-go",
+        "lat": 36.2574,
+        "lng": 136.906
+      }
     },
     {
       "id": "shirakawago-kanazawa",
@@ -848,7 +921,12 @@
       "end": "2026-12-10",
       "group": "Via Shirakawa-go",
       "body": "Car 1, seat 09D, from Shirakawa-go (Ogimachi) to Kanazawa Station West Exit, bus stop 4. Print the e-ticket email, as you have to rebuy the ticket if you can't show it.",
-      "status": "booked"
+      "status": "booked",
+      "fromPoint": {
+        "name": "Shirakawa-go",
+        "lat": 36.2574,
+        "lng": 136.906
+      }
     },
     {
       "id": "kanazawa",

@@ -69,6 +69,18 @@ legs: [ leg | transit ]
 - `images` is optional on a **leg**, where it means something different than on a **stay**. On a leg, it's an optional list of extra city photos for the calendar. The calendar gives every day of the trip its own photo and never repeats one: it takes a leg's `images`, then its `image`, then photos from the city's spots (See, then Do, then Eat), then its stay photos, skipping any already used. Extra leg photos just give it better choices on longer stays. On a **stay**, it's a small swipeable gallery on that stay's card (a handful of real photos of the actual place, once it's booked) - a nice-to-have, not required. Both fall back to the single `image` if `images` isn't set, and `image` should equal `images[0]` so the fallback and the first photo shown always match.
 - `trip.budget` is optional: `{ flights, transport, accom, food, activities }`, each a whole-trip AUD target. `transport` covers every non-flight transit leg with a `priceAud` (trains, buses, cars, ferries). Omit a category, or the whole object, if no target's been set yet — the budget section still shows what's actually been committed so far, it just won't have a target line to compare against. Set these when the human gives you a number, e.g. "budget $6000 for flights".
 
+## Live view and photo journal
+
+The root page opens on a full-screen map of where the trip is right now, worked out from `trip.json` and the clock (`live-core.js`: `buildModel`/`resolveNow`), with a card per place showing local time and weather (Open-Meteo, no key), a flights list with links out to Google and Flightradar24, and a photo journal. Files: `live-core.js` (pure logic), `live.js` + `live.css` (the page), `post.html` (phone upload page with colour grading and photo location), `netlify/functions/*.mjs` (photos, upload), `package.json` + `netlify.toml` (only for those functions), `tests/`.
+
+- **Run the tests after touching any of it:** `node tests/core.test.mjs && node tests/live.smoke.mjs`. No installs needed.
+- `trip.json` has two extra top-level tables: `airports` (`IATA: { name, lat, lng, tz }`) and `airlines` (`"Jetstar": { iata, icao }`). When a new flight uses an airport or airline that is missing, add it. Set a flight's `from`/`to` codes when known. Every city leg needs `lat`, `lng` and `tz` or it won't show on the map or clocks.
+- A transit can have optional `fromPoint` / `toPoint` (`{ name, lat, lng }`) when it starts or ends somewhere that isn't a city leg or airport, such as Shirakawa-go on the Takayama to Kanazawa bus day. The live map uses it for the position and the layover name.
+- A transit with `departTime` and `arriveTime` is treated as moving between those times. A flight with only one of them gets an estimated duration from distance.
+- Photos live in Netlify Blobs and are posted at `/post` with a posting code, set as the `UPLOAD_TOKEN` environment variable on this Netlify project and remembered on the phone after the first use. Never put the code in the repo (this repo is public).
+- The "no package.json" rule is relaxed for this: the only dependency is `@netlify/blobs`, for the functions. Don't add anything else, and keep the pages themselves build-free.
+- The calendar shows at most two chips a day (one on phones) with the rest behind a +N chip that opens the day. Keep it that way.
+
 ## Processing the inbox
 
 When asked to "process the inbox":
@@ -118,7 +130,7 @@ Keep `body` to one or two sentences on a spot, two or three on a stay or leg.
 
 ## Things not to do
 
-- Don't add a build step, a framework, or a package.json. The whole point is that it's two files.
+- Don't add a build step or a framework. The pages are plain files; the one `package.json` exists only for the photo functions (see Live view above).
 - Don't put secrets in the repo. It's a public Netlify site.
 - Don't reformat `trip.json` wholesale in a way that makes the diff unreadable. Two-space indent, keys in the order above.
 - Don't change `index.html` when the task is a data change.

@@ -25,3 +25,7 @@ Push to `main` and Netlify deploys automatically. No build command, no publish d
 ## Editing conventions
 
 See `CLAUDE.md` for the `trip.json` schema and field rules.
+
+## Live view and photos
+
+The site opens on a live map of where the trip is right now. `/post` is the phone page for posting photos. Posting needs a code stored as the `UPLOAD_TOKEN` environment variable in Netlify (Project configuration, Environment variables). Tests: `node tests/core.test.mjs && node tests/live.smoke.mjs`.

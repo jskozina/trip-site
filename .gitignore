@@ -2,3 +2,4 @@
 confirmations/
 private/source.json
 private/.passphrase
+node_modules/

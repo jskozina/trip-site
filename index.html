@@ -611,7 +611,20 @@ footer{
   *{transition:none!important;animation:none!important}
   html{scroll-behavior:auto}
 }
+
+/* calendar: keep days readable. Two chips on wide screens, one on phones, the rest behind a +N */
+.mv.x{display:none}
+.mv.more{align-items:center;justify-content:center;border-left-color:var(--line-2);background:transparent;color:var(--muted);font-family:var(--mono);font-size:10px;font-weight:600;padding:2px}
+.mv.more.m{display:none}
+@media (max-width:680px){
+  .mv.y{display:none}
+  .mv.more.d{display:none}
+  .mv.more.m{display:flex}
+  .mv.act .rt,.mv.mo .tm{display:none}
+  .mv.act,.mv.mo{justify-content:center}
+}
 </style>
+<link rel="stylesheet" href="/live.css">
 </head>
 <body>
 <div class="wrap">
@@ -653,6 +666,8 @@ footer{
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="/live-core.js"></script>
+<script src="/live.js"></script>
 <script>
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
@@ -1091,7 +1106,15 @@ function calWeekHtml(wk, wi, weeks, ctx){
   if(cur) segs.push(cur);
   const lane = segs.map(s => calRibbonHtml(s, wk, model)).join('');
 
-  const moveCols = wk.map(m => (m && m.chips.length) ? m.chips.map(c => calChipHtml(c, m)).join('') : '');
+  const moveCols = wk.map(m => {
+    if(!(m && m.chips.length)) return '';
+    const n = m.chips.length;
+    const items = m.chips.map((c, i) => calChipHtml(c, m).replace('class="mv', `class="mv${i >= 1 ? ' y' : ''}${i >= 2 ? ' x' : ''}`));
+    const more = (cls, k) => `<button type="button" class="mv more ${cls}" data-key="${m.key}" aria-label="${k} more">+${k}</button>`;
+    if(n > 2) items.push(more('d', n - 2));
+    if(n > 1) items.push(more('m', n - 1));
+    return items.join('');
+  });
   const moves = moveCols.some(Boolean)
     ? `<div class="cal-moves">${moveCols.map((h, i) => h ? `<div class="cal-mv" style="grid-column:${i + 1}">${h}</div>` : '').join('')}</div>`
     : '';
@@ -1683,6 +1706,7 @@ async function boot(){
     document.title = document.title + ' (private)';
   }
   render(data);
+  if(window.TripLive) TripLive.init(data);
 }
 
 $('calendar').addEventListener('click', e => {
