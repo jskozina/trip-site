@@ -141,8 +141,13 @@
 /* ---------- mobile: map + bottom sheet ---------- */
 @media(max-width:680px){
   .hero{height:calc(100svh - 12px);min-height:560px}
-  .chip.title{font-size:15px;padding:9px 14px}
+  .hero-top{flex-direction:column;align-items:flex-start;gap:8px}
+  .hero-btns{max-width:100%;overflow-x:auto;scrollbar-width:none;padding:0 2px 4px 0}
+  .hero-btns::-webkit-scrollbar{display:none}
+  .chip{white-space:nowrap;padding:8px 13px;font-size:12.5px;flex:none}
+  .chip.title{font-size:15px;padding:9px 15px}
   .chip.title small{display:none}
+  .hero .leaflet-control-zoom{display:none}
   .now-card{left:0;right:0;bottom:0;width:100%;border-radius:18px 18px 0 0;padding:6px 18px max(16px,env(safe-area-inset-bottom));max-height:56%;transition:max-height .3s ease}
   .now-card.min{max-height:128px;overflow:hidden}
   .now-handle{display:block;width:100%;background:none;border:0;padding:8px 0 6px;cursor:pointer}
