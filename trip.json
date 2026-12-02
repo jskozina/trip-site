@@ -137,7 +137,7 @@
         "https://images.unsplash.com/photo-1759746334715-fae30ec56600?q=80&w=1600&auto=format&fit=crop",
         "https://images.unsplash.com/photo-1782641246639-de594a187a03?q=80&w=1600&auto=format&fit=crop"
       ],
-      "body": "Day one: land at 19:00, train to the hotel, walk through Shinsekai, then on to Umeda for the night. Day two: Shinsaibashi and Namba, maybe Osaka Castle and Katsuoji Temple, then the train to Kyoto around 7pm.",
+      "body": "Day one: land at 19:00, train to the hotel, walk through Shinsekai, then on to Umeda for the night. Day two: Shinsaibashi and Namba, maybe Katsuoji Temple, then the train to Kyoto around 7pm.",
       "stays": [
         {
           "id": "osaka-hotel-pivot",
@@ -327,8 +327,7 @@
           "lat": 34.6872571,
           "lng": 135.5258546,
           "image": "https://images.unsplash.com/photo-1772169702269-b21b09282573?q=80&w=1600&auto=format&fit=crop",
-          "status": "idea",
-          "date": "2026-12-05"
+          "status": "idea"
         },
         {
           "id": "osaka-shitennoji",
