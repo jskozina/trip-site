@@ -226,7 +226,7 @@
     const sec = document.createElement('section');
     sec.className = 'nowsec'; sec.id = 'hero';
     sec.innerHTML = `<div class="label-row"><p class="section-label">Now</p><button class="lnk" id="viewToggle" type="button">Whole trip</button></div>
-      <div class="now-layout"><div id="heroMap" aria-label="Map showing where the trip is right now"></div><div class="now-card" id="nowCard" aria-live="polite"></div></div>`;
+      <div class="now-layout"><div id="heroMap" aria-label="Map showing where the trip is right now"></div><div class="now-card" id="nowCard" aria-live="polite"></div></div><div class="leg-photos" id="nowPhotos"></div>`;
     return sec;
   }
 
@@ -234,6 +234,8 @@
     const m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}:\d{2})/.exec(p.localTime || ''); if (!m) return '';
     return `${+m[3]} ${MONTHS[+m[2] - 1]}, ${m[4]}`;
   }
+  const photoMeta = (p, withPlace) => [p.by, withPlace ? p.place : '', localLabel(p)].filter(Boolean).join(' · ');
+  const ownerToken = () => { try { return localStorage.getItem('trip-post-token') || ''; } catch (e) { return ''; } };
   const byNewest = (a, b) => String(b.takenAt).localeCompare(String(a.takenAt));
   function photoMarkers() {
     const L = window.L; if (!S.layers) return; S.layers.photos.clearLayers();
@@ -246,14 +248,38 @@
     const list = S.photos.slice().sort(byNewest);
     let i = Math.max(0, list.findIndex(p => p.id === id));
     const lb = document.createElement('div'); lb.className = 'lb';
+    const tok = ownerToken();
     const close = () => { lb.remove(); document.removeEventListener('keydown', key); };
     const show = () => {
       const p = list[i];
-      lb.innerHTML = `<button class="x" type="button">Close</button>${p.lat != null ? '<button class="go" type="button">Show on map</button>' : ''}<img src="/api/photo?id=${esc(p.id)}" alt="${esc(p.caption || '')}"><div class="cap">${esc(p.caption || '')}<small>${esc([p.place, localLabel(p)].filter(Boolean).join(' · '))}</small></div>`;
+      const opts = S.model.cities.map(c => `<option value="${esc(c.leg.title)}" ${p.place === c.leg.title ? 'selected' : ''}>${esc(c.leg.title)}</option>`).join('') + `<option value="" ${S.model.cities.some(c => c.leg.title === p.place) ? '' : 'selected'}>Not on the itinerary</option>`;
+      lb.innerHTML = `<button class="x" type="button">Close</button>${p.lat != null ? '<button class="go" type="button">Show on map</button>' : ''}<img src="/api/photo?id=${esc(p.id)}" alt="${esc(p.caption || '')}"><div class="cap">${esc(p.caption || '')}<small>${esc(photoMeta(p, true))}</small></div>${tok ? `<div class="own"><select data-oplace>${opts}</select><button type="button" data-osave>Save place</button><button type="button" data-odel>Remove photo</button><span class="ost"></span></div>` : ''}`;
       lb.querySelector('.x').onclick = close;
       const go = lb.querySelector('.go'); if (go) go.onclick = () => { close(); flyTo([p.lat, p.lng], 13); $('#hero').scrollIntoView({ behavior: 'smooth' }); };
+      if (tok) {
+        const st = lb.querySelector('.ost');
+        lb.querySelector('[data-osave]').onclick = async () => {
+          const place = lb.querySelector('[data-oplace]').value, c = S.model.cities.find(x => x.leg.title === place);
+          st.textContent = 'Saving…';
+          try {
+            const r = await fetch('/api/photos?id=' + encodeURIComponent(p.id), { method: 'PATCH', headers: { 'x-trip-token': tok }, body: JSON.stringify({ place, legId: c ? c.leg.id : '' }) });
+            if (!r.ok) throw 0;
+            p.place = place; p.legId = c ? c.leg.id : ''; st.textContent = 'Saved'; photoMarkers(); decoratePhotos();
+          } catch (e) { st.textContent = 'Not saved'; }
+        };
+        const del = lb.querySelector('[data-odel]');
+        del.onclick = async () => {
+          if (del.dataset.sure !== '1') { del.dataset.sure = '1'; del.textContent = 'Tap again to remove'; setTimeout(() => { del.dataset.sure = ''; del.textContent = 'Remove photo'; }, 4000); return; }
+          st.textContent = 'Removing…';
+          try {
+            const r = await fetch('/api/photos?id=' + encodeURIComponent(p.id), { method: 'DELETE', headers: { 'x-trip-token': tok } });
+            if (!r.ok) throw 0;
+            S.photos = S.photos.filter(x => x.id !== p.id); photoMarkers(); decoratePhotos(); close();
+          } catch (e) { st.textContent = 'Not removed'; }
+        };
+      }
     };
-    const key = e => { if (e.key === 'Escape') close(); if (e.key === 'ArrowRight' && i < list.length - 1) { i++; show(); } if (e.key === 'ArrowLeft' && i > 0) { i--; show(); } };
+    const key = e => { if (e.target && /select|input|textarea/i.test(e.target.tagName)) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight' && i < list.length - 1) { i++; show(); } if (e.key === 'ArrowLeft' && i > 0) { i--; show(); } };
     lb.addEventListener('click', e => { if (e.target === lb) close(); });
     document.addEventListener('keydown', key); show(); document.body.appendChild(lb);
   }
@@ -263,7 +289,8 @@
     try {
       const r = await fetch('/api/photos?_=' + Math.floor(Date.now() / 30000)); if (!r.ok) throw 0;
       const list = await r.json(); if (!Array.isArray(list)) throw 0;
-      if (JSON.stringify(list.map(p => p.id)) !== JSON.stringify(S.photos.map(p => p.id))) { S.photos = list; photoMarkers(); decoratePhotos(); }
+      const sig = l => JSON.stringify(l.map(p => [p.id, p.place, p.legId, p.caption, p.by]));
+      if (sig(list) !== sig(S.photos)) { S.photos = list; photoMarkers(); decoratePhotos(); }
     } catch (e) {}
   }
   async function weatherLoop() {
@@ -307,10 +334,14 @@
       const mine = S.photos.filter(p => p.legId === c.leg.id || (!p.legId && p.place === c.leg.title)).sort(byNewest);
       if (!mine.length) return;
       const box = document.createElement('div'); box.className = 'leg-photos';
-      box.innerHTML = `<p class="grp-label">From the road</p><div class="lp-grid">${mine.map(p => `<button class="lp" type="button" data-photo="${esc(p.id)}" title="${esc(p.caption || '')}"><img src="/api/photo?id=${esc(p.id)}&size=thumb" alt="${esc(p.caption || 'Trip photo')}" loading="lazy"><span>${esc(p.caption || '')}${localLabel(p) ? `<small>${esc(localLabel(p))}</small>` : ''}</span></button>`).join('')}</div>`;
-      const live = el.querySelector('.live-leg') || sum;
+      box.innerHTML = `<p class="grp-label">From the road</p><div class="lp-grid">${mine.map(p => `<button class="lp" type="button" data-photo="${esc(p.id)}" title="${esc(p.caption || '')}"><img src="/api/photo?id=${esc(p.id)}&size=thumb" alt="${esc(p.caption || 'Trip photo')}" loading="lazy"><span>${esc(p.caption || '')}${photoMeta(p, false) ? `<small>${esc(photoMeta(p, false))}</small>` : ''}</span></button>`).join('')}</div>`;
       sum.after(box);
     });
+    // photos that don't belong to a stop (taken before the trip, in the air, somewhere off the itinerary)
+    const slot = document.getElementById('nowPhotos'); if (!slot) return;
+    const ids = S.model.cities.map(c => c.leg.id), titles = S.model.cities.map(c => c.leg.title);
+    const other = S.photos.filter(p => !ids.includes(p.legId) && !titles.includes(p.place)).sort(byNewest);
+    slot.innerHTML = other.length ? `<p class="grp-label">Elsewhere</p><div class="lp-grid">${other.map(p => `<button class="lp" type="button" data-photo="${esc(p.id)}" title="${esc(p.caption || '')}"><img src="/api/photo?id=${esc(p.id)}&size=thumb" alt="${esc(p.caption || 'Trip photo')}" loading="lazy"><span>${esc(p.caption || '')}${photoMeta(p, false) ? `<small>${esc(photoMeta(p, false))}</small>` : ''}</span></button>`).join('')}</div>` : '';
   }
   function scrollToLeg(id) { const el = document.getElementById('leg-' + id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 

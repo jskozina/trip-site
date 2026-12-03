@@ -248,6 +248,24 @@
     return res;
   }
 
+  // Which stop does a photo belong to? GPS close to a stop wins; otherwise the itinerary at the moment it was taken.
+  // Photos taken far from every stop (at home before the trip, say) get no stop rather than the "nearest" one.
+  function assignPlace(model, o) {
+    const RADIUS_KM = 120;
+    const hasPin = o.lat != null && o.lng != null;
+    if (hasPin) {
+      const n = nearestCity(model, { lat: o.lat, lng: o.lng });
+      if (n && n.d <= RADIUS_KM) return { legId: n.city.leg.id, place: n.city.leg.title, lat: o.lat, lng: o.lng, how: 'gps', tz: n.city.tz };
+      return { legId: '', place: '', lat: o.lat, lng: o.lng, how: 'gps', tz: null };
+    }
+    if (o.instant != null) {
+      const st = resolveNow(model, o.instant);
+      if (st.kind === 'city') return { legId: st.leg.id, place: st.leg.title, lat: st.pos.lat, lng: st.pos.lng, how: 'itinerary', tz: st.tz };
+      if ((st.kind === 'layover' || st.kind === 'moving') && st.pos) return { legId: '', place: '', lat: st.pos.lat, lng: st.pos.lng, how: 'itinerary', tz: st.tz };
+    }
+    return { legId: '', place: '', lat: null, lng: null, how: null, tz: null };
+  }
+
   function nearestCity(model, p) {
     let best = null;
     model.cities.forEach(c => {
@@ -257,5 +275,5 @@
     return best;
   }
 
-  return { tzOffsetMs, zonedToUtc, localParts, distKm, gcPoint, gcPath, bearing, buildModel, resolveNow, nextUp, fmtDelta, wmo, parseExif, nearestCity, isFlight, isCity };
+  return { tzOffsetMs, zonedToUtc, localParts, distKm, gcPoint, gcPath, bearing, buildModel, resolveNow, nextUp, fmtDelta, wmo, parseExif, nearestCity, assignPlace, isFlight, isCity };
 });

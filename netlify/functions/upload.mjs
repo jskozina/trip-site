@@ -29,7 +29,7 @@ export default async (req) => {
     caption: String(form.get('caption') || '').slice(0, 400),
     place: String(form.get('place') || '').slice(0, 80),
     legId: String(form.get('legId') || '').slice(0, 60),
-    grade: String(form.get('grade') || '').slice(0, 30),
+    by: String(form.get('by') || '').slice(0, 30),
     lat: num('lat'), lng: num('lng'),
     takenAt: String(form.get('takenAt') || new Date().toISOString()),   // ISO instant (UTC)
     localTime: String(form.get('localTime') || ''),                       // "2026-12-05 14:30" where it was taken

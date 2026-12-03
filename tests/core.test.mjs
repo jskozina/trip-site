@@ -24,3 +24,12 @@ for (const [iso, want] of Object.entries(cases)) assert.equal(where(iso), want, 
 assert.ok(M.cities.every(c => c.leg.lat != null && c.leg.lng != null && c.leg.tz), 'every city needs lat, lng, tz');
 for (const t of data.legs.filter(l => l.type === 'transit' && l.mode === 'Flight')) for (const k of ['from', 'to']) assert.ok(!t[k] || data.airports[t[k]], `airport ${t[k]} missing from airports table`);
 console.log('japan core tests passed');
+
+// photo placement: near a stop wins, far from every stop means no stop (not the nearest one)
+const AP = C.assignPlace;
+assert.equal(AP(M, { lat: -27.47, lng: 153.03, instant: Date.parse('2026-12-02T00:00:00Z') }).legId, '', 'Brisbane before the trip is not Bali or Kyoto');
+assert.equal(AP(M, { lat: 35.01, lng: 135.77 }).legId, 'kyoto');
+assert.equal(AP(M, { lat: -8.4, lng: 115.27 }).legId, 'bali');
+assert.equal(AP(M, { instant: Date.parse('2026-12-07T03:00:00Z') }).legId, 'kyoto');
+assert.equal(AP(M, { instant: Date.parse('2026-12-02T00:00:00Z') }).legId, '');
+console.log('placement tests passed');
