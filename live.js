@@ -240,10 +240,24 @@
   const thumbBtn = p => `<button class="lp" type="button" data-photo="${esc(p.id)}" title="${esc(p.caption || '')}"><img src="/api/photo?id=${esc(p.id)}&size=thumb" alt="${esc(p.caption || 'Trip photo')}" loading="lazy">${nComments(p.id) ? `<em class="cc">${nComments(p.id)}</em>` : ''}<span>${esc(p.caption || '')}${photoMeta(p, false) ? `<small>${esc(photoMeta(p, false))}</small>` : ''}</span></button>`;
   const byNewest = (a, b) => String(b.takenAt).localeCompare(String(a.takenAt));
   function photoMarkers() {
-    const L = window.L; if (!S.layers) return; S.layers.photos.clearLayers();
-    S.photos.filter(p => p.lat != null && p.lng != null).forEach(p => {
-      const icon = L.divIcon({ className: '', html: `<div class="ph-pin" style="background-image:url('/api/photo?id=${esc(p.id)}&size=thumb')"></div>`, iconSize: [40, 40], iconAnchor: [20, 20] });
-      L.marker([p.lat, p.lng], { icon, zIndexOffset: 500 }).addTo(S.layers.photos).on('click', () => openPhoto(p.id));
+    const L = window.L, map = S.map; if (!S.layers || !map) return; S.layers.photos.clearLayers();
+    if (!S.pmBound) { S.pmBound = true; map.on('zoomend', photoMarkers); }
+    const z = map.getZoom(), R = 46;                       // photos closer than this many pixels share one pin
+    const groups = [];
+    S.photos.filter(p => p.lat != null && p.lng != null).sort(byNewest).forEach(p => {
+      const pt = map.project([p.lat, p.lng], z);
+      const g = groups.find(g => Math.hypot(g.pt.x - pt.x, g.pt.y - pt.y) < R);
+      if (g) g.items.push(p); else groups.push({ pt, items: [p] });
+    });
+    groups.forEach(g => {
+      const top = g.items[0], n = g.items.length;
+      const icon = L.divIcon({ className: '', html: `<div class="ph-pin${n > 1 ? ' multi' : ''}" style="background-image:url('/api/photo?id=${esc(top.id)}&size=thumb')">${n > 1 ? `<b>${n}</b>` : ''}</div>`, iconSize: [40, 40], iconAnchor: [20, 20] });
+      L.marker([top.lat, top.lng], { icon, zIndexOffset: 500 + n }).addTo(S.layers.photos).on('click', () => {
+        if (n === 1) return openPhoto(top.id);
+        const b = L.latLngBounds(g.items.map(p => [p.lat, p.lng])), tight = b.getSouthWest().distanceTo(b.getNorthEast()) < 15;
+        if (tight || z >= map.getMaxZoom() - 0.5) return openPhoto(top.id, g.items.map(p => p.id));   // same spot: open them as a set
+        map.flyToBounds(b, { padding: [70, 70], maxZoom: 17, duration: 0.6 });
+      });
     });
   }
   const ago = iso => {
@@ -282,8 +296,8 @@
       } catch (x) { b.textContent = 'Not removed'; }
     });
   }
-  function openPhoto(id) {
-    const list = S.photos.slice().sort(byNewest);
+  function openPhoto(id, only) {
+    const list = S.photos.filter(p => !only || only.includes(p.id)).sort(byNewest);
     let i = Math.max(0, list.findIndex(p => p.id === id));
     const lb = document.createElement('div'); lb.className = 'lb';
     const tok = ownerToken();
@@ -371,7 +385,16 @@
       box.innerHTML = `<span class="lt"><span data-clk="${esc(c.tz)}">${esc(clock(t, c.tz))}</span><small>${esc(tzAbbr(t, c.tz))} local</small></span>${past ? '' : `<span class="lw">${legWeather(c)}</span>`}`;
     });
   }
+  function latestStrip() {
+    const el = document.getElementById('latest'); if (!el) return;
+    const list = S.photos.slice().sort(byNewest).slice(0, 24);
+    el.hidden = !list.length; if (!list.length) return;
+    const fresh = p => Date.now() - Date.parse(p.postedAt || p.takenAt) < 864e5;
+    el.querySelector('.lt-rail').innerHTML = list.map(p => `<button type="button" class="lt-it${fresh(p) ? ' new' : ''}" data-photo="${esc(p.id)}" title="${esc(p.caption || '')}"><i style="background-image:url('/api/photo?id=${esc(p.id)}&size=thumb')"></i><span>${esc(p.place || p.by || 'Photo')}</span><small>${esc(p.by && p.place ? p.by : localLabel(p).split(',')[0])}</small></button>`).join('');
+    el.querySelector('.lt-n').textContent = S.photos.length + (S.photos.length === 1 ? ' photo' : ' photos');
+  }
   function decoratePhotos() {
+    latestStrip();
     S.model.cities.forEach(c => {
       const el = document.getElementById('leg-' + c.leg.id); if (!el) return;
       const sum = el.querySelector('.leg-summary'); if (!sum) return;
@@ -398,6 +421,9 @@
     refreshState();
     document.body.classList.add('live-on');
     $('.masthead').after(buildHero());
+    const lt = document.createElement('section'); lt.className = 'latest'; lt.id = 'latest'; lt.hidden = true;
+    lt.innerHTML = '<div class="lt-head"><span>Latest from the road</span><em class="lt-n"></em></div><div class="lt-rail" tabindex="0"></div>';
+    $('.masthead').after(lt);
     updateCard(true);
     decorateLegs();
     buildMap();
