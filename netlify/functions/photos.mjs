@@ -40,7 +40,7 @@ export default async (req) => {
     const id = (url.searchParams.get('id') || '').replace(/[^a-z0-9-]/gi, '');
     const index = (await store.get('index.json', { type: 'json' })) || [];
     await store.setJSON('index.json', index.filter(p => p.id !== id));
-    await store.delete(`img/${id}.jpg`); await store.delete(`th/${id}.jpg`);
+    await store.delete(`img/${id}.jpg`); await store.delete(`th/${id}.jpg`); await store.delete(`cm/${id}.json`);
     return json({ ok: true }, 200, { 'cache-control': 'no-store' });
   }
 

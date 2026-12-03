@@ -5,7 +5,7 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-  const S = { photos: [], wx: {}, filter: 'all' };
+  const S = { photos: [], comments: {}, wx: {}, filter: 'all' };
 
   /* ---------- icons ---------- */
   const WX = {
@@ -236,12 +236,50 @@
   }
   const photoMeta = (p, withPlace) => [p.by, withPlace ? p.place : '', localLabel(p)].filter(Boolean).join(' · ');
   const ownerToken = () => { try { return localStorage.getItem('trip-post-token') || ''; } catch (e) { return ''; } };
+  const nComments = id => (S.comments[id] || []).length;
+  const thumbBtn = p => `<button class="lp" type="button" data-photo="${esc(p.id)}" title="${esc(p.caption || '')}"><img src="/api/photo?id=${esc(p.id)}&size=thumb" alt="${esc(p.caption || 'Trip photo')}" loading="lazy">${nComments(p.id) ? `<em class="cc">${nComments(p.id)}</em>` : ''}<span>${esc(p.caption || '')}${photoMeta(p, false) ? `<small>${esc(photoMeta(p, false))}</small>` : ''}</span></button>`;
   const byNewest = (a, b) => String(b.takenAt).localeCompare(String(a.takenAt));
   function photoMarkers() {
     const L = window.L; if (!S.layers) return; S.layers.photos.clearLayers();
     S.photos.filter(p => p.lat != null && p.lng != null).forEach(p => {
       const icon = L.divIcon({ className: '', html: `<div class="ph-pin" style="background-image:url('/api/photo?id=${esc(p.id)}&size=thumb')"></div>`, iconSize: [40, 40], iconAnchor: [20, 20] });
       L.marker([p.lat, p.lng], { icon, zIndexOffset: 500 }).addTo(S.layers.photos).on('click', () => openPhoto(p.id));
+    });
+  }
+  const ago = iso => {
+    const m = Math.max(0, (Date.now() - Date.parse(iso)) / 60000);
+    if (!(m < 1e9)) return '';
+    if (m < 1) return 'just now'; if (m < 60) return Math.floor(m) + ' min ago'; if (m < 1440) return Math.floor(m / 60) + ' h ago';
+    const d = new Date(iso); return d.getDate() + ' ' + MONTHS[d.getMonth()];
+  };
+  const myName = () => { try { return localStorage.getItem('trip-comment-name') || ''; } catch (e) { return ''; } };
+  function drawComments(box, p, tok) {
+    if (!box) return;
+    const list = S.comments[p.id] || [];
+    box.innerHTML = `${list.length ? `<ul class="cm-list">${list.map(c => `<li><b>${esc(c.name)}</b> <span>${esc(ago(c.at))}</span>${tok ? `<button type="button" class="cm-del" data-cid="${esc(c.id)}" aria-label="Remove comment">Remove</button>` : ''}<p>${esc(c.text)}</p></li>`).join('')}</ul>` : '<p class="cm-none">No comments yet. Say hello.</p>'}
+      <form class="cm-form" autocomplete="off"><input name="website" class="cm-hp" tabindex="-1" aria-hidden="true"><input name="name" maxlength="30" placeholder="Your name" value="${esc(myName())}" required><textarea name="text" maxlength="500" rows="2" placeholder="Leave a comment" required></textarea><button type="submit">Post</button><span class="cm-st"></span></form>`;
+    const list_ = box.querySelector('.cm-list'); if (list_) list_.scrollTop = list_.scrollHeight;
+    const f = box.querySelector('.cm-form'), st = box.querySelector('.cm-st');
+    f.onsubmit = async e => {
+      e.preventDefault();
+      const name = f.name.value.trim(), text = f.text.value.trim(); if (!name || !text) return;
+      try { localStorage.setItem('trip-comment-name', name); } catch (x) {}
+      st.textContent = 'Posting…'; f.querySelector('button').disabled = true;
+      try {
+        const r = await fetch('/api/comments?id=' + encodeURIComponent(p.id), { method: 'POST', body: JSON.stringify({ name, text, website: f.website.value }) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(j.error || 'Could not post');
+        S.comments[p.id] = j.comments || []; drawComments(box, p, tok); decoratePhotos();
+      } catch (x) { st.textContent = x.message || 'Could not post'; f.querySelector('button').disabled = false; }
+    };
+    box.querySelectorAll('.cm-del').forEach(b => b.onclick = async () => {
+      if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Tap again'; setTimeout(() => { b.dataset.sure = ''; b.textContent = 'Remove'; }, 4000); return; }
+      try {
+        const r = await fetch('/api/comments?id=' + encodeURIComponent(p.id) + '&cid=' + encodeURIComponent(b.dataset.cid), { method: 'DELETE', headers: { 'x-trip-token': tok } });
+        const j = await r.json(); if (!r.ok) throw 0;
+        if (j.comments && j.comments.length) S.comments[p.id] = j.comments; else delete S.comments[p.id];
+        drawComments(box, p, tok); decoratePhotos();
+      } catch (x) { b.textContent = 'Not removed'; }
     });
   }
   function openPhoto(id) {
@@ -253,8 +291,9 @@
     const show = () => {
       const p = list[i];
       const opts = S.model.cities.map(c => `<option value="${esc(c.leg.title)}" ${p.place === c.leg.title ? 'selected' : ''}>${esc(c.leg.title)}</option>`).join('') + `<option value="" ${S.model.cities.some(c => c.leg.title === p.place) ? '' : 'selected'}>Not on the itinerary</option>`;
-      lb.innerHTML = `<button class="x" type="button">Close</button>${p.lat != null ? '<button class="go" type="button">Show on map</button>' : ''}<img src="/api/photo?id=${esc(p.id)}" alt="${esc(p.caption || '')}"><div class="cap">${esc(p.caption || '')}<small>${esc(photoMeta(p, true))}</small></div>${tok ? `<div class="own"><select data-oplace>${opts}</select><button type="button" data-osave>Save place</button><button type="button" data-odel>Remove photo</button><span class="ost"></span></div>` : ''}`;
+      lb.innerHTML = `<button class="x" type="button">Close</button>${p.lat != null ? '<button class="go" type="button">Show on map</button>' : ''}<img src="/api/photo?id=${esc(p.id)}" alt="${esc(p.caption || '')}"><div class="cap">${esc(p.caption || '')}<small>${esc(photoMeta(p, true))}</small></div><div class="cm" data-cm></div>${tok ? `<div class="own"><select data-oplace>${opts}</select><button type="button" data-osave>Save place</button><button type="button" data-odel>Remove photo</button><span class="ost"></span></div>` : ''}`;
       lb.querySelector('.x').onclick = close;
+      drawComments(lb.querySelector('[data-cm]'), p, tok);
       const go = lb.querySelector('.go'); if (go) go.onclick = () => { close(); flyTo([p.lat, p.lng], 13); $('#hero').scrollIntoView({ behavior: 'smooth' }); };
       if (tok) {
         const st = lb.querySelector('.ost');
@@ -291,6 +330,12 @@
       const list = await r.json(); if (!Array.isArray(list)) throw 0;
       const sig = l => JSON.stringify(l.map(p => [p.id, p.place, p.legId, p.caption, p.by]));
       if (sig(list) !== sig(S.photos)) { S.photos = list; photoMarkers(); decoratePhotos(); }
+    } catch (e) {}
+    try {
+      const r = await fetch('/api/comments?_=' + Math.floor(Date.now() / 30000)); if (!r.ok) throw 0;
+      const cm = await r.json(); if (!cm || typeof cm !== 'object') throw 0;
+      const cs = o => JSON.stringify(Object.keys(o).sort().map(k => [k, o[k].length]));
+      if (cs(cm) !== cs(S.comments)) { S.comments = cm; decoratePhotos(); }
     } catch (e) {}
   }
   async function weatherLoop() {
@@ -334,14 +379,14 @@
       const mine = S.photos.filter(p => p.legId === c.leg.id || (!p.legId && p.place === c.leg.title)).sort(byNewest);
       if (!mine.length) return;
       const box = document.createElement('div'); box.className = 'leg-photos';
-      box.innerHTML = `<p class="grp-label">From the road</p><div class="lp-grid">${mine.map(p => `<button class="lp" type="button" data-photo="${esc(p.id)}" title="${esc(p.caption || '')}"><img src="/api/photo?id=${esc(p.id)}&size=thumb" alt="${esc(p.caption || 'Trip photo')}" loading="lazy"><span>${esc(p.caption || '')}${photoMeta(p, false) ? `<small>${esc(photoMeta(p, false))}</small>` : ''}</span></button>`).join('')}</div>`;
+      box.innerHTML = `<p class="grp-label">From the road</p><div class="lp-grid">${mine.map(p => thumbBtn(p)).join('')}</div>`;
       sum.after(box);
     });
     // photos that don't belong to a stop (taken before the trip, in the air, somewhere off the itinerary)
     const slot = document.getElementById('nowPhotos'); if (!slot) return;
     const ids = S.model.cities.map(c => c.leg.id), titles = S.model.cities.map(c => c.leg.title);
     const other = S.photos.filter(p => !ids.includes(p.legId) && !titles.includes(p.place)).sort(byNewest);
-    slot.innerHTML = other.length ? `<p class="grp-label">Elsewhere</p><div class="lp-grid">${other.map(p => `<button class="lp" type="button" data-photo="${esc(p.id)}" title="${esc(p.caption || '')}"><img src="/api/photo?id=${esc(p.id)}&size=thumb" alt="${esc(p.caption || 'Trip photo')}" loading="lazy"><span>${esc(p.caption || '')}${photoMeta(p, false) ? `<small>${esc(photoMeta(p, false))}</small>` : ''}</span></button>`).join('')}</div>` : '';
+    slot.innerHTML = other.length ? `<p class="grp-label">Elsewhere</p><div class="lp-grid">${other.map(p => thumbBtn(p)).join('')}</div>` : '';
   }
   function scrollToLeg(id) { const el = document.getElementById('leg-' + id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 
