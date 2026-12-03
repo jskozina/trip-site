@@ -58,14 +58,14 @@
     let dh = 0, sm = 1;
     const w = (c, half) => { let d = Math.abs(h - c); if (d > 180) d = 360 - d; return smooth(half, 0, d); };
     const green = w(105, 55), teal = w(180, 28), blue = w(225, 35), orange = w(30, 22), red = w(5, 18) + w(355, 18), yellow = w(58, 20);
-    dh += -14 * green;           // greens slide toward olive and gold
-    sm *= 1 - 0.14 * green;
+    dh += -10 * green;           // greens slide toward lime and gold
+    sm *= 1 + 0.1 * green;
     dh += -6 * blue; sm *= 1 + 0.06 * blue;   // blues lean turquoise
-    sm *= 1 + 0.22 * teal;       // turquoise gets richer
-    sm *= 1 + 0.07 * orange;     // earth and skin glow, not neon
+    sm *= 1 + 0.2 * teal;       // turquoise gets richer
+    sm *= 1 + 0.08 * orange;     // earth and skin glow, not neon
     sm *= 1 + 0.08 * Math.min(1, red);
-    dh += -3 * yellow; sm *= 1 + 0.05 * yellow;
-    return [dh, sm, orange];
+    dh += -3 * yellow; sm *= 1 + 0.12 * yellow;
+    return [dh, sm, orange, green];
   }
 
   /* d: Uint8ClampedArray RGBA, modified in place. */
@@ -77,19 +77,19 @@
     const P = percentiles(d, n, step);
 
     // ---- tone curve (built once, applied to luminance) ----
-    const gamma = clamp(Math.log(0.46) / Math.log(clamp(P.p50, 0.04, 0.9)), 0.78, 1.3);
-    const gMix = 1 + (gamma - 1) * 0.85;                        // auto exposure, a little restrained
-    const lo = Math.min(P.p01, 0.08), hi = Math.max(P.p995, 0.86);
+    const gamma = clamp(Math.log(0.455) / Math.log(clamp(P.p50, 0.04, 0.9)), 0.65, 1.3);
+    const gMix = 1 + (gamma - 1) * 0.95;                        // auto exposure, a little restrained
+    const lo = Math.min(P.p01, 0.05), hi = Math.max(P.p995, 0.86);
     const LUT = new Float32Array(1024);
     for (let i = 0; i < 1024; i++) {
       let x = i / 1023;
       x = clamp((x - lo) / (hi - lo), 0, 1);                    // levels
       x = Math.pow(x, gMix);                                     // auto exposure: < 1 lifts a dark picture, > 1 settles a bright one
       const highs = Math.pow(x, 3);
-      x = x + 0.2 * Math.pow(1 - x, 4) * (1 - Math.exp(-x * 25)) - 0.07 * highs;   // open shadows, hold highlights (airy)
+      x = x + 0.012 * Math.pow(1 - x, 4) * (1 - Math.exp(-x * 25)) - 0.095 * smooth(0.5, 1, x) * smooth(0.5, 1, x);   // keep blacks deep, roll the highlights off   // open shadows, hold highlights (airy)
       const s = x * x * (3 - 2 * x);                             // gentle S for the edge
-      x = x + (s - x) * 0.38;
-      x = 0.032 + x * (0.972 - 0.032);                           // faded blacks, soft whites
+      x = x + (s - x) * 0.5;
+      x = 0.03 + x * (0.955 - 0.03);                           // near-true blacks, soft creamy whites
       LUT[i] = clamp(x, 0, 1);
     }
 
@@ -133,14 +133,16 @@
         r = clamp(r * k * (1 - wAdd) + (r + add) * wAdd, 0, 1); g = clamp(g * k * (1 - wAdd) + (g + add) * wAdd, 0, 1); b = clamp(b * k * (1 - wAdd) + (b + add) * wAdd, 0, 1);
         // colour: hue moves + vibrance
         let [hh, ss, ll] = rgb2hsl(r, g, b);
-        const [dh, sm, orange] = hueMove(hh);
+        const [dh, sm, orange, grn] = hueMove(hh);
         hh += dh;
-        const vib = 0.26 * (1 - ss) * (1 - 0.6 * orange);
-        ss = clamp(ss * sm * 0.97 + vib * ss * 1.6, 0, 1);
+        ll = clamp(ll - 0.07 * grn * ss, 0, 1);                  // greens go a touch deeper, so foliage reads rich not neon
+        const vib = 0.2 * (1 - ss) * (1 - 0.6 * orange);
+        ss = clamp(ss * sm * 0.99 + vib * ss * 1.6, 0, 1);
         ss *= 1 - 0.18 * smooth(0.82, 1, ll);                    // keep brights creamy, not neon
         [r, g, b] = hsl2rgb(hh, ss, ll);
         // split tone: warm brown in the shadows, cream in the highlights
         const sh = Math.pow(1 - L2, 2), hl = Math.pow(L2, 2);
+        const wsh = 1 - smooth(0, 0.35, L2); r *= 1 + 0.03 * wsh; b *= 1 - 0.10 * wsh;   // shadows go warm and golden
         r += 0.014 * sh + 0.004 * hl; g += 0.005 * sh + 0.007 * hl; b += -0.006 * sh - 0.010 * hl;
         // vignette + fine grain
         const dx = x - cx, dy = y - cy;
