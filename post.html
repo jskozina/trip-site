@@ -117,8 +117,9 @@ label.l{display:block;font:600 10.5px var(--mono);letter-spacing:.14em;text-tran
     });
   }
   function scaled(im, maxEdge) {
-    const s = Math.min(1, maxEdge / Math.max(im.naturalWidth, im.naturalHeight));
-    const c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * s); c.height = Math.round(im.naturalHeight * s);
+    const iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height;   // works for an image or a canvas
+    const s = Math.min(1, maxEdge / Math.max(iw, ih));
+    const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(iw * s)); c.height = Math.max(1, Math.round(ih * s));
     c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
     return c;
   }
@@ -130,7 +131,7 @@ label.l{display:block;font:600 10.5px var(--mono);letter-spacing:.14em;text-tran
     x.putImageData(id, 0, 0);
     return c;
   }
-  const blob = (c, q) => new Promise(r => c.toBlob(r, 'image/jpeg', q));
+  const blob = (c, q) => new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error('Could not prepare the photo, it may be too large for this phone. Try fewer at once.')), 'image/jpeg', q));
 
   /* ---------- where and when ---------- */
   const cityByTitle = t => MODEL.cities.find(c => c.leg.title === t);
