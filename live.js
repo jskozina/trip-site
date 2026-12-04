@@ -439,7 +439,10 @@
         const items = [].concat((c.leg.stays || []).map(x => ({ title: x.title, cat: 'stay', status: x.status })), (c.leg.spots || []).map(x => ({ title: x.title, cat: x.category, status: x.status })));
         if (!items.length) return;
         chips = document.createElement('div'); chips.className = 'past-chips';
-        chips.innerHTML = `<span class="pc-label">Was on the list</span>` + items.map(x => `<span class="pc ${esc(x.status || 'idea')}" title="${esc(x.title)}">${x.cat === 'stay' ? '' : chipIcon(x.cat)}${esc(x.title)}</span>`).join('');
+        items.sort((a, b) => (b.status === 'booked') - (a.status === 'booked'));
+        const MAX = 12;
+        chips.innerHTML = `<span class="pc-label">Was on the list</span>` + items.map((x, i) => `<span class="pc ${esc(x.status || 'idea')}${i >= MAX ? ' extra' : ''}" title="${esc(x.title)}">${x.cat === 'stay' ? '' : chipIcon(x.cat)}${esc(x.title)}</span>`).join('') + (items.length > MAX ? `<button type="button" class="pc more">+${items.length - MAX} more</button>` : '');
+        const more = chips.querySelector && chips.querySelector('.more'); if (more) more.onclick = () => { chips.classList.add('open'); more.remove(); };
         content.appendChild(chips);
       }
     });

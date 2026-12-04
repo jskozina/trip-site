@@ -153,3 +153,6 @@
 .past-chips .pc{display:inline-flex;align-items:center;gap:5px;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:11px var(--mono);color:var(--muted);border:1px solid var(--line);padding:3px 8px;border-radius:12px;background:transparent}
 .past-chips .pc svg{flex:none;opacity:.55}
 .past-chips .pc.booked{color:var(--text);border-color:var(--text)}
+.past-chips .pc.extra{display:none}
+.past-chips.open .pc.extra{display:inline-flex}
+.past-chips .pc.more{cursor:pointer;background:transparent;color:var(--accent);border-color:var(--accent)}
