@@ -1818,18 +1818,21 @@
           "id": "bali-tegalalang-rice-terrace",
           "title": "Tegalalang Rice Terrace",
           "category": "See",
+          "image": "https://images.unsplash.com/photo-1559628233-100c798642d4?q=80&w=1600&auto=format&fit=crop",
           "status": "idea"
         },
         {
           "id": "bali-gunung-kawi-sebatu",
           "title": "Gunung Kawi Sebatu",
           "category": "See",
+          "image": "https://images.unsplash.com/photo-1768837919316-a33de7a6ad39?q=80&w=1600&auto=format&fit=crop",
           "status": "idea"
         },
         {
           "id": "bali-tirta-empul",
           "title": "Tirta Empul Temple",
           "category": "See",
+          "image": "https://images.unsplash.com/photo-1672704249584-fe611a7d4eb8?q=80&w=1600&auto=format&fit=crop",
           "body": "A working holy spring, so dress for a temple (sarong provided) and expect queues at the bathing pools.",
           "status": "idea"
         },
@@ -1837,26 +1840,30 @@
           "id": "bali-goa-gajah",
           "title": "Goa Gajah (Elephant Cave)",
           "category": "See",
+          "image": "https://images.unsplash.com/photo-1655289112263-edd3bf75bbdd?q=80&w=1600&auto=format&fit=crop",
           "status": "idea"
         },
         {
           "id": "bali-ubud-monkey-forest",
           "title": "Ubud Monkey Forest",
           "category": "See",
+          "image": "https://images.unsplash.com/photo-1709736874521-d95bdf765919?q=80&w=1600&auto=format&fit=crop",
           "body": "Macaques grab phones, sunglasses and bags, so keep everything zipped away.",
-          "status": "idea"
+          "status": "shortlist"
         },
         {
           "id": "bali-tibumana-waterfall",
           "title": "Tibumana Waterfall",
           "category": "See",
-          "body": "Steps down to the falls, slippery in the wet season.",
-          "status": "idea"
+          "image": "https://images.unsplash.com/photo-1582583088753-afb19907963a?q=80&w=1600&auto=format&fit=crop",
+          "body": "Has a calm pool at the base you can swim in. After heavy rain the water rises and the steps get slippery, so check the pool before getting in.",
+          "status": "shortlist"
         },
         {
           "id": "bali-tegenungan-waterfall",
           "title": "Tegenungan Waterfall",
           "category": "See",
+          "image": "https://images.unsplash.com/photo-1659962451843-833875bf95e4?q=80&w=1600&auto=format&fit=crop",
           "body": "Busy and a lot of steps back up, go early. Slippery in the wet season.",
           "status": "idea"
         },
@@ -1864,12 +1871,14 @@
           "id": "bali-penglipuran-village",
           "title": "Penglipuran Village",
           "category": "See",
+          "image": "https://images.unsplash.com/photo-1671080749889-19f8a69deb2b?q=80&w=1600&auto=format&fit=crop",
           "status": "idea"
         },
         {
           "id": "bali-lake-batur",
           "title": "Lake Batur",
           "category": "See",
+          "image": "https://images.unsplash.com/photo-1609180620127-56ed76a2af8c?q=80&w=1600&auto=format&fit=crop",
           "body": "Up in the hills, cooler and often cloudy by afternoon. The sunrise trek means a 2am start, not realistic with the late flight home.",
           "status": "idea"
         },
@@ -1877,6 +1886,7 @@
           "id": "bali-sangeh-monkey-forest",
           "title": "Sangeh Monkey Forest",
           "category": "See",
+          "image": "https://images.unsplash.com/photo-1578725177176-68187f785f0d?q=80&w=1600&auto=format&fit=crop",
           "body": "Quieter than the Ubud one, so only worth it if you skip Ubud's. Same rule: hold on to your phone and glasses.",
           "status": "idea"
         }
