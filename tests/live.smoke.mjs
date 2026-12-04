@@ -8,7 +8,8 @@ const data = JSON.parse(readFileSync(new URL('../trip.json', import.meta.url)));
 function el() { const e = { innerHTML: '', className: '', id: '', dataset: {}, style: {}, children: [], classList: { _s: new Set(), add(c) { this._s.add(c); }, toggle(c, on) { on === undefined ? (this._s.has(c) ? this._s.delete(c) : this._s.add(c)) : (on ? this._s.add(c) : this._s.delete(c)); }, contains(c) { return this._s.has(c); } }, appendChild() {}, after(n) { if (n && n.id) reg[n.id] = n; }, before(n) { if (n && n.id) reg[n.id] = n; }, setAttribute() {}, getAttribute() { return 'true'; } }; return e; }
 const reg = {};
 const created = [];
-const legEl = { querySelector: (sel) => sel === '.leg-summary' ? sum : null, querySelectorAll: () => [], after() {} };
+const content = { querySelector: () => null, appendChild() {} };
+const legEl = { classList: { toggle() {}, add() {}, remove() {} }, querySelector: (sel) => sel === '.leg-summary' ? sum : sel === '.leg-content' ? content : null, querySelectorAll: () => [], after() {} };
 const sum = { querySelectorAll: () => [], querySelector: () => null, appendChild() {}, after() {} };
 globalThis.window = globalThis;
 globalThis.innerWidth = 1200; globalThis.innerHeight = 800;
@@ -49,5 +50,6 @@ for (const t of times) {
   console.log(t, '->', card.match(/live-pill[^>]*>.*?<\/span><h2 class="now-place">(.*?)<\/h2>/)?.[1].replace(/<[^>]+>/g, ''));
 }
 assert.ok(created.some(e => e.className === 'live-leg' && e.innerHTML.includes('data-clk')), 'leg clocks missing');
+assert.ok(created.some(e => e.className === 'past-chips' && e.innerHTML.includes('Was on the list')), 'past chips missing');
 assert.ok(created.some(e => e.className === 'leg-photos' && e.innerHTML.includes('Thames at dawn')), 'leg photos missing');
 console.log('smoke test passed');

@@ -109,13 +109,23 @@
       const outMoves = moves.filter(m => m.prevId === l.id);
       const arrTimes = inMoves.map(m => m.arr).filter(x => x != null);
       const depTimes = outMoves.map(m => m.dep).filter(x => x != null);
+      // an untimed move leaves its day: the stay runs to the end of that day, so a same-day trip (say a 7pm train)
+      // never shows the next city before you have actually gone
       const defaultIn = zonedToUtc(l.start, '10:00', tz);
-      const defaultOut = zonedToUtc(l.end, '10:00', tz);
+      const defaultOut = zonedToUtc(l.end, '00:00', tz) + 864e5;
       const from = k === 0 ? -Infinity : (arrTimes.length ? Math.max(...arrTimes) : defaultIn);
       const to = k === cityIdx.length - 1 && !outMoves.length ? Infinity : (depTimes.length ? Math.min(...depTimes) : defaultOut);
-      return { leg: l, tz, from, to, idx: k };
+      return { leg: l, tz, from, to, idx: k, untimedOut: outMoves.filter(m => m.dep == null), timedIn: arrTimes.length > 0 };
     });
+    cities.forEach((c, k) => { if (k > 0 && !c.timedIn) c.from = Math.max(c.from, cities[k - 1].to); });
     return { trip, legs, A, homeTz, moves, timed, cities, homeAp, endAp };
+  }
+
+  // today is a travel day out of this city and the move has no timetable: still here, but heading off
+  function leavingNow(c, nowMs) {
+    const today = localParts(nowMs, c.tz).date;
+    const m = c.untimedOut.find(x => x.t.start <= today);
+    return m ? { move: m, toName: m.toName, today: m.t.start === today } : null;
   }
 
   function resolveNow(model, nowMs) {
@@ -147,13 +157,13 @@
     for (const c of cities) {
       if (nowMs >= c.from && nowMs < c.to) {
         const l = c.leg;
-        return { kind: 'city', city: c, leg: l, pos: { lat: l.lat, lng: l.lng }, tz: c.tz };
+        return { kind: 'city', city: c, leg: l, pos: { lat: l.lat, lng: l.lng }, tz: c.tz, leaving: leavingNow(c, nowMs) };
       }
     }
     // gap between cities with no timed move (e.g. a road transfer): stay with the earlier city
     let last = null;
     for (const c of cities) if (nowMs >= c.to) last = c;
-    if (last) return { kind: 'city', city: last, leg: last.leg, pos: { lat: last.leg.lat, lng: last.leg.lng }, tz: last.tz };
+    if (last) return { kind: 'city', city: last, leg: last.leg, pos: { lat: last.leg.lat, lng: last.leg.lng }, tz: last.tz, leaving: leavingNow(last, nowMs) };
     const c0 = cities[0];
     return c0 ? { kind: 'city', city: c0, leg: c0.leg, pos: { lat: c0.leg.lat, lng: c0.leg.lng }, tz: c0.tz } : { kind: 'unknown', tz: homeTz };
   }

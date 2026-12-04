@@ -21,6 +21,15 @@ const cases = {
   '2026-12-31T00:00:00Z': 'after:Brisbane'
 };
 for (const [iso, want] of Object.entries(cases)) assert.equal(where(iso), want, iso);
+// an untimed same-day move (Osaka to Kyoto in the evening) must not show the next city until the day is over
+{
+  const at = iso => C.resolveNow(M, Date.parse(iso));
+  const aft = at('2026-12-05T04:00:00Z');   // 1pm in Japan on the travel day
+  assert.equal(aft.leg.id, 'osaka'); assert.ok(aft.leaving && aft.leaving.today && aft.leaving.toName === 'Kyoto', 'leaving flag on the travel day');
+  assert.equal(at('2026-12-05T12:00:00Z').leg.id, 'osaka');   // 9pm, still Osaka until midnight
+  assert.equal(at('2026-12-05T15:30:00Z').leg.id, 'kyoto');   // 00:30 next day
+  assert.ok(!at('2026-12-07T03:00:00Z').leaving, 'no leaving flag mid-stay');
+}
 assert.ok(M.cities.every(c => c.leg.lat != null && c.leg.lng != null && c.leg.tz), 'every city needs lat, lng, tz');
 for (const t of data.legs.filter(l => l.type === 'transit' && l.mode === 'Flight')) for (const k of ['from', 'to']) assert.ok(!t[k] || data.airports[t[k]], `airport ${t[k]} missing from airports table`);
 console.log('japan core tests passed');

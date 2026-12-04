@@ -1333,7 +1333,10 @@ function render(data){
   // now-mode
   const today = new Date(); today.setHours(0,0,0,0);
   const dep = t.depart ? d(t.depart) : null;
-  const current = cities.find(l => today >= d(l.start) && today < d(l.end));
+  let current = cities.find(l => today >= d(l.start) && today < d(l.end));
+  if(window.TripCore){                      // the live clock decides where we are, so a travel day does not jump ahead
+    try{ const st = TripCore.resolveNow(TripCore.buildModel(data), Date.now()); if(st.kind === 'city') current = st.leg; }catch(e){}
+  }
   const bar = $('statusBar');
   if(current){
     bar.hidden = false; bar.classList.add('live');
@@ -1447,7 +1450,7 @@ function render(data){
   $('footer').innerHTML = `${cities.length} cities · ${totalNights} nights · ${t.travellers||2} travelling.
     Prices are estimates, not quotes. Edit <code>trip.json</code> and push to update.`;
 
-  if(current){
+  if(current && !window.TripLive){
     const el = document.querySelector('.leg-card.now');
     if(el) el.scrollIntoView({behavior: reduceMotion() ? 'auto' : 'smooth', block:'start'});
   }

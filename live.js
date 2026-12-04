@@ -107,7 +107,7 @@
     const clk = tz => `<div class="kv"><span class="k">Local time · ${esc(tzAbbr(t, tz))}</span><span class="v big" data-clk="${esc(tz)}" data-sec="1">${esc(clock(t, tz, true))}</span><span class="v"><span class="s">${esc(dayLabel(t, tz))} · ${homeClock()}</span></span></div>`;
     if (st.kind === 'city') {
       pill = '<span class="live-pill"><i></i>Here now</span>';
-      place = esc(st.leg.title);
+      place = esc(st.leg.title) + (st.leaving ? `<span class="now-leaving">${st.leaving.today ? 'Leaving for' : 'On the way to'} ${esc(st.leaving.toName)}${st.leaving.today ? ' today' : ''}</span>` : '');
       body = `<div class="now-grid">${clk(st.tz)}${wxBlock(st)}</div>${dayBlock(st)}${nextBlock()}`;
     } else if (st.kind === 'moving') {
       const m = st.move, flight = C.isFlight(m.t);
@@ -411,6 +411,53 @@
     const other = S.photos.filter(p => !ids.includes(p.legId) && !titles.includes(p.place)).sort(byNewest);
     slot.innerHTML = other.length ? `<p class="grp-label">Elsewhere</p><div class="lp-grid">${other.map(p => thumbBtn(p)).join('')}</div>` : '';
   }
+  /* ---------- the page follows the clock: what is done folds away, what is happening stays open ---------- */
+  const chipIcon = cat => { try { return window.svgIcon && window.iconForCategory ? window.svgIcon(window.iconForCategory(cat), 12) : ''; } catch (e) { return ''; } };
+  function moveDone(m, t) {
+    if (m.arr != null) return t >= m.arr;
+    const tz = m.toTz || m.fromTz || S.model.homeTz;
+    return (m.t.end || m.t.start) < C.localParts(t, tz).date;
+  }
+  function decoratePast() {
+    const t = now(), st = S.state;
+    S.model.cities.forEach(c => {
+      const el = document.getElementById('leg-' + c.leg.id); if (!el) return;
+      const past = c.to !== Infinity && c.to <= t;
+      el.classList.toggle('past', past);
+      const isNow = st.kind === 'city' && st.leg.id === c.leg.id;
+      el.classList.toggle('now', isNow);
+      const media = el.querySelector('.leg-media');
+      if (media) {
+        const badge = media.querySelector('.now-badge');
+        if (isNow && !badge) { const b = document.createElement('span'); b.className = 'now-badge'; b.textContent = 'Now'; media.appendChild(b); }
+        if (!isNow && badge) badge.remove();
+      }
+      const content = el.querySelector('.leg-content'); if (!content) return;
+      let chips = content.querySelector('.past-chips');
+      if (!past) { if (chips) chips.remove(); return; }
+      if (!chips) {
+        const items = [].concat((c.leg.stays || []).map(x => ({ title: x.title, cat: 'stay', status: x.status })), (c.leg.spots || []).map(x => ({ title: x.title, cat: x.category, status: x.status })));
+        if (!items.length) return;
+        chips = document.createElement('div'); chips.className = 'past-chips';
+        chips.innerHTML = `<span class="pc-label">Was on the list</span>` + items.map(x => `<span class="pc ${esc(x.status || 'idea')}" title="${esc(x.title)}">${x.cat === 'stay' ? '' : chipIcon(x.cat)}${esc(x.title)}</span>`).join('');
+        content.appendChild(chips);
+      }
+    });
+    // journeys that are over drop off the page entirely
+    const byId = {}; S.model.moves.forEach(m => { byId[m.t.id] = m; });
+    document.querySelectorAll('#timeline .transit-row.standalone, #timeline .transit-group').forEach(el => {
+      const m = byId[(el.id || '').replace(/^leg-/, '')]; if (!m) return;
+      const group = m.t.group ? S.model.moves.filter(x => x.t.group === m.t.group) : [m];
+      el.hidden = group.every(x => moveDone(x, t));
+    });
+    // masthead line
+    const num = $('#statusNum'), lbl = $('#statusLbl'), bar = $('#statusBar');
+    if (num && lbl && bar && st.kind === 'city') {
+      bar.hidden = false; bar.classList.add('live');
+      num.textContent = st.leg.title;
+      lbl.textContent = st.leaving ? `now · ${st.leaving.today ? 'leaving for' : 'on the way to'} ${st.leaving.toName}` : 'now';
+    }
+  }
   function scrollToLeg(id) { const el = document.getElementById('leg-' + id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 
   /* ---------- init ---------- */
@@ -426,6 +473,7 @@
     $('.masthead').after(lt);
     updateCard(true);
     decorateLegs();
+    decoratePast();
     buildMap();
 
     document.addEventListener('click', e => {
@@ -435,7 +483,7 @@
 
     const sig = () => JSON.stringify([S.state.kind, S.state.leg && S.state.leg.id, Math.round((S.state.progress || 0) * 200)]);
     setInterval(() => updateCard(false), 1000);
-    setInterval(() => { const a = sig(); refreshState(); if (a !== sig()) { placeMe(); drawRoute(); updateCard(true); decorateLegs(); } }, 15000);
+    setInterval(() => { const a = sig(); refreshState(); if (a !== sig()) { placeMe(); drawRoute(); updateCard(true); decorateLegs(); } decoratePast(); }, 15000);
     setInterval(loadPhotos, 60000);
     setInterval(weatherLoop, 20 * 60e3);
     weatherLoop(); loadPhotos();
