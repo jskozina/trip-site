@@ -137,7 +137,7 @@
         "https://images.unsplash.com/photo-1759746334715-fae30ec56600?q=80&w=1600&auto=format&fit=crop",
         "https://images.unsplash.com/photo-1782641246639-de594a187a03?q=80&w=1600&auto=format&fit=crop"
       ],
-      "body": "Day one: land at 19:00, train to the hotel, walk through Shinsekai, then on to Umeda for the night. Day two: Shinsaibashi and Namba, maybe Katsuoji Temple, then the train to Kyoto around 7pm.",
+      "body": "Day one: land at 19:00, train to the hotel, walk through Shinsekai, then on to Umeda for the night. Day two: check out, leave the big bag in a Namba Station locker, then the Midosuji line to Minoh-kayano and the bus to Katsuoji while it's light (sunset is 16:46). Back to Namba and Shinsaibashi in the afternoon, collect the bag and take the 7pm train to Kyoto from Osaka Station.",
       "stays": [
         {
           "id": "osaka-hotel-pivot",
@@ -246,8 +246,8 @@
           "lat": 34.8657752,
           "lng": 135.491087,
           "image": "https://images.unsplash.com/photo-1759373286168-e104625bd8fd?q=80&w=1600&auto=format&fit=crop",
-          "body": "Known for the thousands of daruma dolls covering the hillside. Out in Minoh, north of central Osaka, so it takes a good chunk of the afternoon.",
-          "status": "idea",
+          "body": "Thousands of daruma dolls on the hillside, up in Minoh north of the city. Midosuji line to Minoh-kayano, then bus 30 (about 25 min, 2 to 3 an hour). Check the last bus back when you arrive.",
+          "status": "shortlist",
           "date": "2026-12-05"
         },
         {
