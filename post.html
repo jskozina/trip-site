@@ -88,7 +88,7 @@ label.l{display:block;font:600 10.5px var(--mono);letter-spacing:.14em;text-tran
     <button class="btn" id="go" type="button" hidden>Post</button>
 
     <h2>Posted so far</h2>
-    <p class="hint" style="margin-top:-6px;margin-bottom:14px">Fix a place or caption, or remove a photo.</p>
+    <p class="hint" style="margin-top:-6px;margin-bottom:14px">Fix a place, spot or caption, or remove a photo.</p>
     <div id="mgr"></div>
 
     <p class="hint" style="text-align:center;margin-top:34px"><button class="link" id="reset" type="button">Change the posting code</button></p>
@@ -145,17 +145,31 @@ label.l{display:block;font:600 10.5px var(--mono);letter-spacing:.14em;text-tran
     const placed = hasPin ? guess : C.assignPlace(MODEL, { instant });
     if (!it.placeTouched) { it.legId = placed.legId; it.place = placed.place; if (!hasPin) { it.lat = placed.lat; it.lng = placed.lng; it.how = placed.how; } }
     it.instant = instant;
+    if (!it.spotTouched) it.spotId = guessSpot(it);
     const lp = C.localParts(instant, (cityByTitle(it.place) || {}).tz || tz);
     it.local = `${lp.date} ${lp.time}`;
   }
   function chosePlace(it, title) {
-    it.placeTouched = true; it.place = title;
+    it.placeTouched = true; it.place = title; it.spotId = ''; it.spotTouched = false;
     const c = cityByTitle(title); it.legId = c ? c.leg.id : '';
     if (c && (it.lat == null || it.how === 'itinerary')) { it.lat = c.leg.lat; it.lng = c.leg.lng; it.how = 'itinerary'; }
     if (!c && it.how === 'itinerary') { it.lat = null; it.lng = null; it.how = null; }
     const lp = C.localParts(it.instant, (c || {}).tz || MODEL.homeTz); it.local = `${lp.date} ${lp.time}`;
   }
-  const placeOptions = cur => MODEL.cities.map(c => `<option value="${esc(c.leg.title)}" ${cur === c.leg.title ? 'selected' : ''}>${esc(c.leg.title)}</option>`).join('') + `<option value="" ${cur ? '' : 'selected'}>Not on the itinerary</option>`;
+  const placeOptions = cur => MODEL.cities.map(c => `<option value="${esc(c.leg.title)}" ${cur === c.leg.title ? 'selected' : ''}>${esc(c.leg.title)}</option>`).join('') + `<option value="" ${cur ? '' : 'selected'}>Travelling or miscellaneous</option>`;
+  // the restaurants, sights and stays listed for a place, so a photo can be filed under one
+  const spotOptions = (title, cur) => {
+    const c = cityByTitle(title); if (!c) return '<option value="">No spot (not in a listed place)</option>';
+    const g = {}; (c.leg.stays || []).forEach(x => (g.Stay = g.Stay || []).push(x)); (c.leg.spots || []).forEach(x => (g[x.category || 'Other'] = g[x.category || 'Other'] || []).push(x));
+    return '<option value="">Which spot? (optional)</option>' + Object.entries(g).map(([k, a]) => `<optgroup label="${esc(k)}">${a.map(x => `<option value="${esc(x.id)}" ${cur === x.id ? 'selected' : ''}>${esc(x.title)}</option>`).join('')}</optgroup>`).join('');
+  };
+  // a spot within 150 m of where the photo was taken (only spots that have a pin)
+  function guessSpot(it) {
+    const c = cityByTitle(it.place); if (!c || it.lat == null || it.how !== 'gps' && it.how !== 'here') return '';
+    let best = null, bd = 0.15;
+    (c.leg.spots || []).concat(c.leg.stays || []).forEach(x => { if (x.lat == null) return; const d = C.distKm({ lat: it.lat, lng: it.lng }, { lat: x.lat, lng: x.lng }); if (d < bd) { bd = d; best = x.id; } });
+    return best || '';
+  }
 
   /* ---------- cards ---------- */
   function cardHtml(it) {
@@ -164,13 +178,16 @@ label.l{display:block;font:600 10.5px var(--mono);letter-spacing:.14em;text-tran
       <textarea class="field" rows="2" placeholder="What is this?" data-cap></textarea>
       <label class="l">Place</label>
       <select class="field" data-place>${placeOptions(it.place)}</select>
+      <label class="l">Spot</label>
+      <select class="field" data-spot>${spotOptions(it.place, it.spotId)}</select>
+      <input class="field" data-note maxlength="80" placeholder="Name of the spot, if it is not on the list" style="margin-top:8px">
       <p class="loc" data-loc></p>
       <div class="row" style="margin-top:8px"><button class="link" type="button" data-here>Use my location now</button><button class="link danger" type="button" data-remove>Remove from this batch</button></div>
       <span class="st" data-st></span>
     </div></article>`;
   }
   function locText(it) {
-    const where = it.place ? `<b>${esc(it.place)}</b>` : '<b>Not on the itinerary</b>';
+    const where = it.place ? `<b>${esc(it.place)}</b>` : '<b>Travelling or miscellaneous</b>';
     const src = { gps: 'pin from the photo', here: 'pin from your phone', itinerary: 'placed from the itinerary' }[it.how] || '<span class="warn">no pin</span>';
     return `${where} · ${src} · taken ${esc(it.local)}.`;
   }
@@ -180,6 +197,7 @@ label.l{display:block;font:600 10.5px var(--mono);letter-spacing:.14em;text-tran
     cv.getContext('2d').drawImage(it.after, 0, 0);
     el.querySelector('[data-loc]').innerHTML = locText(it);
     const sel = el.querySelector('[data-place]'); sel.innerHTML = placeOptions(it.place);
+    el.querySelector('[data-spot]').innerHTML = spotOptions(it.place, it.spotId);
   }
   function compare(it, on) {
     const el = document.querySelector(`[data-i="${it.idx}"] canvas`); if (!el || !it.preview) return;
@@ -218,10 +236,11 @@ label.l{display:block;font:600 10.5px var(--mono);letter-spacing:.14em;text-tran
         () => { card.querySelector('[data-loc]').innerHTML = '<span class="warn">Your phone would not share its location.</span> Pick a place above instead.'; }, { enableHighAccuracy: true, timeout: 12000 });
     }
   });
-  document.addEventListener('input', e => { const card = e.target.closest('.card'); const it = card && ITEMS[card.dataset.i]; if (it && e.target.matches('[data-cap]')) it.caption = e.target.value; });
+  document.addEventListener('input', e => { const card = e.target.closest('.card'); const it = card && ITEMS[card.dataset.i]; if (it && e.target.matches('[data-cap]')) it.caption = e.target.value; if (it && e.target.matches('[data-note]')) it.spotNote = e.target.value; });
   document.addEventListener('change', e => {
     const card = e.target.closest('.card'); const it = card && ITEMS[card.dataset.i];
     if (it && e.target.matches('[data-place]')) { chosePlace(it, e.target.value); render(it); }
+    if (it && e.target.matches('[data-spot]')) { it.spotId = e.target.value; it.spotTouched = true; }
     if (e.target.id === 'allPlace' && e.target.value !== '__') live().forEach(x => { chosePlace(x, e.target.value); render(x); });
   });
   // press and hold a photo to see the original
@@ -245,7 +264,7 @@ label.l{display:block;font:600 10.5px var(--mono);letter-spacing:.14em;text-tran
         const thumb = await blob(it.after.width > 640 ? scaled(it.after, 640) : it.after, .8);
         const f = new FormData();
         f.append('image', full, 'photo.jpg'); f.append('thumb', thumb, 'thumb.jpg');
-        f.append('caption', it.caption); f.append('place', it.place || ''); f.append('legId', it.legId || ''); f.append('by', WHO_NOW);
+        f.append('caption', it.caption); f.append('place', it.place || ''); f.append('legId', it.legId || ''); f.append('by', WHO_NOW); f.append('spotId', it.spotId || ''); f.append('spotNote', (it.spotNote || '').trim());
         f.append('takenAt', new Date(it.instant).toISOString()); f.append('localTime', it.local || '');
         if (it.lat != null) { f.append('lat', it.lat); f.append('lng', it.lng); }
         const r = await fetch('/api/upload', { method: 'POST', headers: { 'x-trip-token': TOKEN }, body: f });
@@ -275,16 +294,19 @@ label.l{display:block;font:600 10.5px var(--mono);letter-spacing:.14em;text-tran
         <div class="f"><div class="meta">${esc([p.by, p.localTime].filter(Boolean).join(' · '))}</div>
         <input class="field" data-mcap value="${esc(p.caption || '')}" placeholder="Caption">
         <select class="field" data-mplace>${placeOptions(p.place || '')}</select>
+        <select class="field" data-mspot>${spotOptions(p.place || '', p.spotId || '')}</select>
+        <input class="field" data-mnote maxlength="80" value="${esc(p.spotNote || '')}" placeholder="Name of the spot, if not listed">
         ${POSTERS.length ? `<select class="field" data-mby><option value="">Posted by…</option>${POSTERS.map(n => `<option ${p.by === n ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>` : ''}
         <div class="acts"><button class="link" type="button" data-msave>Save changes</button><button class="link danger" type="button" data-mdel>Remove photo</button><span class="st" data-mst></span></div></div></div>`).join('');
     } catch (e) { box.innerHTML = '<p class="hint">Could not load the list.</p>'; }
   }
+  document.addEventListener('change', e => { const row = e.target.closest('.mgr'); if (row && e.target.matches('[data-mplace]')) row.querySelector('[data-mspot]').innerHTML = spotOptions(e.target.value, ''); });
   document.addEventListener('click', async e => {
     const row = e.target.closest('.mgr'); if (!row) return;
     const id = row.dataset.id, st = row.querySelector('[data-mst]'), h = { 'x-trip-token': TOKEN };
     if (e.target.closest('[data-msave]')) {
       const place = row.querySelector('[data-mplace]').value, c = cityByTitle(place);
-      const body = { caption: row.querySelector('[data-mcap]').value, place, legId: c ? c.leg.id : '' };
+      const body = { caption: row.querySelector('[data-mcap]').value, place, legId: c ? c.leg.id : '', spotId: row.querySelector('[data-mspot]').value, spotNote: row.querySelector('[data-mnote]').value.trim() };
       const by = row.querySelector('[data-mby]'); if (by) body.by = by.value;
       st.className = 'st'; st.textContent = 'Saving…';
       const r = await fetch('/api/photos?id=' + encodeURIComponent(id), { method: 'PATCH', headers: h, body: JSON.stringify(body) });

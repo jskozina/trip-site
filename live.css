@@ -156,3 +156,6 @@
 .past-chips .pc.extra{display:none}
 .past-chips.open .pc.extra{display:inline-flex}
 .past-chips .pc.more{cursor:pointer;background:transparent;color:var(--accent);border-color:var(--accent)}
+.lb .own input{background:#fff;border:0;padding:9px 10px;font:inherit;font-size:14px;min-width:0;width:200px}
+.lb .own select{max-width:100%}
+.lb .cap .tofind{display:block;margin-top:6px;font:600 10px var(--mono);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:#E8B04B}

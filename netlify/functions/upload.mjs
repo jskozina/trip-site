@@ -30,6 +30,8 @@ export default async (req) => {
     place: String(form.get('place') || '').slice(0, 80),
     legId: String(form.get('legId') || '').slice(0, 60),
     by: String(form.get('by') || '').slice(0, 30),
+    spotId: String(form.get('spotId') || '').slice(0, 60),          // a spot from the itinerary, if one was picked
+    spotNote: String(form.get('spotNote') || '').slice(0, 120),     // the name jotted down for a spot that is not on the list yet
     lat: num('lat'), lng: num('lng'),
     takenAt: String(form.get('takenAt') || new Date().toISOString()),   // ISO instant (UTC)
     localTime: String(form.get('localTime') || ''),                       // "2026-12-05 14:30" where it was taken

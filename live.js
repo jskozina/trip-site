@@ -234,7 +234,27 @@
     const m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}:\d{2})/.exec(p.localTime || ''); if (!m) return '';
     return `${+m[3]} ${MONTHS[+m[2] - 1]}, ${m[4]}`;
   }
-  const photoMeta = (p, withPlace) => [p.by, withPlace ? p.place : '', localLabel(p)].filter(Boolean).join(' · ');
+  // a photo can sit on a listed spot (spotId) or carry a jotted name for a spot that is not on the list yet (spotNote)
+  const spotIndex = () => {
+    if (S._spots) return S._spots;
+    const m = {}; S.model.cities.forEach(c => (c.leg.stays || []).concat(c.leg.spots || []).forEach(x => { m[x.id] = { id: x.id, title: x.title, legId: c.leg.id, cat: x.category || 'Stay' }; }));
+    return (S._spots = m);
+  };
+  const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  function spotOf(p) {
+    const idx = spotIndex(); if (p.spotId && idx[p.spotId]) return idx[p.spotId];
+    const n = norm(p.spotNote);                                  // once a jotted name is added to the itinerary it links up by itself
+    if (n.length >= 4) return Object.values(idx).find(s => (!p.legId || s.legId === p.legId) && (norm(s.title) === n || (n.length >= 5 && norm(s.title).includes(n)))) || null;
+    return null;
+  }
+  const spotLabel = p => { const s = spotOf(p); return s ? s.title : (p.spotNote || ''); };
+  const spotOptions = (legId, cur) => {
+    const c = S.model.cities.find(x => x.leg.id === legId);
+    if (!c) return '<option value="">No spot</option>';
+    const groups = {}; (c.leg.stays || []).forEach(x => (groups.Stay = groups.Stay || []).push(x)); (c.leg.spots || []).forEach(x => (groups[x.category || 'Other'] = groups[x.category || 'Other'] || []).push(x));
+    return '<option value="">Which spot? (optional)</option>' + Object.entries(groups).map(([g, a]) => `<optgroup label="${esc(g)}">${a.map(x => `<option value="${esc(x.id)}" ${cur === x.id ? 'selected' : ''}>${esc(x.title)}</option>`).join('')}</optgroup>`).join('');
+  };
+  const photoMeta = (p, withPlace) => [p.by, spotLabel(p), withPlace ? p.place : '', localLabel(p)].filter(Boolean).join(' · ');
   const ownerToken = () => { try { return localStorage.getItem('trip-post-token') || ''; } catch (e) { return ''; } };
   const nComments = id => (S.comments[id] || []).length;
   const thumbBtn = p => `<button class="lp" type="button" data-photo="${esc(p.id)}" title="${esc(p.caption || '')}"><img src="/api/photo?id=${esc(p.id)}&size=thumb" alt="${esc(p.caption || 'Trip photo')}" loading="lazy">${nComments(p.id) ? `<em class="cc">${nComments(p.id)}</em>` : ''}<span>${esc(p.caption || '')}${photoMeta(p, false) ? `<small>${esc(photoMeta(p, false))}</small>` : ''}</span></button>`;
@@ -304,20 +324,23 @@
     const close = () => { lb.remove(); document.removeEventListener('keydown', key); };
     const show = () => {
       const p = list[i];
-      const opts = S.model.cities.map(c => `<option value="${esc(c.leg.title)}" ${p.place === c.leg.title ? 'selected' : ''}>${esc(c.leg.title)}</option>`).join('') + `<option value="" ${S.model.cities.some(c => c.leg.title === p.place) ? '' : 'selected'}>Not on the itinerary</option>`;
-      lb.innerHTML = `<button class="x" type="button">Close</button>${p.lat != null ? '<button class="go" type="button">Show on map</button>' : ''}<img src="/api/photo?id=${esc(p.id)}" alt="${esc(p.caption || '')}"><div class="cap">${esc(p.caption || '')}<small>${esc(photoMeta(p, true))}</small></div><div class="cm" data-cm></div>${tok ? `<div class="own"><select data-oplace>${opts}</select><button type="button" data-osave>Save place</button><button type="button" data-odel>Remove photo</button><span class="ost"></span></div>` : ''}`;
+      const opts = S.model.cities.map(c => `<option value="${esc(c.leg.title)}" ${p.place === c.leg.title ? 'selected' : ''}>${esc(c.leg.title)}</option>`).join('') + `<option value="" ${S.model.cities.some(c => c.leg.title === p.place) ? '' : 'selected'}>Travelling or miscellaneous</option>`;
+      lb.innerHTML = `<button class="x" type="button">Close</button>${p.lat != null ? '<button class="go" type="button">Show on map</button>' : ''}<img src="/api/photo?id=${esc(p.id)}" alt="${esc(p.caption || '')}"><div class="cap">${esc(p.caption || '')}<small>${esc(photoMeta(p, true))}</small>${p.spotNote && !spotOf(p) ? '<em class="tofind">Name noted, details still to find</em>' : ''}</div><div class="cm" data-cm></div>${tok ? `<div class="own"><select data-oplace>${opts}</select><select data-ospot>${spotOptions(p.legId, p.spotId)}</select><input data-onote maxlength="80" placeholder="Spot name, if not listed" value="${esc(p.spotNote || '')}"><button type="button" data-osave>Save</button><button type="button" data-odel>Remove photo</button><span class="ost"></span></div>` : ''}`;
       lb.querySelector('.x').onclick = close;
       drawComments(lb.querySelector('[data-cm]'), p, tok);
       const go = lb.querySelector('.go'); if (go) go.onclick = () => { close(); flyTo([p.lat, p.lng], 13); $('#hero').scrollIntoView({ behavior: 'smooth' }); };
       if (tok) {
         const st = lb.querySelector('.ost');
+        const placeSel = lb.querySelector('[data-oplace]'), spotSel = lb.querySelector('[data-ospot]');
+        placeSel.onchange = () => { const c = S.model.cities.find(x => x.leg.title === placeSel.value); spotSel.innerHTML = spotOptions(c ? c.leg.id : '', ''); };
         lb.querySelector('[data-osave]').onclick = async () => {
-          const place = lb.querySelector('[data-oplace]').value, c = S.model.cities.find(x => x.leg.title === place);
+          const place = placeSel.value, c = S.model.cities.find(x => x.leg.title === place), spotId = spotSel.value, spotNote = lb.querySelector('[data-onote]').value.trim();
           st.textContent = 'Saving…';
           try {
-            const r = await fetch('/api/photos?id=' + encodeURIComponent(p.id), { method: 'PATCH', headers: { 'x-trip-token': tok }, body: JSON.stringify({ place, legId: c ? c.leg.id : '' }) });
+            const r = await fetch('/api/photos?id=' + encodeURIComponent(p.id), { method: 'PATCH', headers: { 'x-trip-token': tok }, body: JSON.stringify({ place, legId: c ? c.leg.id : '', spotId, spotNote }) });
             if (!r.ok) throw 0;
-            p.place = place; p.legId = c ? c.leg.id : ''; st.textContent = 'Saved'; photoMarkers(); decoratePhotos();
+            p.place = place; p.legId = c ? c.leg.id : ''; p.spotId = spotId; p.spotNote = spotNote; st.textContent = 'Saved'; photoMarkers(); decoratePhotos();
+            lb.querySelector('.cap small').textContent = photoMeta(p, true);
           } catch (e) { st.textContent = 'Not saved'; }
         };
         const del = lb.querySelector('[data-odel]');
@@ -342,7 +365,7 @@
     try {
       const r = await fetch('/api/photos?_=' + Math.floor(Date.now() / 30000)); if (!r.ok) throw 0;
       const list = await r.json(); if (!Array.isArray(list)) throw 0;
-      const sig = l => JSON.stringify(l.map(p => [p.id, p.place, p.legId, p.caption, p.by]));
+      const sig = l => JSON.stringify(l.map(p => [p.id, p.place, p.legId, p.caption, p.by, p.spotId, p.spotNote]));
       if (sig(list) !== sig(S.photos)) { S.photos = list; photoMarkers(); decoratePhotos(); }
     } catch (e) {}
     try {
@@ -390,7 +413,7 @@
     const list = S.photos.slice().sort(byNewest).slice(0, 24);
     el.hidden = !list.length; if (!list.length) return;
     const fresh = p => Date.now() - Date.parse(p.postedAt || p.takenAt) < 864e5;
-    el.querySelector('.lt-rail').innerHTML = list.map(p => `<button type="button" class="lt-it${fresh(p) ? ' new' : ''}" data-photo="${esc(p.id)}" title="${esc(p.caption || '')}"><i style="background-image:url('/api/photo?id=${esc(p.id)}&size=thumb')"></i><span>${esc(p.place || p.by || 'Photo')}</span><small>${esc(p.by && p.place ? p.by : localLabel(p).split(',')[0])}</small></button>`).join('');
+    el.querySelector('.lt-rail').innerHTML = list.map(p => `<button type="button" class="lt-it${fresh(p) ? ' new' : ''}" data-photo="${esc(p.id)}" title="${esc(p.caption || '')}"><i style="background-image:url('/api/photo?id=${esc(p.id)}&size=thumb')"></i><span>${esc(spotLabel(p) || p.place || p.by || 'Photo')}</span><small>${esc(p.by && p.place ? p.by : localLabel(p).split(',')[0])}</small></button>`).join('');
     el.querySelector('.lt-n').textContent = S.photos.length + (S.photos.length === 1 ? ' photo' : ' photos');
   }
   function decoratePhotos() {
@@ -409,7 +432,7 @@
     const slot = document.getElementById('nowPhotos'); if (!slot) return;
     const ids = S.model.cities.map(c => c.leg.id), titles = S.model.cities.map(c => c.leg.title);
     const other = S.photos.filter(p => !ids.includes(p.legId) && !titles.includes(p.place)).sort(byNewest);
-    slot.innerHTML = other.length ? `<p class="grp-label">Elsewhere</p><div class="lp-grid">${other.map(p => thumbBtn(p)).join('')}</div>` : '';
+    slot.innerHTML = other.length ? `<p class="grp-label">On the move and miscellaneous</p><div class="lp-grid">${other.map(p => thumbBtn(p)).join('')}</div>` : '';
   }
   /* ---------- the page follows the clock: what is done folds away, what is happening stays open ---------- */
   const chipIcon = cat => { try { return window.svgIcon && window.iconForCategory ? window.svgIcon(window.iconForCategory(cat), 12) : ''; } catch (e) { return ''; } };
