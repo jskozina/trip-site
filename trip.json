@@ -76,28 +76,28 @@
   },
   "music": {
     "2026-12-05": {
-      "note": "Raye-style soul and jazz-pop, in the order of the day.",
+      "note": "Ambient, optimistic electronic with classical leanings, good to walk to.",
       "albums": [
         {
           "when": "Morning, heading out to Katsuoji",
-          "artist": "Olivia Dean",
-          "title": "The Art of Loving",
-          "url": "https://music.apple.com/au/album/the-art-of-loving/1817609404",
-          "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/08/e2/21/08e22164-7c0b-1522-818f-e0e74f62dc49/25UMGIM69703.rgb.jpg/300x300bb.jpg"
+          "artist": "Four Tet",
+          "title": "Three",
+          "url": "https://music.apple.com/au/album/three/1729585296",
+          "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/09/5b/ad/095badfd-24fa-ac4f-6147-741d7ae666f6/3663729296894_cover.jpg/300x300bb.jpg"
         },
         {
           "when": "Afternoon, Namba and Shinsaibashi",
-          "artist": "RAYE",
-          "title": "THIS MUSIC MAY CONTAIN HOPE.",
-          "url": "https://music.apple.com/au/album/this-music-may-contain-hope/1871085677",
-          "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/50/05/10/5005106d-bb8a-32db-1172-f18405cf4a46/820200038890.jpg/300x300bb.jpg"
+          "artist": "Bonobo",
+          "title": "Fragments",
+          "url": "https://music.apple.com/au/album/fragments/1584968878",
+          "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/dc/a8/30/dca830e9-9ebd-6702-395c-0284e1ac6f87/dj.njmgrfro.png/300x300bb.jpg"
         },
         {
           "when": "Dusk, the castle and the train",
-          "artist": "Amy Winehouse",
-          "title": "Back to Black",
-          "url": "https://music.apple.com/au/album/back-to-black/1440856219",
-          "art": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/cf/3f/09/cf3f0994-980d-d8ed-088d-ae89af256b73/15UMGIM24224.rgb.jpg/300x300bb.jpg"
+          "artist": "Kiasmos",
+          "title": "Kiasmos",
+          "url": "https://music.apple.com/au/album/kiasmos/1451077320",
+          "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/60/f2/63/60f263ac-0348-2f85-30e7-2e4fb6655724/4050486109618_cover.jpg/300x300bb.jpg"
         }
       ]
     }
