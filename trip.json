@@ -137,7 +137,7 @@
         "https://images.unsplash.com/photo-1759746334715-fae30ec56600?q=80&w=1600&auto=format&fit=crop",
         "https://images.unsplash.com/photo-1782641246639-de594a187a03?q=80&w=1600&auto=format&fit=crop"
       ],
-      "body": "Day one: land at 19:00, train to the hotel, walk through Shinsekai, then on to Umeda for the night. Day two: check out, leave the big bag in a Namba Station locker, then the Midosuji line to Minoh-kayano and the bus to Katsuoji while it's light (sunset is 16:46). Back to Namba and Shinsaibashi in the afternoon, collect the bag and take the 7pm train to Kyoto from Osaka Station.",
+      "body": "Day one: land at 19:00, train to the hotel, walk through Shinsekai, then on to Umeda for the night. Day two: check out, leave the big bag in a locker at Umeda or Osaka Station, then the Midosuji line to Minoh-kayano and the bus to Katsuoji while it's light (sunset is 16:46). Back to Namba and Shinsaibashi in the afternoon, then Osaka Castle at dusk, collect the bag at Osaka Station and take the 7pm train to Kyoto.",
       "stays": [
         {
           "id": "osaka-hotel-pivot",
@@ -327,7 +327,8 @@
           "lat": 34.6872571,
           "lng": 135.5258546,
           "image": "https://images.unsplash.com/photo-1772169702269-b21b09282573?q=80&w=1600&auto=format&fit=crop",
-          "status": "idea"
+          "status": "shortlist",
+          "date": "2026-12-05"
         },
         {
           "id": "osaka-shitennoji",
