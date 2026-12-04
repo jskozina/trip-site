@@ -101,6 +101,11 @@
   }
   const homeClock = () => S.model.homeTz ? `Home ${esc(clock(now(), S.model.homeTz))}` : '';
 
+  /* the day's soundtrack: three albums in the order of the day, each an Apple Music link that opens in the app on a phone */
+  function musicBlock(st) {
+    const m = (S.data.music || {})[C.localParts(now(), st.tz || S.model.homeTz).date]; if (!m || !(m.albums || []).length) return '';
+    return `<div class="nc-sep"></div><div class="sndtrk"><span class="lb2">Today's soundtrack${m.note ? ' · ' + esc(m.note) : ''}</span>${m.albums.map(a => `<a class="sd" href="${esc(a.url)}" target="_blank" rel="noopener">${a.art ? `<img src="${esc(a.art)}" alt="" loading="lazy">` : ''}<span><small>${esc(a.when || '')}</small><b>${esc(a.title)}</b><i>${esc(a.artist)}</i></span></a>`).join('')}</div>`;
+  }
   function nowCardHtml() {
     const st = S.state, t = now();
     let pill = '', place = '', body = '';
@@ -135,7 +140,7 @@
       place = 'Home';
       body = `<div class="now-grid">${clk(st.tz)}${wxBlock(st)}</div>`;
     }
-    return `${pill}<h2 class="now-place">${place}</h2>${body}`;
+    return `${pill}<h2 class="now-place">${place}</h2>${body}${musicBlock(st)}`;
   }
 
   function updateCard(full) {

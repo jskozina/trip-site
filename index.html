@@ -1141,6 +1141,11 @@ function calMoveRowHtml(t, arriving){
   </a>`;
 }
 
+function soundtrackHtml(key){
+  const m = (window.TRIP_MUSIC || {})[key]; if(!m || !(m.albums||[]).length) return '';
+  return `<div class="sndtrk"><span class="lb2">Soundtrack${m.note ? ' · ' + esc(m.note) : ''}</span>${m.albums.map(a => `<a class="sd" href="${esc(a.url)}" target="_blank" rel="noopener">${a.art ? `<img src="${esc(a.art)}" alt="" loading="lazy">` : ''}<span><small>${esc(a.when||'')}</small><b>${esc(a.title)}</b><i>${esc(a.artist)}</i></span></a>`).join('')}</div>`;
+}
+
 function calDetailHtml(m){
   const dayLbl = new Intl.DateTimeFormat('en-AU', { weekday:'long', day:'numeric', month:'long' }).format(m.dt);
   let head = '', note = '';
@@ -1167,7 +1172,7 @@ function calDetailHtml(m){
   }
   const actRows = (m.acts || []).map(s => `<a class="cd-move" href="#item-${esc(s.id)}"><span class="cd-ico">${svgIcon(spotBucket(s.category).toLowerCase(), 18)}</span><span class="cd-main"><b>${esc(s.title)}</b><i><em class="cd-tag">On the day</em>${esc(s.category || '')}</i>${pill(s.status)}</span></a>`).join('');
   const rows = actRows + m.starts.map(t => calMoveRowHtml(t, false)).concat(m.ends.map(t => calMoveRowHtml(t, true))).join('');
-  return `<div class="cd-head"><span class="cd-date">${esc(dayLbl)}</span><button type="button" class="cd-close" aria-label="Close">×</button></div>${head}${note}${rows ? `<div class="cd-moves">${rows}</div>` : ''}`;
+  return `<div class="cd-head"><span class="cd-date">${esc(dayLbl)}</span><button type="button" class="cd-close" aria-label="Close">×</button></div>${head}${note}${rows ? `<div class="cd-moves">${rows}</div>` : ''}${soundtrackHtml(m.key)}`;
 }
 
 function calSelect(key){
@@ -1310,6 +1315,7 @@ function animateCount(el, target){
 
 function render(data){
   AIRLINES = data.airlines || {};
+  window.TRIP_MUSIC = data.music || {};
   const t = data.trip || {};
   document.title = t.title || 'Itinerary';
   $('title').textContent = t.title || '';

@@ -49,6 +49,10 @@ for (const t of times) {
   assert.ok(!/undefined|NaN|\[object/.test(card + created.map(e => e.innerHTML).join('')), `bad token at ${t}: ` + (card + created.map(e => e.innerHTML).join('')).match(/.{30}(undefined|NaN|\[object).{30}/)?.[0]);
   console.log(t, '->', card.match(/live-pill[^>]*>.*?<\/span><h2 class="now-place">(.*?)<\/h2>/)?.[1].replace(/<[^>]+>/g, ''));
 }
+window.__NOW__ = Date.parse('2026-12-05T01:00:00Z'); window.TripLive._S.started = false; for (const k of Object.keys(reg)) delete reg[k]; window.TripLive.init(data);
+await new Promise(r => setTimeout(r, 30));
+assert.ok(reg.nowCard.innerHTML.includes('Today&#39;s soundtrack') || reg.nowCard.innerHTML.includes("Today's soundtrack"), 'soundtrack missing on a day that has one');
+assert.ok(reg.nowCard.innerHTML.includes('music.apple.com'), 'album links missing');
 assert.ok(created.some(e => e.className === 'live-leg' && e.innerHTML.includes('data-clk')), 'leg clocks missing');
 assert.ok(created.some(e => e.className === 'past-chips' && e.innerHTML.includes('Was on the list')), 'past chips missing');
 assert.ok(created.some(e => e.className === 'leg-photos' && e.innerHTML.includes('Thames at dawn')), 'leg photos missing');
