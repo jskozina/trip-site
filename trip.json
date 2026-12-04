@@ -1813,7 +1813,74 @@
           "status": "booked"
         }
       ],
-      "spots": []
+      "spots": [
+        {
+          "id": "bali-tegalalang-rice-terrace",
+          "title": "Tegalalang Rice Terrace",
+          "category": "See",
+          "status": "idea"
+        },
+        {
+          "id": "bali-gunung-kawi-sebatu",
+          "title": "Gunung Kawi Sebatu",
+          "category": "See",
+          "status": "idea"
+        },
+        {
+          "id": "bali-tirta-empul",
+          "title": "Tirta Empul Temple",
+          "category": "See",
+          "body": "A working holy spring, so dress for a temple (sarong provided) and expect queues at the bathing pools.",
+          "status": "idea"
+        },
+        {
+          "id": "bali-goa-gajah",
+          "title": "Goa Gajah (Elephant Cave)",
+          "category": "See",
+          "status": "idea"
+        },
+        {
+          "id": "bali-ubud-monkey-forest",
+          "title": "Ubud Monkey Forest",
+          "category": "See",
+          "body": "Macaques grab phones, sunglasses and bags, so keep everything zipped away.",
+          "status": "idea"
+        },
+        {
+          "id": "bali-tibumana-waterfall",
+          "title": "Tibumana Waterfall",
+          "category": "See",
+          "body": "Steps down to the falls, slippery in the wet season.",
+          "status": "idea"
+        },
+        {
+          "id": "bali-tegenungan-waterfall",
+          "title": "Tegenungan Waterfall",
+          "category": "See",
+          "body": "Busy and a lot of steps back up, go early. Slippery in the wet season.",
+          "status": "idea"
+        },
+        {
+          "id": "bali-penglipuran-village",
+          "title": "Penglipuran Village",
+          "category": "See",
+          "status": "idea"
+        },
+        {
+          "id": "bali-lake-batur",
+          "title": "Lake Batur",
+          "category": "See",
+          "body": "Up in the hills, cooler and often cloudy by afternoon. The sunrise trek means a 2am start, not realistic with the late flight home.",
+          "status": "idea"
+        },
+        {
+          "id": "bali-sangeh-monkey-forest",
+          "title": "Sangeh Monkey Forest",
+          "category": "See",
+          "body": "Quieter than the Ubud one, so only worth it if you skip Ubud's. Same rule: hold on to your phone and glasses.",
+          "status": "idea"
+        }
+      ]
     },
     {
       "id": "dps-bne",
