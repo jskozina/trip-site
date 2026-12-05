@@ -425,7 +425,7 @@
         "https://images.unsplash.com/photo-1764418365982-742441557a6c?q=80&w=1600&auto=format&fit=crop",
         "https://images.unsplash.com/photo-1698618988744-737573cb6a7a?q=80&w=1600&auto=format&fit=crop"
       ],
-      "body": "",
+      "body": "Day two: coffee and a charger near the station, then e-bikes once the rain stops (about 1pm) to Kiyomizu-dera for sunset, then Gion and Hanami-koji at dusk. Day three: Arashiyama early, Kinkaku-ji in the afternoon, Funaoka Onsen to finish (it opens at 3pm). Day four: Fushimi Inari at 7am on the way, then Nara for the deer and Todaiji. Day five is the 8:31 train to Takayama.",
       "stays": [
         {
           "id": "kyoto-naomi-apartment",
@@ -499,7 +499,8 @@
           "lng": 135.784661,
           "image": "https://images.unsplash.com/photo-1578399337856-c661ba5e5cec?q=80&w=1600&auto=format&fit=crop",
           "body": "Famous wooden stage jutting out over the hillside, built without a single nail.",
-          "status": "idea"
+          "status": "shortlist",
+          "date": "2026-12-06"
         },
         {
           "id": "kyoto-chaochao-gyoza",
@@ -560,8 +561,7 @@
           "lng": 135.7824263,
           "image": "https://images.unsplash.com/photo-1754672519581-6cc77e8a3a00?q=80&w=1600&auto=format&fit=crop",
           "body": "Vermilion shrine with one of Japan's largest torii gates and a strolling garden behind it.",
-          "status": "shortlist",
-          "date": "2026-12-06"
+          "status": "shortlist"
         },
         {
           "id": "kyoto-blue-bottle",
@@ -580,8 +580,7 @@
           "lng": 135.7944841,
           "image": "https://images.unsplash.com/photo-1753544998359-ebb32c65ae47?q=80&w=1600&auto=format&fit=crop",
           "body": "Zen temple with a brick Meiji-era aqueduct running through the grounds.",
-          "status": "shortlist",
-          "date": "2026-12-06"
+          "status": "shortlist"
         },
         {
           "id": "kyoto-philosophers-path",
@@ -591,8 +590,7 @@
           "lng": 135.7942948,
           "image": "https://images.unsplash.com/photo-1757829316010-029a3476512a?q=80&w=1600&auto=format&fit=crop",
           "body": "Canal-side walking path between Ginkaku-ji and Nanzen-ji, named for a philosophy professor who walked it daily.",
-          "status": "shortlist",
-          "date": "2026-12-06"
+          "status": "shortlist"
         },
         {
           "id": "kyoto-flow-nosy-coffee",
@@ -855,8 +853,9 @@
           "lat": 35.0395293,
           "lng": 135.7295373,
           "image": "https://images.unsplash.com/photo-1610265082060-7234c9de51ab?q=80&w=1600&auto=format&fit=crop",
-          "status": "idea",
-          "body": "Gold-leaf pavilion over a pond in the north-west. About 40 minutes by bus from Kyoto Station, and busy by late morning."
+          "status": "shortlist",
+          "body": "Gold-leaf pavilion over a pond in the north-west. About 40 minutes by bus from Kyoto Station, and busy by late morning.",
+          "date": "2026-12-07"
         },
         {
           "id": "kyoto-hanamikoji",
@@ -865,8 +864,9 @@
           "lat": 35.0054882,
           "lng": 135.775126,
           "image": "https://images.unsplash.com/photo-1652276353055-567fe5e11007?q=80&w=1600&auto=format&fit=crop",
-          "status": "idea",
-          "body": "Gion's main street of wooden teahouses, best around dusk. Photography is banned on the private side lanes off it."
+          "status": "shortlist",
+          "body": "Gion's main street of wooden teahouses, best around dusk. Photography is banned on the private side lanes off it.",
+          "date": "2026-12-06"
         },
         {
           "id": "kyoto-pontocho",
@@ -970,7 +970,8 @@
           "lng": 135.7444985,
           "body": "Historic public bath in Kita ward. Cash only, bring coins for a locker. The tattoo policy is unclear, so ask at the door.",
           "image": "https://images.unsplash.com/photo-1764057146162-64aaea28494a?q=80&w=1600&auto=format&fit=crop",
-          "status": "idea"
+          "status": "idea",
+          "date": "2026-12-07"
         },
         {
           "id": "kyoto-arashiyama-fufu-no-yu",
@@ -991,6 +992,22 @@
           "body": "About 10 minutes uphill from Kurama Station, or take the onsen's free shuttle.",
           "image": "https://plus.unsplash.com/premium_photo-1682096873726-eff84bfb8423?q=80&w=1600&auto=format&fit=crop",
           "status": "idea"
+        },
+        {
+          "id": "kyoto-kurasu",
+          "title": "Kurasu Kyoto",
+          "category": "Drink",
+          "body": "Specialty coffee a few minutes' walk from Kyoto Station. Listed from 8am, though one listing says the stand opens at 7:30.",
+          "status": "shortlist",
+          "date": "2026-12-06"
+        },
+        {
+          "id": "kyoto-yodobashi",
+          "title": "Yodobashi Camera Kyoto",
+          "category": "Shop",
+          "body": "Electronics store beside Kyoto Tower, open from 9:30 including Sundays. Chargers and power banks, though I haven't confirmed stock.",
+          "status": "shortlist",
+          "date": "2026-12-06"
         }
       ]
     },
