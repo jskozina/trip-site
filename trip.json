@@ -854,7 +854,9 @@
           "category": "See",
           "lat": 35.0395293,
           "lng": 135.7295373,
-          "status": "idea"
+          "image": "https://images.unsplash.com/photo-1610265082060-7234c9de51ab?q=80&w=1600&auto=format&fit=crop",
+          "status": "idea",
+          "body": "Gold-leaf pavilion over a pond in the north-west. About 40 minutes by bus from Kyoto Station, and busy by late morning."
         },
         {
           "id": "kyoto-hanamikoji",
@@ -862,7 +864,9 @@
           "category": "See",
           "lat": 35.0054882,
           "lng": 135.775126,
-          "status": "idea"
+          "image": "https://images.unsplash.com/photo-1652276353055-567fe5e11007?q=80&w=1600&auto=format&fit=crop",
+          "status": "idea",
+          "body": "Gion's main street of wooden teahouses, best around dusk. Photography is banned on the private side lanes off it."
         },
         {
           "id": "kyoto-pontocho",
@@ -870,33 +874,41 @@
           "category": "Eat",
           "lat": 35.0042456,
           "lng": 135.7712126,
-          "status": "idea"
+          "image": "https://images.unsplash.com/photo-1768162126051-03efe13727d1?q=80&w=1600&auto=format&fit=crop",
+          "status": "idea",
+          "body": "Narrow lantern-lit lane of restaurants and bars between Shijo and Sanjo, one block off the Kamo River. Free to walk, but dinner here is usually dear."
         },
         {
           "id": "kyoto-izama",
           "title": "Izama",
           "category": "Eat",
           "body": "Restaurant in an old storehouse inside the Mitsui Garden Hotel Kyoto Shinmachi Bettei, serving Kyoto home-style obanzai dishes.",
+          "image": "https://images.unsplash.com/photo-1766582931800-fd79665257fa?q=80&w=1600&auto=format&fit=crop",
           "status": "idea"
         },
         {
           "id": "kyoto-tanabesou-aoishou",
           "title": "Tanabesou Aoishou",
           "category": "Eat",
-          "status": "idea"
+          "image": "https://plus.unsplash.com/premium_photo-1732753629946-5bfe4086ae30?q=80&w=1600&auto=format&fit=crop",
+          "status": "idea",
+          "body": "Restaurant on the second floor of a pickle and miso shop dating from 1898, near Demachiyanagi Station. Set meals built around Kyoto pickles, including a Saikyo miso grilled fish set."
         },
         {
           "id": "kyoto-miyako-yasai-kamo",
           "title": "Miyako Yasai Kamo",
           "category": "Eat",
           "body": "Buffet built around Kyoto-grown vegetables, with several branches including one near Kyoto Station.",
+          "image": "https://plus.unsplash.com/premium_photo-1769792732859-221d052e3b8a?q=80&w=1600&auto=format&fit=crop",
           "status": "idea"
         },
         {
-          "id": "kyoto-sushi-otetsu",
-          "title": "Sushi Otetsu",
+          "id": "kyoto-sushi-tetsu",
+          "title": "Sushi Tetsu",
           "category": "Eat",
-          "status": "idea"
+          "image": "https://images.unsplash.com/photo-1778327564859-d9155c7177d6?q=80&w=1600&auto=format&fit=crop",
+          "status": "idea",
+          "body": "Counter sushi in Pontocho, dinner most days with lunch on weekends, closed Wednesdays. Book ahead."
         },
         {
           "id": "kyoto-mishima-tei",
@@ -905,6 +917,7 @@
           "lat": 35.0084357,
           "lng": 135.7670768,
           "body": "Sukiyaki restaurant since 1873 at Sanjo and Teramachi. Needs a booking, and it is a splurge, with lunch cheaper than dinner.",
+          "image": "https://plus.unsplash.com/premium_photo-1661412855930-2936cf94e57a?q=80&w=1600&auto=format&fit=crop",
           "status": "idea"
         },
         {
@@ -914,30 +927,39 @@
           "lat": 35.0341627,
           "lng": 135.7739561,
           "body": "Long-running teahouse restaurant by Shimogamo Shrine serving Kyoto cuisine.",
+          "image": "https://images.unsplash.com/photo-1757829315758-24ad107fa49d?q=80&w=1600&auto=format&fit=crop",
           "status": "idea"
         },
         {
           "id": "kyoto-gion-yuki",
           "title": "Gion Yuki",
           "category": "Eat",
-          "status": "idea"
+          "image": "https://images.unsplash.com/photo-1767265581515-afe9ff46ad76?q=80&w=1600&auto=format&fit=crop",
+          "status": "idea",
+          "body": "Old-school Showa-style izakaya near Gion-Shijo, run by the Okamura Honke sake brewery, known for fresh fish and saba-zushi. Reportedly cash only and closed Sundays."
         },
         {
-          "id": "kyoto-masuya-sakaeten",
-          "title": "Masuya Sakaeten",
+          "id": "kyoto-masuya-sakaten",
+          "title": "Masuya Sakaten",
           "category": "Eat",
-          "status": "idea"
+          "image": "https://images.unsplash.com/photo-1791145305971-9e9ad49f2a90?q=80&w=1600&auto=format&fit=crop",
+          "status": "idea",
+          "body": "Sake bar from the Masuya liquor shop, serving half-cup pours from around Japan, standing or at the counter. Tasting sets and a beginner-friendly menu."
         },
         {
           "id": "kyoto-gion-niti",
           "title": "Gion Niti",
           "category": "Eat",
-          "status": "idea"
+          "url": "https://gion-niti.com",
+          "image": "https://images.unsplash.com/photo-1784025173567-9ed10b66fdc1?q=80&w=1600&auto=format&fit=crop",
+          "status": "idea",
+          "body": "Modern bar tucked into a Gion alley, with classic cocktails and some Italian food."
         },
         {
           "id": "kyoto-samurai-ninja-museum",
           "title": "Samurai and Ninja Museum",
           "category": "Do",
+          "image": "https://images.unsplash.com/photo-1688327044868-e358b414039c?q=80&w=1600&auto=format&fit=crop",
           "status": "idea"
         },
         {
@@ -947,6 +969,7 @@
           "lat": 35.0369487,
           "lng": 135.7444985,
           "body": "Historic public bath in Kita ward. Cash only, bring coins for a locker. The tattoo policy is unclear, so ask at the door.",
+          "image": "https://images.unsplash.com/photo-1764057146162-64aaea28494a?q=80&w=1600&auto=format&fit=crop",
           "status": "idea"
         },
         {
@@ -956,6 +979,7 @@
           "lat": 35.0114557,
           "lng": 135.6804022,
           "body": "Onsen in Arashiyama. Towels cost extra, and small tattoos have to be covered with stickers.",
+          "image": "https://images.unsplash.com/photo-1766485108563-4fa16ba48140?q=80&w=1600&auto=format&fit=crop",
           "status": "idea"
         },
         {
@@ -965,6 +989,7 @@
           "lat": 35.1192446,
           "lng": 135.776543,
           "body": "About 10 minutes uphill from Kurama Station, or take the onsen's free shuttle.",
+          "image": "https://plus.unsplash.com/premium_photo-1682096873726-eff84bfb8423?q=80&w=1600&auto=format&fit=crop",
           "status": "idea"
         }
       ]
