@@ -1146,6 +1146,22 @@ function soundtrackHtml(key){
   return `<div class="sndtrk"><span class="lb2">Soundtrack${m.note ? ' · ' + esc(m.note) : ''}</span>${m.albums.map(a => `<a class="sd" href="${esc(a.url)}" target="_blank" rel="noopener">${a.art ? `<img src="${esc(a.art)}" alt="" loading="lazy">` : ''}<span><small>${esc(a.when||'')}</small><b>${esc(a.title)}</b><i>${esc(a.artist)}</i></span></a>`).join('')}</div>`;
 }
 
+function videoId(u){ const m = String(u||'').match(/(?:shorts\/|youtu\.be\/|[?&]v=|embed\/)([\w-]{11})/); return m ? m[1] : ''; }
+/* a day's video(s): a poster you tap to play in place; vertical clips keep their tall shape. Also used by live.js. */
+function videoHtml(list, label){
+  const items = (list || []).map(v => ({ v, id: videoId(v.url) })).filter(x => x.id);
+  if(!items.length) return '';
+  return `<div class="vids"><span class="lb2">${esc(label || 'Video')}</span><div class="vid-row">${items.map(({v, id}) => `<div class="vid${v.vertical ? ' vert' : ''}"><div class="vid-frame"><button type="button" class="vid-play" data-vid="${id}" data-title="${esc(v.title || 'Video')}" aria-label="Play ${esc(v.title || 'video')}"><img src="https://i.ytimg.com/vi/${id}/${v.vertical ? 'oardefault' : 'hqdefault'}.jpg" alt="" loading="lazy"><span class="vid-btn"></span></button></div><div class="vid-meta"><b>${esc(v.title || 'Video')}</b>${v.vertical ? '<small>Vertical video</small>' : ''}<a href="${esc(v.url)}" target="_blank" rel="noopener">Open in YouTube</a></div></div>`).join('')}</div></div>`;
+}
+window.videoHtml = videoHtml;
+document.addEventListener('click', e => {
+  const b = e.target.closest('.vid-play'); if(!b) return;
+  const f = document.createElement('iframe');
+  f.src = `https://www.youtube.com/embed/${b.dataset.vid}?autoplay=1&playsinline=1&rel=0`;
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = b.dataset.title || 'Video';
+  b.replaceWith(f);
+});
+
 function calDetailHtml(m){
   const dayLbl = new Intl.DateTimeFormat('en-AU', { weekday:'long', day:'numeric', month:'long' }).format(m.dt);
   let head = '', note = '';
@@ -1172,7 +1188,7 @@ function calDetailHtml(m){
   }
   const actRows = (m.acts || []).map(s => `<a class="cd-move" href="#item-${esc(s.id)}"><span class="cd-ico">${svgIcon(spotBucket(s.category).toLowerCase(), 18)}</span><span class="cd-main"><b>${esc(s.title)}</b><i><em class="cd-tag">On the day</em>${esc(s.category || '')}</i>${pill(s.status)}</span></a>`).join('');
   const rows = actRows + m.starts.map(t => calMoveRowHtml(t, false)).concat(m.ends.map(t => calMoveRowHtml(t, true))).join('');
-  return `<div class="cd-head"><span class="cd-date">${esc(dayLbl)}</span><button type="button" class="cd-close" aria-label="Close">×</button></div>${head}${note}${rows ? `<div class="cd-moves">${rows}</div>` : ''}${soundtrackHtml(m.key)}`;
+  return `<div class="cd-head"><span class="cd-date">${esc(dayLbl)}</span><button type="button" class="cd-close" aria-label="Close">×</button></div>${head}${note}${rows ? `<div class="cd-moves">${rows}</div>` : ''}${videoHtml((window.TRIP_VIDEOS || {})[m.key], 'Video of the day')}${soundtrackHtml(m.key)}`;
 }
 
 function calSelect(key){
@@ -1316,6 +1332,7 @@ function animateCount(el, target){
 function render(data){
   AIRLINES = data.airlines || {};
   window.TRIP_MUSIC = data.music || {};
+  window.TRIP_VIDEOS = data.videos || {};
   const t = data.trip || {};
   document.title = t.title || 'Itinerary';
   $('title').textContent = t.title || '';

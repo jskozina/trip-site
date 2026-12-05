@@ -421,6 +421,20 @@
     el.querySelector('.lt-rail').innerHTML = list.map(p => `<button type="button" class="lt-it${fresh(p) ? ' new' : ''}" data-photo="${esc(p.id)}" title="${esc(p.caption || '')}"><i style="background-image:url('/api/photo?id=${esc(p.id)}&size=thumb')"></i><span>${esc(spotLabel(p) || p.place || p.by || 'Photo')}</span><small>${esc(p.by && p.place ? p.by : localLabel(p).split(',')[0])}</small></button>`).join('');
     el.querySelector('.lt-n').textContent = S.photos.length + (S.photos.length === 1 ? ' photo' : ' photos');
   }
+  /* the day videos that fall inside a stop, shown under its heading */
+  function decorateVideos() {
+    S.model.cities.forEach(c => {
+      const el = document.getElementById('leg-' + c.leg.id); if (!el) return;
+      const sum = el.querySelector('.leg-summary'); if (!sum) return;
+      const old = el.querySelector('.leg-videos'); if (old) old.remove();
+      const list = [];
+      Object.keys(S.data.videos || {}).sort().forEach(day => { if (day >= c.leg.start && day <= c.leg.end) (S.data.videos[day] || []).forEach(v => list.push(v)); });
+      const html = window.videoHtml ? window.videoHtml(list, list.length > 1 ? 'Videos' : 'Video') : '';
+      if (!html) return;
+      const box = document.createElement('div'); box.className = 'leg-videos'; box.innerHTML = html;
+      const ph = el.querySelector('.leg-photos'); if (ph) ph.before(box); else sum.after(box);
+    });
+  }
   function decoratePhotos() {
     latestStrip();
     S.model.cities.forEach(c => {
@@ -433,6 +447,7 @@
       box.innerHTML = `<p class="grp-label">From the road</p><div class="lp-grid">${mine.map(p => thumbBtn(p)).join('')}</div>`;
       sum.after(box);
     });
+    decorateVideos();
     // photos that don't belong to a stop (taken before the trip, in the air, somewhere off the itinerary)
     const slot = document.getElementById('nowPhotos'); if (!slot) return;
     const ids = S.model.cities.map(c => c.leg.id), titles = S.model.cities.map(c => c.leg.title);
@@ -504,6 +519,7 @@
     $('.masthead').after(lt);
     updateCard(true);
     decorateLegs();
+    decorateVideos();
     decoratePast();
     buildMap();
 
