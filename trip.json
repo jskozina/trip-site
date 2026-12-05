@@ -425,7 +425,7 @@
         "https://images.unsplash.com/photo-1764418365982-742441557a6c?q=80&w=1600&auto=format&fit=crop",
         "https://images.unsplash.com/photo-1698618988744-737573cb6a7a?q=80&w=1600&auto=format&fit=crop"
       ],
-      "body": "Day two: coffee and a charger near the station, then e-bikes once the rain stops (about 1pm) to Kiyomizu-dera for sunset, then Gion and Hanami-koji at dusk. Day three: Arashiyama early, Kinkaku-ji in the afternoon, Funaoka Onsen to finish (it opens at 3pm). Day four: Fushimi Inari at 7am on the way, then Nara for the deer and Todaiji. Day five is the 8:31 train to Takayama.",
+      "body": "Day two: coffee near the station, then e-bikes once the rain stops (about 1pm) to Kiyomizu-dera for sunset, then Gion and Hanami-koji at dusk. Day three: Arashiyama early, Kinkaku-ji in the afternoon, Funaoka Onsen to finish (it opens at 3pm). Day four: Fushimi Inari at 7am on the way, then Nara for the deer and Todaiji. Day five is the 8:31 train to Takayama.",
       "stays": [
         {
           "id": "kyoto-naomi-apartment",
@@ -998,14 +998,6 @@
           "title": "Kurasu Kyoto",
           "category": "Drink",
           "body": "Specialty coffee a few minutes' walk from Kyoto Station. Listed from 8am, though one listing says the stand opens at 7:30.",
-          "status": "shortlist",
-          "date": "2026-12-06"
-        },
-        {
-          "id": "kyoto-yodobashi",
-          "title": "Yodobashi Camera Kyoto",
-          "category": "Shop",
-          "body": "Electronics store beside Kyoto Tower, open from 9:30 including Sundays. Chargers and power banks, though I haven't confirmed stock.",
           "status": "shortlist",
           "date": "2026-12-06"
         }
