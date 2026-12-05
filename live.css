@@ -148,14 +148,6 @@
 .leg-card.past .leg-stats .v{font-size:12px;color:var(--faint)}
 .leg-card.past .leg-stats .k{display:none}
 .leg-card.past .leg-photos .grp-label{margin:18px 0 12px;font-size:16px}
-.past-chips{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 6px;align-items:center}
-.past-chips .pc-label{font:600 9.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-right:4px}
-.past-chips .pc{display:inline-flex;align-items:center;gap:5px;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:11px var(--mono);color:var(--muted);border:1px solid var(--line);padding:3px 8px;border-radius:12px;background:transparent}
-.past-chips .pc svg{flex:none;opacity:.55}
-.past-chips .pc.booked{color:var(--text);border-color:var(--text)}
-.past-chips .pc.extra{display:none}
-.past-chips.open .pc.extra{display:inline-flex}
-.past-chips .pc.more{cursor:pointer;background:transparent;color:var(--accent);border-color:var(--accent)}
 .lb .own input{background:#fff;border:0;padding:9px 10px;font:inherit;font-size:14px;min-width:0;width:200px}
 .lb .own select{max-width:100%}
 .lb .cap .tofind{display:block;margin-top:6px;font:600 10px var(--mono);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:#E8B04B}

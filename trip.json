@@ -107,14 +107,16 @@
       {
         "title": "Osaka: Day 1",
         "url": "https://www.youtube.com/shorts/dhtBnUMNySQ",
-        "vertical": true
+        "vertical": true,
+        "leg": "osaka"
       }
     ],
     "2026-12-05": [
       {
         "title": "Osaka Castle",
         "url": "https://www.youtube.com/shorts/ddSqO6adjZ0",
-        "vertical": true
+        "vertical": true,
+        "leg": "osaka"
       }
     ]
   },

@@ -428,7 +428,10 @@
       const sum = el.querySelector('.leg-summary'); if (!sum) return;
       const old = el.querySelector('.leg-videos'); if (old) old.remove();
       const list = [];
-      Object.keys(S.data.videos || {}).sort().forEach(day => { if (day >= c.leg.start && day <= c.leg.end) (S.data.videos[day] || []).forEach(v => list.push(v)); });
+      Object.keys(S.data.videos || {}).sort().forEach(day => (S.data.videos[day] || []).forEach(v => {
+        const home = v.leg || (S.model.cities.find(x => day >= x.leg.start && day <= x.leg.end) || {}).leg?.id;
+        if (home === c.leg.id) list.push(v);
+      }));
       const html = window.videoHtml ? window.videoHtml(list, list.length > 1 ? 'Videos' : 'Video') : '';
       if (!html) return;
       const box = document.createElement('div'); box.className = 'leg-videos'; box.innerHTML = html;
@@ -474,19 +477,6 @@
         const badge = media.querySelector('.now-badge');
         if (isNow && !badge) { const b = document.createElement('span'); b.className = 'now-badge'; b.textContent = 'Now'; media.appendChild(b); }
         if (!isNow && badge) badge.remove();
-      }
-      const content = el.querySelector('.leg-content'); if (!content) return;
-      let chips = content.querySelector('.past-chips');
-      if (!past) { if (chips) chips.remove(); return; }
-      if (!chips) {
-        const items = [].concat((c.leg.stays || []).map(x => ({ title: x.title, cat: 'stay', status: x.status })), (c.leg.spots || []).map(x => ({ title: x.title, cat: x.category, status: x.status })));
-        if (!items.length) return;
-        chips = document.createElement('div'); chips.className = 'past-chips';
-        items.sort((a, b) => (b.status === 'booked') - (a.status === 'booked'));
-        const MAX = 12;
-        chips.innerHTML = `<span class="pc-label">Was on the list</span>` + items.map((x, i) => `<span class="pc ${esc(x.status || 'idea')}${i >= MAX ? ' extra' : ''}" title="${esc(x.title)}">${x.cat === 'stay' ? '' : chipIcon(x.cat)}${esc(x.title)}</span>`).join('') + (items.length > MAX ? `<button type="button" class="pc more">+${items.length - MAX} more</button>` : '');
-        const more = chips.querySelector && chips.querySelector('.more'); if (more) more.onclick = () => { chips.classList.add('open'); more.remove(); };
-        content.appendChild(chips);
       }
     });
     // journeys that are over drop off the page entirely
