@@ -1,6 +1,7 @@
 // POST /api/upload  (multipart: image, thumb, caption, lat, lng, takenAt, place, grade)
 // Header x-trip-token must match the UPLOAD_TOKEN environment variable on Netlify.
 import { getStore } from '@netlify/blobs';
+const tokenOk = (got, want) => !!want && typeof got === 'string' && got.trim().toLowerCase() === String(want).trim().toLowerCase();
 
 export const config = { path: '/api/upload' };
 
@@ -10,7 +11,7 @@ export default async (req) => {
   if (req.method !== 'POST') return json({ error: 'POST only' }, 405);
   const expected = process.env.UPLOAD_TOKEN;
   if (!expected) return json({ error: 'UPLOAD_TOKEN is not set on Netlify yet' }, 503);
-  if (req.headers.get('x-trip-token') !== expected) return json({ error: 'Wrong token' }, 401);
+  if (!tokenOk(req.headers.get('x-trip-token'), expected)) return json({ error: 'Wrong token' }, 401);
 
   let form;
   try { form = await req.formData(); } catch { return json({ error: 'Bad upload' }, 400); }

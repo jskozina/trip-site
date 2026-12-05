@@ -3,6 +3,7 @@
 // DELETE /api/photos?id=..   -> remove a photo (needs the upload token)
 // PATCH  /api/photos?id=..   -> change place, spot, caption or who posted it (needs the upload token)
 import { getStore } from '@netlify/blobs';
+const tokenOk = (got, want) => !!want && typeof got === 'string' && got.trim().toLowerCase() === String(want).trim().toLowerCase();
 
 export const config = { path: ['/api/photos', '/api/photo'] };
 
@@ -23,7 +24,7 @@ export default async (req) => {
   }
 
   if (req.method === 'PATCH') {
-    if (!process.env.UPLOAD_TOKEN || req.headers.get('x-trip-token') !== process.env.UPLOAD_TOKEN) return json({ error: 'Not allowed' }, 401, { 'cache-control': 'no-store' });
+    if (!tokenOk(req.headers.get('x-trip-token'), process.env.UPLOAD_TOKEN)) return json({ error: 'Not allowed' }, 401, { 'cache-control': 'no-store' });
     const id = (url.searchParams.get('id') || '').replace(/[^a-z0-9-]/gi, '');
     let body; try { body = await req.json(); } catch { return json({ error: 'Bad request' }, 400, { 'cache-control': 'no-store' }); }
     const index = (await store.get('index.json', { type: 'json' })) || [];
@@ -36,7 +37,7 @@ export default async (req) => {
   }
 
   if (req.method === 'DELETE') {
-    if (req.headers.get('x-trip-token') !== process.env.UPLOAD_TOKEN || !process.env.UPLOAD_TOKEN) return json({ error: 'Not allowed' }, 401, { 'cache-control': 'no-store' });
+    if (!tokenOk(req.headers.get('x-trip-token'), process.env.UPLOAD_TOKEN)) return json({ error: 'Not allowed' }, 401, { 'cache-control': 'no-store' });
     const id = (url.searchParams.get('id') || '').replace(/[^a-z0-9-]/gi, '');
     const index = (await store.get('index.json', { type: 'json' })) || [];
     await store.setJSON('index.json', index.filter(p => p.id !== id));

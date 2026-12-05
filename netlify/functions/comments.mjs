@@ -2,6 +2,7 @@
 // POST   /api/comments?id=PHOTO   -> add a comment {name, text}. Open to anyone with the link (family).
 // DELETE /api/comments?id=PHOTO&cid=COMMENT -> remove one (needs the upload token)
 import { getStore } from '@netlify/blobs';
+const tokenOk = (got, want) => !!want && typeof got === 'string' && got.trim().toLowerCase() === String(want).trim().toLowerCase();
 
 export const config = { path: '/api/comments' };
 
@@ -32,7 +33,7 @@ export default async (req) => {
   }
 
   if (req.method === 'DELETE') {
-    if (!process.env.UPLOAD_TOKEN || req.headers.get('x-trip-token') !== process.env.UPLOAD_TOKEN) return json({ error: 'Not allowed' }, 401);
+    if (!tokenOk(req.headers.get('x-trip-token'), process.env.UPLOAD_TOKEN)) return json({ error: 'Not allowed' }, 401);
     const cid = (url.searchParams.get('cid') || '').replace(/[^a-z0-9-]/gi, '');
     const list = (await store.get(`cm/${id}.json`, { type: 'json' })) || [];
     const next = list.filter(c => c.id !== cid);
