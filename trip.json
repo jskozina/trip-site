@@ -847,6 +847,125 @@
           "image": "https://images.unsplash.com/photo-1754887966296-7d2b70f96dae?q=80&w=1600&auto=format&fit=crop",
           "body": "Coffee brewed entirely on HARIO's own glassware, on the picturesque Ishibei-koji lane near Kodaiji.",
           "status": "idea"
+        },
+        {
+          "id": "kyoto-kinkakuji",
+          "title": "Kinkaku-ji",
+          "category": "See",
+          "lat": 35.0395293,
+          "lng": 135.7295373,
+          "status": "idea"
+        },
+        {
+          "id": "kyoto-hanamikoji",
+          "title": "Hanami-koji Street",
+          "category": "See",
+          "lat": 35.0054882,
+          "lng": 135.775126,
+          "status": "idea"
+        },
+        {
+          "id": "kyoto-pontocho",
+          "title": "Pontocho",
+          "category": "Eat",
+          "lat": 35.0042456,
+          "lng": 135.7712126,
+          "status": "idea"
+        },
+        {
+          "id": "kyoto-izama",
+          "title": "Izama",
+          "category": "Eat",
+          "body": "Restaurant in an old storehouse inside the Mitsui Garden Hotel Kyoto Shinmachi Bettei, serving Kyoto home-style obanzai dishes.",
+          "status": "idea"
+        },
+        {
+          "id": "kyoto-tanabesou-aoishou",
+          "title": "Tanabesou Aoishou",
+          "category": "Eat",
+          "status": "idea"
+        },
+        {
+          "id": "kyoto-miyako-yasai-kamo",
+          "title": "Miyako Yasai Kamo",
+          "category": "Eat",
+          "body": "Buffet built around Kyoto-grown vegetables, with several branches including one near Kyoto Station.",
+          "status": "idea"
+        },
+        {
+          "id": "kyoto-sushi-otetsu",
+          "title": "Sushi Otetsu",
+          "category": "Eat",
+          "status": "idea"
+        },
+        {
+          "id": "kyoto-mishima-tei",
+          "title": "Mishima-tei",
+          "category": "Eat",
+          "lat": 35.0084357,
+          "lng": 135.7670768,
+          "body": "Sukiyaki restaurant since 1873 at Sanjo and Teramachi. Needs a booking, and it is a splurge, with lunch cheaper than dinner.",
+          "status": "idea"
+        },
+        {
+          "id": "kyoto-shimogamo-saryo",
+          "title": "Shimogamo Saryo",
+          "category": "Eat",
+          "lat": 35.0341627,
+          "lng": 135.7739561,
+          "body": "Long-running teahouse restaurant by Shimogamo Shrine serving Kyoto cuisine.",
+          "status": "idea"
+        },
+        {
+          "id": "kyoto-gion-yuki",
+          "title": "Gion Yuki",
+          "category": "Eat",
+          "status": "idea"
+        },
+        {
+          "id": "kyoto-masuya-sakaeten",
+          "title": "Masuya Sakaeten",
+          "category": "Eat",
+          "status": "idea"
+        },
+        {
+          "id": "kyoto-gion-niti",
+          "title": "Gion Niti",
+          "category": "Eat",
+          "status": "idea"
+        },
+        {
+          "id": "kyoto-samurai-ninja-museum",
+          "title": "Samurai and Ninja Museum",
+          "category": "Do",
+          "status": "idea"
+        },
+        {
+          "id": "kyoto-funaoka-onsen",
+          "title": "Funaoka Onsen",
+          "category": "Do",
+          "lat": 35.0369487,
+          "lng": 135.7444985,
+          "body": "Historic public bath in Kita ward. Cash only, bring coins for a locker. The tattoo policy is unclear, so ask at the door.",
+          "status": "idea"
+        },
+        {
+          "id": "kyoto-arashiyama-fufu-no-yu",
+          "title": "Arashiyama Fufu no Yu",
+          "category": "Do",
+          "lat": 35.0114557,
+          "lng": 135.6804022,
+          "body": "Onsen in Arashiyama. Towels cost extra, and small tattoos have to be covered with stickers.",
+          "status": "idea"
+        },
+        {
+          "id": "kyoto-kurama-onsen",
+          "title": "Kurama Onsen",
+          "category": "Do",
+          "lat": 35.1192446,
+          "lng": 135.776543,
+          "body": "About 10 minutes uphill from Kurama Station, or take the onsen's free shuttle.",
+          "status": "idea"
         }
       ]
     },
