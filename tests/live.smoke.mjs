@@ -33,8 +33,10 @@ globalThis.fetch = async (u) => {
     return { ok: true, json: async () => (n === 1 ? mk() : Array.from({ length: n }, mk)) };
   }
   if (u.startsWith('/api/photos')) return { ok: true, json: async () => [{ id: 'a', caption: 'Thames at dawn', place: 'Kyoto', legId: 'kyoto', localTime: '2026-12-05 07:58', takenAt: '2026-12-04T20:58:00Z', lat: 51.5, lng: -0.1 }] };
+  if (u.startsWith('/api/videos')) return { ok: true, json: async () => [{ id: 'v1', date: '2026-12-06', title: 'Posted from the phone', url: 'https://www.youtube.com/shorts/abcdefghijk', vertical: true, leg: 'kyoto' }] };
   return { ok: false, json: async () => ({}) };
 };
+globalThis.videoHtml = (list) => (list || []).map(v => v.title).join('|');
 globalThis.TripCore = require('../live-core.js');
 require('../live.js');
 
@@ -55,5 +57,6 @@ assert.ok(reg.nowCard.innerHTML.includes('Today&#39;s soundtrack') || reg.nowCar
 assert.ok(reg.nowCard.innerHTML.includes('music.apple.com'), 'album links missing');
 assert.ok(created.some(e => e.className === 'live-leg' && e.innerHTML.includes('data-clk')), 'leg clocks missing');
 assert.ok(!created.some(e => e.className === 'past-chips'), 'past chips should be gone');
+assert.ok(created.some(e => e.className === 'leg-videos' && e.innerHTML.includes('Posted from the phone')), 'posted videos missing');
 assert.ok(created.some(e => e.className === 'leg-photos' && e.innerHTML.includes('Thames at dawn')), 'leg photos missing');
 console.log('smoke test passed');

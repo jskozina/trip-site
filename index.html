@@ -1154,6 +1154,8 @@ function videoHtml(list, label){
   return `<div class="vids"><span class="lb2">${esc(label || 'Video')}</span><div class="vid-row">${items.map(({v, id}) => `<div class="vid${v.vertical ? ' vert' : ''}"><div class="vid-frame"><button type="button" class="vid-play" data-vid="${id}" data-title="${esc(v.title || 'Video')}" aria-label="Play ${esc(v.title || 'video')}"><img src="https://i.ytimg.com/vi/${id}/${v.vertical ? 'oardefault' : 'hqdefault'}.jpg" alt="" loading="lazy"><span class="vid-btn"></span></button></div><div class="vid-meta"><b>${esc(v.title || 'Video')}</b>${v.vertical ? '<small>Vertical video</small>' : ''}<a href="${esc(v.url)}" target="_blank" rel="noopener">Open in YouTube</a></div></div>`).join('')}</div></div>`;
 }
 window.videoHtml = videoHtml;
+/* a day's videos: the ones in trip.json plus the ones posted from /post (live.js fills TRIP_VIDEOS_EXTRA) */
+window.videosOn = key => ((window.TRIP_VIDEOS || {})[key] || []).concat((window.TRIP_VIDEOS_EXTRA || {})[key] || []);
 document.addEventListener('click', e => {
   const b = e.target.closest('.vid-play'); if(!b) return;
   const f = document.createElement('iframe');
@@ -1188,7 +1190,7 @@ function calDetailHtml(m){
   }
   const actRows = (m.acts || []).map(s => `<a class="cd-move" href="#item-${esc(s.id)}"><span class="cd-ico">${svgIcon(spotBucket(s.category).toLowerCase(), 18)}</span><span class="cd-main"><b>${esc(s.title)}</b><i><em class="cd-tag">On the day</em>${esc(s.category || '')}</i>${pill(s.status)}</span></a>`).join('');
   const rows = actRows + m.starts.map(t => calMoveRowHtml(t, false)).concat(m.ends.map(t => calMoveRowHtml(t, true))).join('');
-  return `<div class="cd-head"><span class="cd-date">${esc(dayLbl)}</span><button type="button" class="cd-close" aria-label="Close">×</button></div>${head}${note}${rows ? `<div class="cd-moves">${rows}</div>` : ''}${videoHtml((window.TRIP_VIDEOS || {})[m.key], 'Video of the day')}${soundtrackHtml(m.key)}`;
+  return `<div class="cd-head"><span class="cd-date">${esc(dayLbl)}</span><button type="button" class="cd-close" aria-label="Close">×</button></div>${head}${note}${rows ? `<div class="cd-moves">${rows}</div>` : ''}${videoHtml(window.videosOn(m.key), 'Video of the day')}${soundtrackHtml(m.key)}`;
 }
 
 function calSelect(key){

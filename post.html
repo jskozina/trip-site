@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#FFFFFF">
-<title>Post photos</title>
+<title>Post photos and videos</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -86,6 +86,21 @@ label.l{display:block;font:600 10.5px var(--mono);letter-spacing:.14em;text-tran
     <div id="bar" class="bar" hidden><i></i></div>
     <div id="out"></div>
     <button class="btn" id="go" type="button" hidden>Post</button>
+
+    <h2>Add a day video</h2>
+    <p class="hint" style="margin-top:-6px;margin-bottom:6px">Paste a YouTube or Shorts link. It shows under that place and on that day in the calendar.</p>
+    <label class="l" for="vUrl">YouTube link</label>
+    <input class="field" id="vUrl" type="url" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="https://www.youtube.com/shorts/…">
+    <label class="l" for="vDay">Day</label>
+    <select class="field" id="vDay"></select>
+    <label class="l" for="vLeg">Place</label>
+    <select class="field" id="vLeg"></select>
+    <label class="l" for="vTitle">Title</label>
+    <input class="field" id="vTitle" maxlength="80" placeholder="Kyoto: Day 1">
+    <label style="display:flex;gap:10px;align-items:center;margin:14px 0 0;font-size:14px"><input type="checkbox" id="vVert" style="width:18px;height:18px"> Vertical video (keeps its tall shape)</label>
+    <div id="vOut"></div>
+    <button class="btn accent" id="vAdd" type="button" style="margin-top:14px">Add video</button>
+    <div id="vList" style="margin-top:18px"></div>
 
     <h2>Posted so far</h2>
     <p class="hint" style="margin-top:-6px;margin-bottom:14px">Fix a place, spot or caption, or remove a photo.</p>
@@ -321,6 +336,66 @@ label.l{display:block;font:600 10.5px var(--mono);letter-spacing:.14em;text-tran
     }
   });
 
+  /* ---------- day videos ---------- */
+  const pad = n => String(n).padStart(2, '0');
+  const dayLabel = d => { const [y, m, dd] = d.split('-').map(Number); return new Date(Date.UTC(y, m - 1, dd)).toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }); };
+  const legsOn = d => MODEL.cities.filter(c => d >= c.leg.start && d <= c.leg.end);
+  let TITLE_EDITED = false;
+  function suggestTitle() {
+    const leg = MODEL.cities.find(c => c.leg.id === $('#vLeg').value), d = $('#vDay').value;
+    if (!leg || TITLE_EDITED) return;
+    const n = Math.round((Date.parse(d) - Date.parse(leg.leg.start)) / 864e5) + 1;
+    $('#vTitle').value = n >= 1 ? `${leg.leg.title}: Day ${n}` : leg.leg.title;
+  }
+  function pickLegForDay() {
+    const on = legsOn($('#vDay').value); if (on.length) $('#vLeg').value = on[on.length - 1].leg.id;
+    suggestTitle();
+  }
+  function setupVideoForm(data) {
+    const t = data.trip || {}; if (!t.depart || !t.return) return;
+    const days = []; for (let ms = Date.parse(t.depart); ms <= Date.parse(t.return); ms += 864e5) { const d = new Date(ms); days.push(`${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`); }
+    const now = new Date(), today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+    $('#vDay').innerHTML = days.map(d => `<option value="${d}">${esc(dayLabel(d))}</option>`).join('');
+    $('#vDay').value = days.includes(today) ? today : days[0];
+    $('#vLeg').innerHTML = MODEL.cities.map(c => `<option value="${esc(c.leg.id)}">${esc(c.leg.title)}</option>`).join('');
+    pickLegForDay();
+    $('#vDay').onchange = () => { TITLE_EDITED = false; pickLegForDay(); };
+    $('#vLeg').onchange = () => { TITLE_EDITED = false; suggestTitle(); };
+    $('#vTitle').oninput = () => { TITLE_EDITED = true; };
+    $('#vUrl').oninput = e => { $('#vVert').checked = /\/shorts\//.test(e.target.value); };
+    $('#vAdd').onclick = addVideo;
+    loadVideos();
+  }
+  async function addVideo() {
+    const url = $('#vUrl').value.trim(); if (!url) { $('#vOut').innerHTML = '<div class="msg err">Paste the YouTube link first.</div>'; return; }
+    $('#vAdd').disabled = true; $('#vOut').innerHTML = '';
+    try {
+      const r = await fetch('/api/videos', { method: 'POST', headers: { 'x-trip-token': TOKEN }, body: JSON.stringify({ url, date: $('#vDay').value, leg: $('#vLeg').value, title: $('#vTitle').value.trim(), vertical: $('#vVert').checked }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || ('Could not add it (' + r.status + ')'));
+      $('#vOut').innerHTML = '<div class="msg ok">Added. <a href="/">See the trip</a></div>';
+      $('#vUrl').value = ''; $('#vVert').checked = false; TITLE_EDITED = false; suggestTitle(); loadVideos();
+    } catch (e) { $('#vOut').innerHTML = `<div class="msg err">${esc(e.message)}${/code/i.test(e.message) ? '. Check the posting code below.' : ''}</div>`; }
+    $('#vAdd').disabled = false;
+  }
+  async function loadVideos() {
+    const box = $('#vList');
+    try {
+      const r = await fetch('/api/videos?_=' + Date.now()); const list = await r.json();
+      if (!list.length) { box.innerHTML = '<p class="hint">No videos added from here yet.</p>'; return; }
+      box.innerHTML = list.slice().reverse().map(v => { const c = MODEL.cities.find(x => x.leg.id === v.leg);
+        return `<div class="mgr" data-vid="${esc(v.id)}" style="grid-template-columns:1fr"><div class="f"><div class="meta">${esc(dayLabel(v.date))}${c ? ' · ' + esc(c.leg.title) : ''}${v.vertical ? ' · vertical' : ''}</div><div><b>${esc(v.title)}</b></div><div class="acts"><a href="${esc(v.url)}" target="_blank" rel="noopener" style="font-size:13px">Open</a><button class="link danger" type="button" data-vdel>Remove video</button><span class="st" data-vst></span></div></div></div>`; }).join('');
+    } catch (e) { box.innerHTML = '<p class="hint">Could not load the list.</p>'; }
+  }
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('[data-vdel]'); if (!b) return;
+    const row = b.closest('[data-vid]'), st = row.querySelector('[data-vst]');
+    if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Tap again to remove'; setTimeout(() => { b.dataset.sure = ''; b.textContent = 'Remove video'; }, 4000); return; }
+    st.className = 'st'; st.textContent = 'Removing…';
+    const r = await fetch('/api/videos?id=' + encodeURIComponent(row.dataset.vid), { method: 'DELETE', headers: { 'x-trip-token': TOKEN } });
+    if (r.ok) row.remove(); else { st.className = 'st err'; st.textContent = 'Not removed'; }
+  });
+
   async function start() {
     const res = await fetch('/trip.json?_=' + Date.now()); const data = await res.json();
     MODEL = C.buildModel(data);
@@ -338,6 +413,7 @@ label.l{display:block;font:600 10.5px var(--mono);letter-spacing:.14em;text-tran
     $('#file').onchange = e => { addFiles(Array.from(e.target.files)); e.target.value = ''; };
     $('#go').onclick = send;
     $('#reset').onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
+    setupVideoForm(data);
     loadManager();
   }
   if (!TOKEN) {

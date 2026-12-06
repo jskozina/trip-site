@@ -5,7 +5,7 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-  const S = { photos: [], comments: {}, wx: {}, filter: 'all' };
+  const S = { photos: [], comments: {}, extraVideos: {}, wx: {}, filter: 'all' };
 
   /* ---------- icons ---------- */
   const WX = {
@@ -366,6 +366,15 @@
   }
 
   /* ---------- data loops ---------- */
+  /* videos posted from /post, kept apart from trip.json */
+  async function loadVideos() {
+    try {
+      const r = await fetch('/api/videos?_=' + Math.floor(Date.now() / 30000)); if (!r.ok) throw 0;
+      const list = await r.json(); if (!Array.isArray(list)) throw 0;
+      const by = {}; list.forEach(v => { (by[v.date] = by[v.date] || []).push(v); });
+      if (JSON.stringify(by) !== JSON.stringify(S.extraVideos)) { S.extraVideos = by; window.TRIP_VIDEOS_EXTRA = by; decorateVideos(); }
+    } catch (e) {}
+  }
   async function loadPhotos() {
     try {
       const r = await fetch('/api/photos?_=' + Math.floor(Date.now() / 30000)); if (!r.ok) throw 0;
@@ -428,7 +437,8 @@
       const sum = el.querySelector('.leg-summary'); if (!sum) return;
       const old = el.querySelector('.leg-videos'); if (old) old.remove();
       const list = [];
-      Object.keys(S.data.videos || {}).sort().forEach(day => (S.data.videos[day] || []).forEach(v => {
+      const days = Array.from(new Set(Object.keys(S.data.videos || {}).concat(Object.keys(S.extraVideos)))).sort();
+      days.forEach(day => ((S.data.videos || {})[day] || []).concat(S.extraVideos[day] || []).forEach(v => {
         const home = v.leg || (S.model.cities.find(x => day >= x.leg.start && day <= x.leg.end) || {}).leg?.id;
         if (home === c.leg.id) list.push(v);
       }));
@@ -522,8 +532,9 @@
     setInterval(() => updateCard(false), 1000);
     setInterval(() => { const a = sig(); refreshState(); if (a !== sig()) { placeMe(); drawRoute(); updateCard(true); decorateLegs(); } decoratePast(); }, 15000);
     setInterval(loadPhotos, 60000);
+    setInterval(loadVideos, 60000);
     setInterval(weatherLoop, 20 * 60e3);
-    weatherLoop(); loadPhotos();
+    weatherLoop(); loadPhotos(); loadVideos();
   }
 
   window.TripLive = { init, _S: S, focusNow, focusTrip, flyTo };
