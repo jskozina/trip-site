@@ -440,7 +440,7 @@
         "https://images.unsplash.com/photo-1764418365982-742441557a6c?q=80&w=1600&auto=format&fit=crop",
         "https://images.unsplash.com/photo-1698618988744-737573cb6a7a?q=80&w=1600&auto=format&fit=crop"
       ],
-      "body": "Day two: coffee at Kurasu, then Funaoka Onsen from 8am, then lunch. Watch the Kan'ei Gyoko procession on Karasuma-dori about 12:45, or at Nijo Castle's East Gate about 2pm. Bike to Kiyomizu-dera by about 4pm for the last light, then Gion and Hanami-koji at dusk. Day three: Arashiyama early, then Kinkaku-ji in the afternoon. Day four: Fushimi Inari at 7am on the way, then Nara for the deer and Todaiji. Day five is the 8:31 train to Takayama.",
+      "body": "Monday: Arashiyama at dawn, Fufu no Yu when it opens at noon, then Nishiki Market, Kiyomizu-dera for sunset (4:45pm), Ninenzaka, Gion and Pontocho. Tuesday: Fushimi Inari at 7am, Nara and Todaiji until early afternoon, then Kurama Onsen for a night soak. Wednesday is the 8:31 train to Takayama.",
       "stays": [
         {
           "id": "kyoto-naomi-apartment",
@@ -503,8 +503,9 @@
           "lat": 35.0050258,
           "lng": 135.764723,
           "image": "https://images.unsplash.com/photo-1742238545732-2346872e6049?q=80&w=1600&auto=format&fit=crop",
-          "body": "Kyoto's Kitchen - a narrow covered arcade of food stalls running five blocks.",
-          "status": "idea"
+          "body": "Kyoto's Kitchen, a narrow covered arcade of food stalls running five blocks. Most stalls close by about 5pm, so go in the afternoon.",
+          "status": "shortlist",
+          "date": "2026-12-07"
         },
         {
           "id": "kyoto-kiyomizudera",
@@ -515,7 +516,7 @@
           "image": "https://images.unsplash.com/photo-1578399337856-c661ba5e5cec?q=80&w=1600&auto=format&fit=crop",
           "body": "Famous wooden stage jutting out over the hillside, built without a single nail.",
           "status": "shortlist",
-          "date": "2026-12-06"
+          "date": "2026-12-07"
         },
         {
           "id": "kyoto-chaochao-gyoza",
@@ -556,7 +557,8 @@
           "lng": 135.7808431,
           "image": "https://images.unsplash.com/photo-1755457511018-038d9877d1cb?q=80&w=1600&auto=format&fit=crop",
           "body": "Preserved sloped lane of traditional shops leading up to Kiyomizu-dera.",
-          "status": "idea"
+          "status": "shortlist",
+          "date": "2026-12-07"
         },
         {
           "id": "kyoto-sannenzaka",
@@ -566,7 +568,8 @@
           "lng": 135.781008,
           "image": "https://images.unsplash.com/photo-1754394470166-788cd0f2f4b3?q=80&w=1600&auto=format&fit=crop",
           "body": "The steeper, older neighbour to Ninenzaka - legend says a stumble here brings bad luck.",
-          "status": "idea"
+          "status": "shortlist",
+          "date": "2026-12-07"
         },
         {
           "id": "kyoto-heian-jingu",
@@ -646,7 +649,7 @@
           "image": "https://images.unsplash.com/photo-1759200263591-3e5394f4b4ff?q=80&w=1600&auto=format&fit=crop",
           "body": "Kyoto's geisha district - best explored early evening.",
           "status": "shortlist",
-          "date": "2026-12-06"
+          "date": "2026-12-07"
         },
         {
           "id": "kyoto-gion-duck-rice",
@@ -870,7 +873,7 @@
           "image": "https://images.unsplash.com/photo-1610265082060-7234c9de51ab?q=80&w=1600&auto=format&fit=crop",
           "status": "shortlist",
           "body": "Gold-leaf pavilion over a pond in the north-west. About 40 minutes by bus from Kyoto Station, and busy by late morning.",
-          "date": "2026-12-07"
+          "date": "2026-12-06"
         },
         {
           "id": "kyoto-hanamikoji",
@@ -881,7 +884,7 @@
           "image": "https://images.unsplash.com/photo-1652276353055-567fe5e11007?q=80&w=1600&auto=format&fit=crop",
           "status": "shortlist",
           "body": "Gion's main street of wooden teahouses, best around dusk. Photography is banned on the private side lanes off it.",
-          "date": "2026-12-06"
+          "date": "2026-12-07"
         },
         {
           "id": "kyoto-pontocho",
@@ -890,8 +893,9 @@
           "lat": 35.0042456,
           "lng": 135.7712126,
           "image": "https://images.unsplash.com/photo-1768162126051-03efe13727d1?q=80&w=1600&auto=format&fit=crop",
-          "status": "idea",
-          "body": "Narrow lantern-lit lane of restaurants and bars between Shijo and Sanjo, one block off the Kamo River. Free to walk, but dinner here is usually dear."
+          "status": "shortlist",
+          "body": "Narrow lantern-lit lane of restaurants and bars between Shijo and Sanjo, one block off the Kamo River. Free to walk, but dinner here is usually dear.",
+          "date": "2026-12-07"
         },
         {
           "id": "kyoto-izama",
@@ -994,9 +998,10 @@
           "category": "Do",
           "lat": 35.0114557,
           "lng": 135.6804022,
-          "body": "Onsen in Arashiyama. Towels cost extra, and small tattoos have to be covered with stickers.",
+          "body": "Onsen next to Hankyu Arashiyama Station. It opens at noon, not earlier. Towels cost extra, and small tattoos have to be covered with stickers.",
           "image": "https://images.unsplash.com/photo-1766485108563-4fa16ba48140?q=80&w=1600&auto=format&fit=crop",
-          "status": "idea"
+          "status": "shortlist",
+          "date": "2026-12-07"
         },
         {
           "id": "kyoto-kurama-onsen",
@@ -1004,9 +1009,10 @@
           "category": "Do",
           "lat": 35.1192446,
           "lng": 135.776543,
-          "body": "About 10 minutes uphill from Kurama Station, or take the onsen's free shuttle.",
+          "body": "Outdoor bath in the hills north of Kyoto, open 10am to 9pm with last entry at 8pm. About 30 minutes from Demachiyanagi on the Eizan line, then the free shuttle from Kurama Station or a 10 minute walk uphill. The outdoor-only ticket is the cheaper one.",
           "image": "https://plus.unsplash.com/premium_photo-1682096873726-eff84bfb8423?q=80&w=1600&auto=format&fit=crop",
-          "status": "idea"
+          "status": "shortlist",
+          "date": "2026-12-08"
         },
         {
           "id": "kyoto-kurasu",
