@@ -1,6 +1,6 @@
 {
   "trip": {
-    "title": "Japan & Vietnam",
+    "title": "Japan, Vietnam & Bali",
     "depart": "2026-12-04",
     "return": "2026-12-30",
     "travellers": 1,
@@ -72,6 +72,10 @@
     "Vietravel Airlines": {
       "iata": "VU",
       "icao": "VAG"
+    },
+    "Sun PhuQuoc Airways": {
+      "iata": "9G",
+      "icao": "SPQ"
     }
   },
   "music": {
@@ -1090,7 +1094,7 @@
           "lat": 36.2578,
           "lng": 136.9066,
           "image": "https://images.unsplash.com/photo-1646220811667-dbcc0e386291?q=80&w=1600&auto=format&fit=crop",
-          "body": "UNESCO gassho-zukuri village. The Shiroyama viewpoint above it, a short uphill walk, gives the classic view over the thatched roofs.",
+          "body": "UNESCO gassho-zukuri village. The Shiroyama viewpoint above it, a 10 to 15 minute uphill walk, gives the classic view over the thatched roofs. Wear thick socks, as you take your shoes off in the houses.",
           "date": "2026-12-10",
           "status": "booked"
         },
@@ -1111,6 +1115,13 @@
           "date": "2026-12-09",
           "body": "Old merchant streets and sake breweries, an easy walk from the bus centre. You arrive around 12:15, so this is the afternoon.",
           "status": "shortlist"
+        },
+        {
+          "id": "takayama-green-hotel",
+          "title": "Takayama Green Hotel",
+          "category": "Do",
+          "body": "Went for the onsen and a massage.",
+          "status": "shortlist"
         }
       ]
     },
@@ -1126,7 +1137,7 @@
       "start": "2026-12-10",
       "end": "2026-12-10",
       "group": "Via Shirakawa-go",
-      "body": "Car 1, seat 07A, from Takayama Nohi Bus Center. Print the e-ticket email and be at the stop 10 minutes early, as you have to rebuy the ticket if you can't show it. No toilet on board.",
+      "body": "Car 1, seat 07A, from Takayama Nohi Bus Center. Print the e-ticket email and be at the stop 10 minutes early, as you have to rebuy the ticket if you can't show it. No toilet on board. On the day, took an earlier bus than this booking.",
       "status": "booked",
       "toPoint": {
         "name": "Shirakawa-go",
@@ -1191,9 +1202,120 @@
           "id": "kanazawa-higashi-chaya",
           "title": "Higashi Chaya district",
           "category": "See",
+          "body": "Old teahouse streets, best around dusk. Most shops close between 17:00 and 18:00. Dropped on the day for a rest and the onsen.",
+          "status": "idea"
+        },
+        {
+          "id": "kanazawa-tsuzumi-gate",
+          "title": "Tsuzumi Gate",
+          "category": "See",
+          "lat": 36.5781,
+          "lng": 136.6479,
           "date": "2026-12-10",
-          "body": "Old tea-house streets, best after the 16:35 arrival for dinner. Omicho Market and Kenroku-en will probably be closed by then.",
+          "body": "Giant wooden gate at the station's East Exit, best just after dark.",
           "status": "shortlist"
+        },
+        {
+          "id": "kanazawa-apa-spa",
+          "title": "APA Spa Kanazawa Chuo",
+          "category": "Do",
+          "date": "2026-12-10",
+          "body": "Natural hot spring on the 14th floor of a Katamachi hotel, with a rooftop open-air bath. ¥1,200 with towels included.",
+          "status": "shortlist"
+        },
+        {
+          "id": "kanazawa-shu-shu",
+          "title": "Kanazawa Shu Shu",
+          "category": "Eat",
+          "lat": 36.5695422,
+          "lng": 136.6554091,
+          "body": "12-seat counter pairing Ishikawa sake with local dishes. It fills within minutes of the 18:00 opening.",
+          "status": "idea"
+        },
+        {
+          "id": "kanazawa-oden-jun",
+          "title": "Kanazawa Oden Kisetsu Oden Jun",
+          "category": "Eat",
+          "lat": 36.5600689,
+          "lng": 136.6505504,
+          "body": "One-man oden counter in Katamachi, from 18:00, closed Mondays.",
+          "status": "idea"
+        },
+        {
+          "id": "kanazawa-oyama-shrine",
+          "title": "Oyama Shrine",
+          "category": "See",
+          "lat": 36.5658,
+          "lng": 136.6552,
+          "date": "2026-12-10",
+          "body": "Shrine with a stained-glass gate tower, lit at night.",
+          "status": "shortlist"
+        },
+        {
+          "id": "kanazawa-castle-park",
+          "title": "Kanazawa Castle Park",
+          "category": "See",
+          "lat": 36.5653,
+          "lng": 136.6595,
+          "body": "Free, open 8:00 to 17:00 in winter.",
+          "status": "idea"
+        },
+        {
+          "id": "kanazawa-korinbo-lights",
+          "title": "Korinbo and Katamachi winter lights",
+          "category": "See",
+          "lat": 36.5617,
+          "lng": 136.6553,
+          "date": "2026-12-10",
+          "body": "Free street light-ups, 17:00 to midnight through winter.",
+          "status": "shortlist"
+        },
+        {
+          "id": "kanazawa-sake-bar-suisui",
+          "title": "Japanese Sake Bar Suisui",
+          "category": "Drink",
+          "lat": 36.5601749,
+          "lng": 136.6529203,
+          "body": "Tiny Katamachi sake bar. Couldn't be found on Google Maps in December 2026, so treat it as unverified.",
+          "status": "idea"
+        },
+        {
+          "id": "kanazawa-sake-shokudo",
+          "title": "SAKE Shokudo by Noguchi Naohiko Sake Institute",
+          "category": "Drink",
+          "date": "2026-12-10",
+          "body": "Standing sake bar from the Noguchi Naohiko brewery, inside Kanazawa Station. Last order 22:30.",
+          "status": "shortlist"
+        },
+        {
+          "id": "kanazawa-kenrokuen",
+          "title": "Kenroku-en",
+          "category": "See",
+          "lat": 36.5621,
+          "lng": 136.6627,
+          "date": "2026-12-11",
+          "body": "Pines roped up for snow. From November to February entry is free from 6:00, through the Renchimon or Zuijinzaka gate only, and you leave before the 8:00 opening.",
+          "status": "shortlist"
+        },
+        {
+          "id": "kanazawa-petra",
+          "title": "Petra Bake & Coffee",
+          "category": "Drink",
+          "lat": 36.5718689,
+          "lng": 136.6563624,
+          "date": "2026-12-11",
+          "body": "Specialty coffee at the edge of Omicho Market, from 8:00.",
+          "status": "shortlist"
+        },
+        {
+          "id": "kanazawa-yutaka-suisan",
+          "title": "Kaisendon Yutaka Suisan",
+          "category": "Eat",
+          "lat": 36.5709077,
+          "lng": 136.6564486,
+          "date": "2026-12-11",
+          "body": "Seafood bowls in Omicho Market from 7:00, one of the few open that early.",
+          "status": "idea"
         }
       ]
     },
@@ -1221,9 +1343,8 @@
       "start": "2026-12-11",
       "end": "2026-12-11",
       "group": "Kanazawa to Shibu Onsen",
-      "body": "Nagaden limited express from Nagano Station. You need a base fare ticket plus a limited express ticket.",
-      "payOnDay": true,
-      "status": "idea"
+      "body": "Nagaden limited express from Nagano Station. One ticket covers the base fare and the limited express charge, ¥1,760 from the machine. Seats are unreserved.",
+      "status": "booked"
     },
     {
       "id": "yudanaka-snow-monkey-park",
@@ -1247,7 +1368,7 @@
       "start": "2026-12-11",
       "end": "2026-12-11",
       "group": "Kanazawa to Shibu Onsen",
-      "body": "After the monkeys, Nagaden local bus back through Yudanaka to Shibu Onsen. The host says get off at Shibuwagobashi stop. A taxi takes about 5 minutes and walking about 30. The winter timetable wasn't out when checked.",
+      "body": "Nagaden local bus back through Yudanaka to the Shibuwagobashi stop. Cash only, no Suica or Pasmo, and drivers can't change ¥2,000 notes or larger.",
       "payOnDay": true,
       "status": "idea"
     },
@@ -1303,14 +1424,13 @@
         },
         {
           "id": "shiga-kogen-gondola",
-          "title": "Shiga Kogen gondola and lunch",
+          "title": "Higashitateyama gondola (backup)",
           "category": "Do",
           "lat": 36.7297857,
           "lng": 138.5209038,
           "image": "https://images.unsplash.com/photo-1642753128615-c0ce4954f91e?q=80&w=1600&auto=format&fit=crop",
-          "body": "The Higashitateyama gondola is open to people without skis, with a rooftop restaurant at the summit. Tickets are ¥2,000 return, bought at the station, and chairlifts aren't confirmed for walkers.",
-          "status": "shortlist",
-          "date": "2026-12-12"
+          "body": "Backup if Yokoteyama is clouded in. Open to people without skis, with a rooftop restaurant at the 2,000 m summit.",
+          "status": "idea"
         },
         {
           "id": "shibu-onsen-nine-baths",
@@ -1330,7 +1450,7 @@
           "lat": 36.7340832,
           "lng": 138.4324256,
           "image": "https://images.unsplash.com/photo-1787931597082-50d92f5287dc?q=80&w=1600&auto=format&fit=crop",
-          "body": "A chef-led dinner with no menu, seated at the bar, which makes it easy to meet people. Many village places close early, so confirm hours.",
+          "body": "A chef-led dinner with no menu, seated at the bar, which makes it easy to meet people. Opens 18:00, closed Tuesdays.",
           "status": "idea"
         },
         {
@@ -1341,32 +1461,70 @@
           "lng": 138.4315595,
           "image": "https://images.unsplash.com/photo-1752135534175-44aa59a1bb50?q=80&w=1600&auto=format&fit=crop",
           "status": "idea"
+        },
+        {
+          "id": "shibu-shibulette",
+          "title": "Shibulette by May's",
+          "category": "Eat",
+          "lat": 36.7347764,
+          "lng": 138.4311302,
+          "date": "2026-12-12",
+          "body": "Bakery cafe in Shibu Onsen, open from 7:00 and closed Sunday to Tuesday.",
+          "status": "shortlist"
+        },
+        {
+          "id": "yokoteyama-summit",
+          "title": "Yokoteyama summit (2,307 m)",
+          "category": "Do",
+          "date": "2026-12-12",
+          "body": "Japan's highest lift-served ski area. Non-skiers can reach the summit bakery by the covered Skylator and a chairlift. Often in cloud, so check the webcam first.",
+          "status": "shortlist"
+        },
+        {
+          "id": "shibu-gonki",
+          "title": "gonki",
+          "category": "Eat",
+          "lat": 36.7347563,
+          "lng": 138.4307098,
+          "url": "https://www.tablecheck.com/gonki",
+          "body": "French course built on mountain vegetables, river fish and game. Listings say a minimum of two people.",
+          "status": "idea"
+        },
+        {
+          "id": "kanbayashi-the-farmhouse",
+          "title": "The Farmhouse",
+          "category": "Drink",
+          "lat": 36.7294616,
+          "lng": 138.4417724,
+          "body": "Shiga Kogen Beer's taproom in a 150-year-old house, near the Snow Monkey Park bus stop. Friday to Sunday, 10:00 to 17:00.",
+          "status": "idea"
         }
       ]
     },
     {
       "id": "shibu-onsen-shiga-kogen",
       "type": "transit",
-      "title": "Shibu Onsen to Shiga Kogen",
+      "title": "Shibu Onsen to Yokoteyama",
       "mode": "Bus",
-      "duration": "30 to 45 min",
+      "duration": "About 50 min",
       "start": "2026-12-12",
       "end": "2026-12-12",
-      "group": "Shiga Kogen gondola day",
-      "body": "Nagaden bus on the Shiga Kogen line, which stops at Shibu Onsen. Get off at Happo Onsen stop for the gondola. The winter timetable isn't published yet, so confirm the first bus out and the last one back.",
+      "group": "Yokoteyama day",
+      "body": "Nagaden bus from Shibu-Wagobashi to Yokoteyama ski area, ¥1,450. Cash only, no Suica or Pasmo.",
       "payOnDay": true,
-      "status": "idea"
+      "status": "idea",
+      "departTime": "07:45"
     },
     {
       "id": "shiga-kogen-shibu-onsen",
       "type": "transit",
-      "title": "Shiga Kogen to Shibu Onsen",
+      "title": "Yokoteyama to Shibu Onsen",
       "mode": "Bus",
-      "duration": "30 to 45 min",
+      "duration": "About 50 min",
       "start": "2026-12-12",
       "end": "2026-12-12",
-      "group": "Shiga Kogen gondola day",
-      "body": "Back to the ryokan to collect your bags. Ask the host to hold them after the 10:00 checkout.",
+      "group": "Yokoteyama day",
+      "body": "Back to the ryokan to collect the bags.",
       "payOnDay": true,
       "status": "idea"
     },
@@ -1392,7 +1550,7 @@
       "start": "2026-12-12",
       "end": "2026-12-12",
       "group": "Shibu Onsen to Okubo",
-      "body": "Nagaden limited express to Nagano Station. You need a base fare ticket plus a limited express ticket.",
+      "body": "Nagaden limited express to Nagano Station. One ticket covers the base fare and the limited express charge, ¥1,760. Not hourly, so check times.",
       "payOnDay": true,
       "status": "idea"
     },
@@ -1550,10 +1708,9 @@
           "id": "tokyo-hottarakashi-onsen",
           "title": "Hottarakashi Onsen, Yamanashi",
           "category": "Do",
-          "date": "2026-12-13",
           "image": "https://images.unsplash.com/photo-1509023464722-18d996393ca8?q=80&w=1600&auto=format&fit=crop",
-          "body": "Open-air baths above the Kofu Basin with Fuji in view if the sky is clear, best at dusk and after dark. Open to 22:00 and cash only; there is no shuttle, so it is a taxi from Yamanashishi (about 10 minutes) and the front desk calls one back.",
-          "status": "shortlist"
+          "body": "Open-air baths above the Kofu Basin with Fuji in view if the sky is clear, best at dusk and after dark. Open to 22:00 and cash only; there is no shuttle, so it is a taxi from Yamanashishi (about 10 minutes) and the front desk calls one back. Dropped for a day in the city.",
+          "status": "idea"
         },
         {
           "id": "tokyo-ueno-park",
@@ -1591,6 +1748,46 @@
           "category": "Do",
           "body": "Onsen next to Takaosanguchi Station, open 8:00 to 22:30 with last entry 21:45, and towels can be rented. Sources disagree on tattoos, so check the policy first if it applies. It's an easy soak after the hike before heading back to Shinjuku.",
           "status": "shortlist"
+        },
+        {
+          "id": "tokyo-suit-shopping",
+          "title": "Suit Select",
+          "category": "Shop",
+          "date": "2026-12-13",
+          "body": "Bought a suit and trousers here for the Science Tokyo visit.",
+          "status": "shortlist"
+        },
+        {
+          "id": "tokyo-ginza-itoya",
+          "title": "Ginza Itoya",
+          "category": "Shop",
+          "date": "2026-12-13",
+          "body": "Twelve-floor stationery store, open from 10:00.",
+          "status": "shortlist"
+        },
+        {
+          "id": "tokyo-imperial-palace-east-gardens",
+          "title": "Imperial Palace East Gardens",
+          "category": "See",
+          "date": "2026-12-13",
+          "body": "Free gardens 15 to 20 minutes' walk from Ginza, closed Mondays and Fridays.",
+          "status": "shortlist"
+        },
+        {
+          "id": "tokyo-harajuku-omotesando",
+          "title": "Harajuku and Omotesando",
+          "category": "Shop",
+          "date": "2026-12-13",
+          "body": "Omotesando, then Cat Street down to Shibuya.",
+          "status": "shortlist"
+        },
+        {
+          "id": "tokyo-shibuya-sky",
+          "title": "Shibuya Sky",
+          "category": "See",
+          "date": "2026-12-13",
+          "body": "Rooftop view over Shibuya, best booked for sunset.",
+          "status": "shortlist"
         }
       ]
     },
@@ -1608,7 +1805,7 @@
       "start": "2026-12-15",
       "end": "2026-12-15",
       "priceAud": 511,
-      "body": "Narita, not Haneda - about an hour further out from Asakusa, so allow extra time for the airport run. Booked with a 20kg checked bag included.",
+      "body": "Narita, not Haneda - about an hour further out from Okubo, so allow extra time for the airport run. Booked with a 20kg checked bag included.",
       "status": "booked"
     },
     {
@@ -1650,7 +1847,37 @@
           "status": "booked"
         }
       ],
-      "spots": []
+      "spots": [
+        {
+          "id": "hanoi-garden",
+          "title": "Hanoi Garden",
+          "category": "Eat",
+          "lat": 21.033,
+          "lng": 105.8475,
+          "date": "2026-12-16",
+          "body": "Vietnamese in an Indochine-style villa with a courtyard, in the Old Quarter.",
+          "status": "booked"
+        },
+        {
+          "id": "hanoi-imperial-citadel",
+          "title": "Imperial Citadel of Thang Long",
+          "category": "See",
+          "lat": 21.0352,
+          "lng": 105.8403,
+          "body": "UNESCO royal citadel, closed Mondays. Allow 2 to 3 hours. Bumped by the Ninh Binh day trip.",
+          "status": "idea"
+        },
+        {
+          "id": "ninh-binh-day-trip",
+          "title": "Ninh Binh",
+          "category": "Day trip",
+          "lat": 20.2539,
+          "lng": 105.975,
+          "date": "2026-12-17",
+          "body": "About 2h15 each way by train. The plan was Hoa Lu, the Trang An boats, the Hang Mua climb and Bich Dong Pagoda, getting around by electric scooter.",
+          "status": "booked"
+        }
+      ]
     },
     {
       "id": "hanoi-halong",
@@ -1660,7 +1887,7 @@
       "duration": "approx 2h30",
       "start": "2026-12-18",
       "end": "2026-12-18",
-      "body": "Shared limousine van, VIP seat. It leaves from 15 Hang Muoi in the Old Quarter, not your apartment, and drops at the Ha Long apartment. The operator emails the exact time within the 09:00 block.",
+      "body": "Shared limousine van, VIP seat, picked up at the Hanoi apartment and dropped at the Ha Long apartment.",
       "status": "booked",
       "departTime": "09:00",
       "priceAud": 21
@@ -1707,8 +1934,9 @@
           "lat": 20.9584,
           "lng": 107.0392,
           "image": "https://images.unsplash.com/photo-1773745169479-d43e452a848e?q=80&w=1600&auto=format&fit=crop",
-          "body": "Home to the Queen Cable Car, one of the world's longest over-water cable cars, plus a Sun Wheel and amusement rides.",
-          "status": "idea"
+          "body": "Home to the Queen Cable Car, one of the world's longest over-water cable cars, plus a Sun Wheel. The hilltop is only reachable by the cable car from the Bai Chay side.",
+          "status": "shortlist",
+          "date": "2026-12-19"
         },
         {
           "id": "halong-day-cruise",
@@ -1719,9 +1947,25 @@
           "url": "https://www.klook.com/en-AU/activity/161203-ha-long-bay-day-tour-with-sung-sot-ti-top-by-6-star-dolphin-cruise/",
           "priceAud": 135,
           "image": "https://ak-d.tripcdn.com/images/0356l12000s4mtpjz0CB0_W_1080_0.jpg_.webp",
-          "body": "Meet at the Legacy Voyages lounge at Halong International Cruise Port (pinned) between 09:30 and 10:00, 10 minutes early, and back at the same dock 17:00 to 17:15. Buffet lunch is included, drinks are not, and you need your passport and some cash.",
+          "body": "Leaves from Ha Long International Port, back at the same dock 17:00 to 17:15. Buffet lunch is included, drinks are not, and you need your passport and some cash.",
           "date": "2026-12-19",
           "status": "booked"
+        },
+        {
+          "id": "halong-vui-fest",
+          "title": "VUI-Fest Ha Long",
+          "category": "See",
+          "date": "2026-12-19",
+          "body": "Waterfront night market in Bai Chay with around 100 food stalls, a show and weekend fireworks.",
+          "status": "shortlist"
+        },
+        {
+          "id": "halong-yoko-onsen",
+          "title": "Yoko Onsen Quang Hanh",
+          "category": "Do",
+          "date": "2026-12-18",
+          "body": "Japanese-style mineral hot spring resort about 22 minutes by car from Bai Chay. Bring a swimsuit.",
+          "status": "shortlist"
         }
       ]
     },
@@ -1811,6 +2055,37 @@
           "image": "https://images.unsplash.com/photo-1608945065409-52e4a1b99438?q=80&w=1600&auto=format&fit=crop",
           "body": "World's longest three-rope cable car, up to the summit of Fansipan, the 'Roof of Indochina' at 3,143m. A small chance of frost or light snow in December.",
           "status": "idea"
+        },
+        {
+          "id": "sapa-coupole-breakfast",
+          "title": "Breakfast at Chic, Hotel de la Coupole",
+          "category": "Eat",
+          "lat": 22.3344234,
+          "lng": 103.8401962,
+          "url": "https://www.hoteldelacoupole.com/dining/chic/",
+          "date": "2026-12-21",
+          "body": "Had the top-floor buffet breakfast here, straight off the train shuttle. Worth a stay next time.",
+          "status": "shortlist"
+        },
+        {
+          "id": "sapa-silk-path-olivio",
+          "title": "Olivio, Silk Path Grand Sapa",
+          "category": "Eat",
+          "lat": 22.3376829,
+          "lng": 103.8382129,
+          "url": "https://silkpathhotel.com/dinning/",
+          "body": "Italian and Mediterranean, with a terrace. Dinner 18:00 to 22:00.",
+          "status": "shortlist"
+        },
+        {
+          "id": "sapa-silk-path-samu",
+          "title": "Samu, Silk Path Grand Sapa",
+          "category": "Eat",
+          "lat": 22.3376298,
+          "lng": 103.8379458,
+          "url": "https://silkpathhotel.com/dinning/",
+          "body": "North-west Vietnamese cooking with mountain views: salmon or sturgeon hotpot, black chicken, smoked buffalo.",
+          "status": "shortlist"
         }
       ]
     },
@@ -1824,23 +2099,24 @@
       "start": "2026-12-22",
       "end": "2026-12-22",
       "group": "Transfer then overnight train to Hanoi",
-      "body": "Shuttle bus back down to the station, booked with the train. Pickup from Sapa around 18:00-18:30.",
-      "status": "booked"
+      "body": "Shuttle bus back down to the station, booked with the train. Pickup at 18:00 from Hotel de la Coupole.",
+      "status": "booked",
+      "departTime": "18:00"
     },
     {
       "id": "laocai-hanoi",
       "type": "transit",
       "title": "Lao Cai to Hanoi",
       "mode": "Train",
-      "duration": "8h5m overnight",
-      "departTime": "21:40",
-      "arriveTime": "05:45",
+      "duration": "8h10m overnight",
+      "departTime": "21:25",
+      "arriveTime": "05:35",
       "priceAud": 105,
       "image": "https://tonkinheritage.com/wp-content/uploads/2026/07/1-2.jpg",
       "start": "2026-12-22",
       "end": "2026-12-23",
       "group": "Transfer then overnight train to Hanoi",
-      "body": "Tonkin Heritage TK16, Indigo Berth cabin, back into Hanoi in time to fly to Da Nang.",
+      "body": "Tonkin Heritage, train SP16, Indigo Berth cabin. Moved from 21:40 to 21:25. Back into Hanoi in time to fly to Da Nang.",
       "status": "booked"
     },
     {
@@ -1982,7 +2258,41 @@
           "status": "booked"
         }
       ],
-      "spots": []
+      "spots": [
+        {
+          "id": "saigon-notre-dame-night",
+          "title": "Notre-Dame Cathedral at night",
+          "category": "See",
+          "lat": 10.7798,
+          "lng": 106.699,
+          "date": "2026-12-25",
+          "body": "Christmas lights on the outside from 18:30. Under restoration and wrapped in scaffolding, so it's an outside visit only.",
+          "status": "shortlist"
+        },
+        {
+          "id": "saigon-34-vo-van-tan",
+          "title": "Mặn Mòi, Tao Đàn (Hum in the same building)",
+          "category": "Eat",
+          "body": "Two restaurants in one striking building at 34 Võ Văn Tần: Mặn Mòi for Vietnamese and Hum for plant-based.",
+          "status": "idea"
+        },
+        {
+          "id": "saigon-thien-canh-vien",
+          "title": "Thiên Cảnh Viên, Gò Vấp",
+          "category": "Drink",
+          "date": "2026-12-26",
+          "body": "Garden cafe with a lit turquoise pool, mist and a waterfall. There is an older branch in Thủ Đức, so check which one the driver is going to.",
+          "status": "shortlist"
+        },
+        {
+          "id": "saigon-induslism-hub",
+          "title": "Induslism Hub, Coffee & Wine",
+          "category": "Drink",
+          "url": "https://www.instagram.com/induslism.hub/",
+          "body": "Vinyl cafe, wine bar and clothing store in an old villa in District 1. Listed closing times vary.",
+          "status": "idea"
+        }
+      ]
     },
     {
       "id": "saigon-dps",
@@ -1992,13 +2302,13 @@
       "flightNo": "VietJet Air 893",
       "from": "SGN",
       "to": "DPS",
-      "departTime": "08:00",
-      "arriveTime": "13:05",
-      "duration": "4h 5m",
+      "departTime": "08:15",
+      "arriveTime": "13:15",
+      "duration": "4h",
       "priceAud": 193,
       "start": "2026-12-27",
       "end": "2026-12-27",
-      "body": "Booked with a 20kg checked bag included.",
+      "body": "Booked with a 20kg checked bag included. The airline moved it from 08:00 to 08:15.",
       "status": "booked"
     },
     {
@@ -2008,34 +2318,64 @@
       "climate": "hot",
       "start": "2026-12-27",
       "end": "2026-12-29",
-      "lat": -8.4205,
-      "lng": 115.2771,
+      "lat": -8.69,
+      "lng": 115.168,
       "tz": "Asia/Makassar",
       "image": "https://images.unsplash.com/photo-1552925583-42e7c1e6192f?q=80&w=1600&auto=format&fit=crop",
-      "body": "",
+      "body": "Both nights moved from Tegallalang to Seminyak, to be closer to the coast and cut down on driving.",
       "stays": [
         {
-          "id": "bali-tropical-ubud-stay",
-          "title": "Tropical 1BR Stay, Quiet Area Near Ubud",
+          "id": "bali-vibo-3",
+          "title": "Vibo 3, Seminyak",
           "start": "2026-12-27",
           "end": "2026-12-29",
-          "lat": -8.4205,
-          "lng": 115.2771,
-          "priceAud": 64,
-          "url": "https://www.airbnb.com.au/rooms/1585406654059877191",
-          "image": "https://a0.muscache.com/im/pictures/hosting/Hosting-1585406654059877191/original/0f8caa74-8c09-4a31-98f5-0233c24fa29e.jpeg",
-          "images": [
-            "https://a0.muscache.com/im/pictures/hosting/Hosting-1585406654059877191/original/0f8caa74-8c09-4a31-98f5-0233c24fa29e.jpeg",
-            "https://a0.muscache.com/im/pictures/hosting/Hosting-1585406654059877191/original/b81e7af1-1aeb-4193-a205-e619f6db8857.jpeg",
-            "https://a0.muscache.com/im/pictures/hosting/Hosting-1585406654059877191/original/2dcba5fc-253d-45e7-b74e-de86afb2ddb8.jpeg",
-            "https://a0.muscache.com/im/pictures/hosting/Hosting-1585406654059877191/original/b70f4050-eca8-4caa-b391-e27f745aaf29.jpeg",
-            "https://a0.muscache.com/im/pictures/hosting/Hosting-1585406654059877191/original/de4d922f-45fe-4417-a2ee-8bb64301f749.jpeg"
-          ],
-          "body": "In Tegallalang near Ubud, among the rice terraces, well inland from the coast - a different area to Kuta. Allow extra time getting to the airport for the last flight home.",
+          "lat": -8.69,
+          "lng": 115.168,
+          "priceAud": 40,
+          "body": "In Seminyak, about 30 to 45 minutes from the airport.",
           "status": "booked"
         }
       ],
       "spots": [
+        {
+          "id": "bali-potato-head",
+          "title": "Potato Head",
+          "category": "Drink",
+          "date": "2026-12-27",
+          "body": "Seminyak beach club, good for sunset.",
+          "status": "shortlist"
+        },
+        {
+          "id": "bali-ubud-day-trip",
+          "title": "Ubud",
+          "category": "Day trip",
+          "date": "2026-12-28",
+          "status": "booked",
+          "body": "Monkey Forest first, then Tegalalang Rice Terrace, a water purification temple and a waterfall."
+        },
+        {
+          "id": "bali-azul-beach-club",
+          "title": "Azul Beach Club",
+          "category": "Do",
+          "date": "2026-12-29",
+          "body": "Pool and beach club in Legian. Strong rips on this stretch, so swim between the flags.",
+          "status": "shortlist"
+        },
+        {
+          "id": "bali-beachwalk",
+          "title": "Beachwalk, Kuta",
+          "category": "Shop",
+          "date": "2026-12-29",
+          "status": "shortlist"
+        },
+        {
+          "id": "bali-jaansan-beach-house",
+          "title": "Jaansan Beach House",
+          "category": "Eat",
+          "date": "2026-12-29",
+          "body": "At Kelan Beach, close to the airport.",
+          "status": "shortlist"
+        },
         {
           "id": "bali-tegalalang-rice-terrace",
           "title": "Tegalalang Rice Terrace",
