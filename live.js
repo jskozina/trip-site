@@ -330,7 +330,7 @@
     const show = () => {
       const p = list[i];
       const opts = S.model.cities.map(c => `<option value="${esc(c.leg.title)}" ${p.place === c.leg.title ? 'selected' : ''}>${esc(c.leg.title)}</option>`).join('') + `<option value="" ${S.model.cities.some(c => c.leg.title === p.place) ? '' : 'selected'}>Travelling or miscellaneous</option>`;
-      lb.innerHTML = `<button class="x" type="button">Close</button>${p.lat != null ? '<button class="go" type="button">Show on map</button>' : ''}<img src="/api/photo?id=${esc(p.id)}" alt="${esc(p.caption || '')}"><div class="cap">${esc(p.caption || '')}<small>${esc(photoMeta(p, true))}</small>${p.spotNote && !spotOf(p) ? '<em class="tofind">Name noted, details still to find</em>' : ''}</div><div class="cm" data-cm></div>${tok ? `<div class="own"><select data-oplace>${opts}</select><select data-ospot>${spotOptions(p.legId, p.spotId)}</select><input data-onote maxlength="80" placeholder="Spot name, if not listed" value="${esc(p.spotNote || '')}"><button type="button" data-osave>Save</button><button type="button" data-odel>Remove photo</button><span class="ost"></span></div>` : ''}`;
+      lb.innerHTML = `<button class="x" type="button">Close</button>${p.lat != null && !S.hooks ? '<button class="go" type="button">Show on map</button>' : ''}<img src="/api/photo?id=${esc(p.id)}" alt="${esc(p.caption || '')}"><div class="cap">${esc(p.caption || '')}<small>${esc(photoMeta(p, true))}</small>${p.spotNote && !spotOf(p) ? '<em class="tofind">Name noted, details still to find</em>' : ''}</div><div class="cm" data-cm></div>${tok ? `<div class="own"><select data-oplace>${opts}</select><select data-ospot>${spotOptions(p.legId, p.spotId)}</select><input data-onote maxlength="80" placeholder="Spot name, if not listed" value="${esc(p.spotNote || '')}"><button type="button" data-osave>Save</button><button type="button" data-odel>Remove photo</button><span class="ost"></span></div>` : ''}`;
       lb.querySelector('.x').onclick = close;
       drawComments(lb.querySelector('[data-cm]'), p, tok);
       const go = lb.querySelector('.go'); if (go) go.onclick = () => { close(); flyTo([p.lat, p.lng], 13); $('#hero').scrollIntoView({ behavior: 'smooth' }); };
@@ -432,6 +432,7 @@
   }
   /* the day videos that fall inside a stop, shown under its heading */
   function decorateVideos() {
+    if (S.hooks) return S.hooks.onVideos(S.extraVideos);
     S.model.cities.forEach(c => {
       const el = document.getElementById('leg-' + c.leg.id); if (!el) return;
       const sum = el.querySelector('.leg-summary'); if (!sum) return;
@@ -449,6 +450,7 @@
     });
   }
   function decoratePhotos() {
+    if (S.hooks) return S.hooks.onPhotos(S.photos);
     latestStrip();
     S.model.cities.forEach(c => {
       const el = document.getElementById('leg-' + c.leg.id); if (!el) return;
@@ -507,11 +509,18 @@
   function scrollToLeg(id) { const el = document.getElementById('leg-' + id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 
   /* ---------- init ---------- */
-  function init(data) {
+  function init(data, hooks) {
     if (S.started) return; S.started = true;
     S.data = data; S.model = C.buildModel(data);
     if (!S.model.cities.length) return;
     refreshState();
+    S.hooks = hooks || null;
+    if (hooks) {   // the highlights front page: just the photos, comments and videos, no live map
+      document.addEventListener('click', e => { const p = e.target.closest('[data-photo]'); if (p) openPhoto(p.dataset.photo); });
+      setInterval(loadPhotos, 60000);
+      loadPhotos(); loadVideos();
+      return;
+    }
     document.body.classList.add('live-on');
     $('.masthead').after(buildHero());
     const lt = document.createElement('section'); lt.className = 'latest'; lt.id = 'latest'; lt.hidden = true;

@@ -69,11 +69,23 @@ legs: [ leg | transit ]
 - `images` is optional on a **leg**, where it means something different than on a **stay**. On a leg, it's an optional list of extra city photos for the calendar. The calendar gives every day of the trip its own photo and never repeats one: it takes a leg's `images`, then its `image`, then photos from the city's spots (See, then Do, then Eat), then its stay photos, skipping any already used. Extra leg photos just give it better choices on longer stays. On a **stay**, it's a small swipeable gallery on that stay's card (a handful of real photos of the actual place, once it's booked) - a nice-to-have, not required. Both fall back to the single `image` if `images` isn't set, and `image` should equal `images[0]` so the fallback and the first photo shown always match.
 - There is no budget on this site. The budget section was removed from `index.html` on purpose. Don't add `trip.budget` or bring it back, and don't report running totals unless the human asks.
 
+## Highlights front page
+
+`trip.mode: "highlights"` (set on 30 Dec 2026, after the trip) swaps the live map for a highlights page: a video hero, the route map, one chapter per city leg in trip order, then the full calendar and leg cards folded under "The full itinerary, day by day" (open by default on `/james`). Remove `trip.mode` to get the live view back. Code is `highlights.js` + `highlights.css`. It may become a sign-up landing page later; don't add any sign-up wording or buttons until asked.
+
+- `trip.tagline` is the line under the title. `trip.heroVideo` is the YouTube link in the hero (`trip.heroTitle` is its label if it is not in `videos`).
+- City legs take `country` and `summary` (one plain factual sentence).
+- A spot with `highlight: true` gets a card in its chapter. `highlight: false` keeps it off the page. With no `highlight`, an `idea` or `shortlist` spot is listed under "More ideas".
+- Day trips: the parent spot (`highlight: true`, optional `from` for the town it left from) owns the stops that have `partOf: "<parent id>"`, listed in array order, so keep them in the order they happened.
+- A card uses the owner's photo tagged to that spot, else one taken nearby that day, else the spot's `image`.
+- Videos from `trip.json` and `/post` appear in their leg's chapter. Only the player on screen autoplays, muted, and not at all with reduced motion or data saver on.
+- Run `node tests/highlights.test.mjs` after touching it.
+
 ## Live view and photo journal
 
 The root page opens on a full-screen map of where the trip is right now, worked out from `trip.json` and the clock (`live-core.js`: `buildModel`/`resolveNow`), with live local time and weather inside each stop of the day-by-day sequence, a Live status link on each flight (Google and Flightradar24), and posted photos shown under the stop they were taken in. The page reads in trip order, not by category: don't add separate Places, Flights or Journal sections. Files: `live-core.js` (pure logic), `live.js` + `live.css` (the page), `post.html` (phone upload page with colour grading and photo location), `netlify/functions/*.mjs` (photos, upload, comments, videos), `package.json` + `netlify.toml` (only for those functions), `tests/`.
 
-- **Run the tests after touching any of it:** `node tests/core.test.mjs && node tests/live.smoke.mjs`. No installs needed.
+- **Run the tests after touching any of it:** `node tests/core.test.mjs && node tests/live.smoke.mjs && node tests/highlights.test.mjs`. No installs needed.
 - `trip.json` has two extra top-level tables: `airports` (`IATA: { name, lat, lng, tz }`) and `airlines` (`"Jetstar": { iata, icao }`). When a new flight uses an airport or airline that is missing, add it. Set a flight's `from`/`to` codes when known. Every city leg needs `lat`, `lng` and `tz` or it won't show on the map or clocks.
 - A transit can have optional `fromPoint` / `toPoint` (`{ name, lat, lng }`) when it starts or ends somewhere that isn't a city leg or airport, such as Shirakawa-go on the Takayama to Kanazawa bus day. The live map uses it for the position and the layover name.
 - A transit with `departTime` and `arriveTime` is treated as moving between those times. A flight with only one of them gets an estimated duration from distance.

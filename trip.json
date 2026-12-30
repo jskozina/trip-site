@@ -4,7 +4,11 @@
     "depart": "2026-12-04",
     "return": "2026-12-30",
     "travellers": 1,
-    "homeTz": "Australia/Brisbane"
+    "homeTz": "Australia/Brisbane",
+    "mode": "highlights",
+    "tagline": "Snow monkeys to rice terraces, over twenty-six nights.",
+    "heroVideo": "https://www.youtube.com/shorts/hlwF3wMVCiA",
+    "heroTitle": "Jigokudani snow monkeys"
   },
   "airports": {
     "BNE": {
@@ -284,7 +288,8 @@
           "lng": 135.5059562,
           "image": "https://images.unsplash.com/photo-1741514229718-0a7d92098bdd?q=80&w=1600&auto=format&fit=crop",
           "status": "shortlist",
-          "date": "2026-12-04"
+          "date": "2026-12-04",
+          "highlight": true
         },
         {
           "id": "osaka-umeda",
@@ -384,7 +389,8 @@
           "lng": 135.5258546,
           "image": "https://images.unsplash.com/photo-1772169702269-b21b09282573?q=80&w=1600&auto=format&fit=crop",
           "status": "shortlist",
-          "date": "2026-12-05"
+          "date": "2026-12-05",
+          "highlight": true
         },
         {
           "id": "osaka-shitennoji",
@@ -413,7 +419,9 @@
           "image": "https://images.unsplash.com/photo-1718965909148-564c62389f54?q=80&w=1600&auto=format&fit=crop",
           "status": "idea"
         }
-      ]
+      ],
+      "country": "Japan",
+      "summary": "Shinsekai first, then Osaka Castle before heading to Kyoto."
     },
     {
       "id": "osaka-kyoto",
@@ -468,37 +476,69 @@
       ],
       "spots": [
         {
-          "id": "kobe-day-trip",
-          "title": "Kobe",
-          "category": "Day trip",
-          "lat": 34.6901,
-          "lng": 135.1955,
-          "priceAud": 20,
-          "image": "https://images.unsplash.com/photo-1756007847716-77ea57f142ea?q=80&w=1600&auto=format&fit=crop",
-          "body": "About 70 minutes from Kyoto by train. Price is the estimated return JR fare, paid with an IC card on the day.",
-          "status": "idea"
-        },
-        {
-          "id": "nara-day-trip",
-          "title": "Nara",
-          "category": "Day trip",
-          "lat": 34.6851,
-          "lng": 135.8048,
-          "priceAud": 13,
-          "image": "https://images.unsplash.com/photo-1776608721705-3a529722aea5?q=80&w=1600&auto=format&fit=crop",
-          "body": "About 45 minutes from Kyoto by train. Deer roam Nara Park and will nudge for food. Price is the return JR fare, paid with an IC card on the day.",
+          "id": "kyoto-kurasu",
+          "title": "Kurasu Kyoto",
+          "category": "Drink",
+          "body": "Specialty coffee a few minutes' walk from Kyoto Station. Listed from 8am, though one listing says the stand opens at 7:30.",
           "status": "shortlist",
-          "date": "2026-12-08"
+          "date": "2026-12-06"
         },
         {
-          "id": "kyoto-rennosuke",
-          "title": "Rennosuke",
-          "category": "Eat",
-          "lat": 35.0263798,
-          "lng": 135.7360768,
-          "image": "https://images.unsplash.com/photo-1591325418441-ff678baf78ef?q=80&w=1600&auto=format&fit=crop",
-          "body": "Michelin Bib Gourmand ramen - Kyoto wheat noodles in clear seafood dashi, just 10 seats.",
-          "status": "idea"
+          "id": "kyoto-funaoka-onsen",
+          "title": "Funaoka Onsen",
+          "category": "Do",
+          "lat": 35.0369487,
+          "lng": 135.7444985,
+          "body": "Historic public bath in Kita ward. Opens at 8am on Sundays (3pm other days), and it's cash only, so bring coins for a locker. The tattoo policy is unclear, so ask at the door.",
+          "image": "https://images.unsplash.com/photo-1764057146162-64aaea28494a?q=80&w=1600&auto=format&fit=crop",
+          "status": "shortlist",
+          "date": "2026-12-06"
+        },
+        {
+          "id": "kyoto-kinkakuji",
+          "title": "Kinkaku-ji",
+          "category": "See",
+          "lat": 35.0395293,
+          "lng": 135.7295373,
+          "image": "https://images.unsplash.com/photo-1610265082060-7234c9de51ab?q=80&w=1600&auto=format&fit=crop",
+          "status": "shortlist",
+          "body": "Gold-leaf pavilion over a pond in the north-west. About 40 minutes by bus from Kyoto Station, and busy by late morning.",
+          "date": "2026-12-06",
+          "highlight": true
+        },
+        {
+          "id": "kyoto-kanei-gyoko-procession",
+          "title": "Kan'ei Gyoko procession",
+          "category": "See",
+          "lat": 35.0140076,
+          "lng": 135.7485369,
+          "date": "2026-12-06",
+          "body": "Costumed re-enactment of the 1626 imperial visit to Nijo Castle, for its 400th anniversary. It leaves Kyoto Gyoen about 12:30, passes Karasuma-dori about 12:50 to 13:25, and reaches the castle's East Gate about 14:20 to 15:00. Free to watch, and the castle takes no new entries after noon. Light rain goes ahead, heavy rain cancels.",
+          "status": "shortlist",
+          "highlight": false
+        },
+        {
+          "id": "kyoto-arashiyama",
+          "title": "Arashiyama",
+          "category": "See",
+          "lat": 35.009449,
+          "lng": 135.666773,
+          "image": "https://images.unsplash.com/photo-1707082233672-bef67a7a2e21?q=80&w=1600&auto=format&fit=crop",
+          "body": "Bamboo grove and the Togetsukyo Bridge over the Katsura River.",
+          "status": "shortlist",
+          "date": "2026-12-07",
+          "highlight": true
+        },
+        {
+          "id": "kyoto-arashiyama-fufu-no-yu",
+          "title": "Arashiyama Fufu no Yu",
+          "category": "Do",
+          "lat": 35.0114557,
+          "lng": 135.6804022,
+          "body": "Onsen next to Hankyu Arashiyama Station. It opens at noon, not earlier. Towels cost extra, and small tattoos have to be covered with stickers.",
+          "image": "https://images.unsplash.com/photo-1766485108563-4fa16ba48140?q=80&w=1600&auto=format&fit=crop",
+          "status": "shortlist",
+          "date": "2026-12-07"
         },
         {
           "id": "kyoto-nishiki-market",
@@ -520,38 +560,19 @@
           "image": "https://images.unsplash.com/photo-1578399337856-c661ba5e5cec?q=80&w=1600&auto=format&fit=crop",
           "body": "Famous wooden stage jutting out over the hillside, built without a single nail.",
           "status": "shortlist",
-          "date": "2026-12-07"
+          "date": "2026-12-07",
+          "highlight": true
         },
         {
-          "id": "kyoto-chaochao-gyoza",
-          "title": "Chao Chao Gyoza",
-          "category": "Eat",
-          "lat": 35.0084706,
-          "lng": 135.7705683,
-          "image": "https://plus.unsplash.com/premium_photo-1661431071835-eaf149720818?q=80&w=1600&auto=format&fit=crop",
-          "body": "Cheap, cheerful gyoza and beer chain that started in Osaka.",
-          "status": "idea"
-        },
-        {
-          "id": "kyoto-fushimi-inari",
-          "title": "Fushimi Inari",
+          "id": "kyoto-sannenzaka",
+          "title": "Sannenzaka",
           "category": "See",
-          "lat": 34.9676945,
-          "lng": 135.7791876,
-          "image": "https://images.unsplash.com/photo-1746335825227-a8ad7b6f9a38?q=80&w=1600&auto=format&fit=crop",
-          "body": "Thousands of vermilion torii gates climbing the mountain - free entry, open 24 hours.",
+          "lat": 34.9966644,
+          "lng": 135.781008,
+          "image": "https://images.unsplash.com/photo-1754394470166-788cd0f2f4b3?q=80&w=1600&auto=format&fit=crop",
+          "body": "The steeper, older neighbour to Ninenzaka - legend says a stumble here brings bad luck.",
           "status": "shortlist",
-          "date": "2026-12-08"
-        },
-        {
-          "id": "kyoto-glanta",
-          "title": "Glanta Kyoto",
-          "category": "Shop",
-          "lat": 34.9985227,
-          "lng": 135.7808847,
-          "image": "https://images.unsplash.com/photo-1514612497953-05d1e5e171fa?q=80&w=1600&auto=format&fit=crop",
-          "body": "Handmade rings crafted in minutes from about 200 designs, in a 100-year-old townhouse.",
-          "status": "idea"
+          "date": "2026-12-07"
         },
         {
           "id": "kyoto-ninenzaka",
@@ -565,15 +586,125 @@
           "date": "2026-12-07"
         },
         {
-          "id": "kyoto-sannenzaka",
-          "title": "Sannenzaka",
+          "id": "kyoto-gion",
+          "title": "Gion",
           "category": "See",
-          "lat": 34.9966644,
-          "lng": 135.781008,
-          "image": "https://images.unsplash.com/photo-1754394470166-788cd0f2f4b3?q=80&w=1600&auto=format&fit=crop",
-          "body": "The steeper, older neighbour to Ninenzaka - legend says a stumble here brings bad luck.",
+          "lat": 35.0037816,
+          "lng": 135.777245,
+          "image": "https://images.unsplash.com/photo-1759200263591-3e5394f4b4ff?q=80&w=1600&auto=format&fit=crop",
+          "body": "Kyoto's geisha district - best explored early evening.",
           "status": "shortlist",
           "date": "2026-12-07"
+        },
+        {
+          "id": "kyoto-hanamikoji",
+          "title": "Hanami-koji Street",
+          "category": "See",
+          "lat": 35.0054882,
+          "lng": 135.775126,
+          "image": "https://images.unsplash.com/photo-1652276353055-567fe5e11007?q=80&w=1600&auto=format&fit=crop",
+          "status": "shortlist",
+          "body": "Gion's main street of wooden teahouses, best around dusk. Photography is banned on the private side lanes off it.",
+          "date": "2026-12-07"
+        },
+        {
+          "id": "kyoto-pontocho",
+          "title": "Pontocho",
+          "category": "Eat",
+          "lat": 35.0042456,
+          "lng": 135.7712126,
+          "image": "https://images.unsplash.com/photo-1768162126051-03efe13727d1?q=80&w=1600&auto=format&fit=crop",
+          "status": "shortlist",
+          "body": "Narrow lantern-lit lane of restaurants and bars between Shijo and Sanjo, one block off the Kamo River. Free to walk, but dinner here is usually dear.",
+          "date": "2026-12-07"
+        },
+        {
+          "id": "kyoto-fushimi-inari",
+          "title": "Fushimi Inari",
+          "category": "See",
+          "lat": 34.9676945,
+          "lng": 135.7791876,
+          "image": "https://images.unsplash.com/photo-1746335825227-a8ad7b6f9a38?q=80&w=1600&auto=format&fit=crop",
+          "body": "Thousands of vermilion torii gates climbing the mountain - free entry, open 24 hours.",
+          "status": "shortlist",
+          "date": "2026-12-08",
+          "highlight": true
+        },
+        {
+          "id": "nara-day-trip",
+          "title": "Nara",
+          "category": "Day trip",
+          "lat": 34.6851,
+          "lng": 135.8048,
+          "priceAud": 13,
+          "image": "https://images.unsplash.com/photo-1776608721705-3a529722aea5?q=80&w=1600&auto=format&fit=crop",
+          "body": "About 45 minutes from Kyoto by train. Deer roam Nara Park and will nudge for food.",
+          "status": "shortlist",
+          "date": "2026-12-08",
+          "highlight": true
+        },
+        {
+          "id": "nara-todaiji",
+          "title": "Todaiji Temple",
+          "category": "See",
+          "lat": 34.6889851,
+          "lng": 135.8398158,
+          "image": "https://images.unsplash.com/photo-1578639755533-2c52ba911914?q=80&w=1600&auto=format&fit=crop",
+          "body": "Houses the Great Buddha, one of the largest bronze statues in the world.",
+          "status": "shortlist",
+          "date": "2026-12-08"
+        },
+        {
+          "id": "kyoto-kurama-onsen",
+          "title": "Kurama Onsen",
+          "category": "Do",
+          "lat": 35.1192446,
+          "lng": 135.776543,
+          "body": "Outdoor bath in the hills north of Kyoto, open 10am to 9pm with last entry at 8pm. About 30 minutes from Demachiyanagi on the Eizan line, then the free shuttle from Kurama Station or a 10 minute walk uphill. The outdoor-only ticket is the cheaper one.",
+          "image": "https://plus.unsplash.com/premium_photo-1682096873726-eff84bfb8423?q=80&w=1600&auto=format&fit=crop",
+          "status": "shortlist",
+          "date": "2026-12-08"
+        },
+        {
+          "id": "kobe-day-trip",
+          "title": "Kobe",
+          "category": "Day trip",
+          "lat": 34.6901,
+          "lng": 135.1955,
+          "priceAud": 20,
+          "image": "https://images.unsplash.com/photo-1756007847716-77ea57f142ea?q=80&w=1600&auto=format&fit=crop",
+          "body": "About 70 minutes from Kyoto by train. Price is the estimated return JR fare, paid with an IC card on the day.",
+          "status": "idea"
+        },
+        {
+          "id": "kyoto-rennosuke",
+          "title": "Rennosuke",
+          "category": "Eat",
+          "lat": 35.0263798,
+          "lng": 135.7360768,
+          "image": "https://images.unsplash.com/photo-1591325418441-ff678baf78ef?q=80&w=1600&auto=format&fit=crop",
+          "body": "Michelin Bib Gourmand ramen - Kyoto wheat noodles in clear seafood dashi, just 10 seats.",
+          "status": "idea"
+        },
+        {
+          "id": "kyoto-chaochao-gyoza",
+          "title": "Chao Chao Gyoza",
+          "category": "Eat",
+          "lat": 35.0084706,
+          "lng": 135.7705683,
+          "image": "https://plus.unsplash.com/premium_photo-1661431071835-eaf149720818?q=80&w=1600&auto=format&fit=crop",
+          "body": "Cheap, cheerful gyoza and beer chain that started in Osaka.",
+          "status": "idea"
+        },
+        {
+          "id": "kyoto-glanta",
+          "title": "Glanta Kyoto",
+          "category": "Shop",
+          "lat": 34.9985227,
+          "lng": 135.7808847,
+          "image": "https://images.unsplash.com/photo-1514612497953-05d1e5e171fa?q=80&w=1600&auto=format&fit=crop",
+          "body": "Handmade rings crafted in minutes from about 200 designs, in a 100-year-old townhouse.",
+          "status": "idea"
         },
         {
           "id": "kyoto-heian-jingu",
@@ -645,17 +776,6 @@
           "status": "idea"
         },
         {
-          "id": "kyoto-gion",
-          "title": "Gion",
-          "category": "See",
-          "lat": 35.0037816,
-          "lng": 135.777245,
-          "image": "https://images.unsplash.com/photo-1759200263591-3e5394f4b4ff?q=80&w=1600&auto=format&fit=crop",
-          "body": "Kyoto's geisha district - best explored early evening.",
-          "status": "shortlist",
-          "date": "2026-12-07"
-        },
-        {
           "id": "kyoto-gion-duck-rice",
           "title": "Gion Duck Rice",
           "category": "Eat",
@@ -675,28 +795,6 @@
           "image": "https://images.unsplash.com/photo-1753505359066-373689a96793?q=80&w=1600&auto=format&fit=crop",
           "body": "Tempura rice bowls fried to order, in the Teramachi arcade.",
           "status": "idea"
-        },
-        {
-          "id": "kyoto-arashiyama",
-          "title": "Arashiyama",
-          "category": "See",
-          "lat": 35.009449,
-          "lng": 135.666773,
-          "image": "https://images.unsplash.com/photo-1707082233672-bef67a7a2e21?q=80&w=1600&auto=format&fit=crop",
-          "body": "Bamboo grove and the Togetsukyo Bridge over the Katsura River.",
-          "status": "shortlist",
-          "date": "2026-12-07"
-        },
-        {
-          "id": "nara-todaiji",
-          "title": "Todaiji Temple",
-          "category": "See",
-          "lat": 34.6889851,
-          "lng": 135.8398158,
-          "image": "https://images.unsplash.com/photo-1578639755533-2c52ba911914?q=80&w=1600&auto=format&fit=crop",
-          "body": "Houses the Great Buddha, one of the largest bronze statues in the world.",
-          "status": "shortlist",
-          "date": "2026-12-08"
         },
         {
           "id": "nara-nakatanidou",
@@ -869,39 +967,6 @@
           "status": "idea"
         },
         {
-          "id": "kyoto-kinkakuji",
-          "title": "Kinkaku-ji",
-          "category": "See",
-          "lat": 35.0395293,
-          "lng": 135.7295373,
-          "image": "https://images.unsplash.com/photo-1610265082060-7234c9de51ab?q=80&w=1600&auto=format&fit=crop",
-          "status": "shortlist",
-          "body": "Gold-leaf pavilion over a pond in the north-west. About 40 minutes by bus from Kyoto Station, and busy by late morning.",
-          "date": "2026-12-06"
-        },
-        {
-          "id": "kyoto-hanamikoji",
-          "title": "Hanami-koji Street",
-          "category": "See",
-          "lat": 35.0054882,
-          "lng": 135.775126,
-          "image": "https://images.unsplash.com/photo-1652276353055-567fe5e11007?q=80&w=1600&auto=format&fit=crop",
-          "status": "shortlist",
-          "body": "Gion's main street of wooden teahouses, best around dusk. Photography is banned on the private side lanes off it.",
-          "date": "2026-12-07"
-        },
-        {
-          "id": "kyoto-pontocho",
-          "title": "Pontocho",
-          "category": "Eat",
-          "lat": 35.0042456,
-          "lng": 135.7712126,
-          "image": "https://images.unsplash.com/photo-1768162126051-03efe13727d1?q=80&w=1600&auto=format&fit=crop",
-          "status": "shortlist",
-          "body": "Narrow lantern-lit lane of restaurants and bars between Shijo and Sanjo, one block off the Kamo River. Free to walk, but dinner here is usually dear.",
-          "date": "2026-12-07"
-        },
-        {
           "id": "kyoto-izama",
           "title": "Izama",
           "category": "Eat",
@@ -984,59 +1049,10 @@
           "category": "Do",
           "image": "https://images.unsplash.com/photo-1688327044868-e358b414039c?q=80&w=1600&auto=format&fit=crop",
           "status": "idea"
-        },
-        {
-          "id": "kyoto-funaoka-onsen",
-          "title": "Funaoka Onsen",
-          "category": "Do",
-          "lat": 35.0369487,
-          "lng": 135.7444985,
-          "body": "Historic public bath in Kita ward. Opens at 8am on Sundays (3pm other days), and it's cash only, so bring coins for a locker. The tattoo policy is unclear, so ask at the door.",
-          "image": "https://images.unsplash.com/photo-1764057146162-64aaea28494a?q=80&w=1600&auto=format&fit=crop",
-          "status": "shortlist",
-          "date": "2026-12-06"
-        },
-        {
-          "id": "kyoto-arashiyama-fufu-no-yu",
-          "title": "Arashiyama Fufu no Yu",
-          "category": "Do",
-          "lat": 35.0114557,
-          "lng": 135.6804022,
-          "body": "Onsen next to Hankyu Arashiyama Station. It opens at noon, not earlier. Towels cost extra, and small tattoos have to be covered with stickers.",
-          "image": "https://images.unsplash.com/photo-1766485108563-4fa16ba48140?q=80&w=1600&auto=format&fit=crop",
-          "status": "shortlist",
-          "date": "2026-12-07"
-        },
-        {
-          "id": "kyoto-kurama-onsen",
-          "title": "Kurama Onsen",
-          "category": "Do",
-          "lat": 35.1192446,
-          "lng": 135.776543,
-          "body": "Outdoor bath in the hills north of Kyoto, open 10am to 9pm with last entry at 8pm. About 30 minutes from Demachiyanagi on the Eizan line, then the free shuttle from Kurama Station or a 10 minute walk uphill. The outdoor-only ticket is the cheaper one.",
-          "image": "https://plus.unsplash.com/premium_photo-1682096873726-eff84bfb8423?q=80&w=1600&auto=format&fit=crop",
-          "status": "shortlist",
-          "date": "2026-12-08"
-        },
-        {
-          "id": "kyoto-kurasu",
-          "title": "Kurasu Kyoto",
-          "category": "Drink",
-          "body": "Specialty coffee a few minutes' walk from Kyoto Station. Listed from 8am, though one listing says the stand opens at 7:30.",
-          "status": "shortlist",
-          "date": "2026-12-06"
-        },
-        {
-          "id": "kyoto-kanei-gyoko-procession",
-          "title": "Kan'ei Gyoko procession",
-          "category": "See",
-          "lat": 35.0140076,
-          "lng": 135.7485369,
-          "date": "2026-12-06",
-          "body": "Costumed re-enactment of the 1626 imperial visit to Nijo Castle, for its 400th anniversary. It leaves Kyoto Gyoen about 12:30, passes Karasuma-dori about 12:50 to 13:25, and reaches the castle's East Gate about 14:20 to 15:00. Free to watch, and the castle takes no new entries after noon. Light rain goes ahead, heavy rain cancels.",
-          "status": "shortlist"
         }
-      ]
+      ],
+      "country": "Japan",
+      "summary": "Kinkaku-ji, the Arashiyama bamboo, Kiyomizu-dera, the gates of Fushimi Inari and a day with the deer in Nara."
     },
     {
       "id": "kyoto-takayama",
@@ -1096,7 +1112,8 @@
           "image": "https://images.unsplash.com/photo-1646220811667-dbcc0e386291?q=80&w=1600&auto=format&fit=crop",
           "body": "UNESCO gassho-zukuri village. The Shiroyama viewpoint above it, a 10 to 15 minute uphill walk, gives the classic view over the thatched roofs. Wear thick socks, as you take your shoes off in the houses.",
           "date": "2026-12-10",
-          "status": "booked"
+          "status": "booked",
+          "highlight": true
         },
         {
           "id": "squirrel-forest-takayama",
@@ -1106,15 +1123,17 @@
           "lng": 137.2215,
           "image": "https://images.unsplash.com/photo-1695061710237-5f7a76ef37b7?q=80&w=1600&auto=format&fit=crop",
           "body": "No public transport, need a taxi to get there.",
-          "status": "idea"
+          "status": "idea",
+          "highlight": true
         },
         {
           "id": "takayama-old-town",
           "title": "Takayama old town (Sanmachi Suji)",
           "category": "See",
           "date": "2026-12-09",
-          "body": "Old merchant streets and sake breweries, an easy walk from the bus centre. You arrive around 12:15, so this is the afternoon.",
-          "status": "shortlist"
+          "body": "Old merchant streets and sake breweries, an easy walk from the bus centre.",
+          "status": "shortlist",
+          "highlight": true
         },
         {
           "id": "takayama-green-hotel",
@@ -1123,7 +1142,9 @@
           "body": "Went for the onsen and a massage.",
           "status": "shortlist"
         }
-      ]
+      ],
+      "country": "Japan",
+      "summary": "Old merchant streets, a squirrel forest and the thatched roofs of Shirakawa-go."
     },
     {
       "id": "takayama-shirakawago",
@@ -1221,7 +1242,8 @@
           "category": "Do",
           "date": "2026-12-10",
           "body": "Natural hot spring on the 14th floor of a Katamachi hotel, with a rooftop open-air bath. ¥1,200 with towels included.",
-          "status": "shortlist"
+          "status": "shortlist",
+          "highlight": true
         },
         {
           "id": "kanazawa-shu-shu",
@@ -1277,7 +1299,8 @@
           "lat": 36.5601749,
           "lng": 136.6529203,
           "body": "Tiny Katamachi sake bar. Couldn't be found on Google Maps in December 2026, so treat it as unverified.",
-          "status": "idea"
+          "status": "idea",
+          "highlight": false
         },
         {
           "id": "kanazawa-sake-shokudo",
@@ -1317,7 +1340,9 @@
           "body": "Seafood bowls in Omicho Market from 7:00, one of the few open that early.",
           "status": "idea"
         }
-      ]
+      ],
+      "country": "Japan",
+      "summary": "A one-night stop with a soak in a hot spring."
     },
     {
       "id": "kanazawa-nagano",
@@ -1420,7 +1445,8 @@
           "image": "https://images.unsplash.com/photo-1767951443692-295a709d3253?q=80&w=1600&auto=format&fit=crop",
           "body": "Winter hours 9:00 to 16:00, entry by a timed Webket ticket booked in advance (account needed). Bus to Kanbayashi Onsen, then a 1.6 km forest walk of about 30 minutes.",
           "status": "shortlist",
-          "date": "2026-12-11"
+          "date": "2026-12-11",
+          "highlight": true
         },
         {
           "id": "shiga-kogen-gondola",
@@ -1430,7 +1456,8 @@
           "lng": 138.5209038,
           "image": "https://images.unsplash.com/photo-1642753128615-c0ce4954f91e?q=80&w=1600&auto=format&fit=crop",
           "body": "Backup if Yokoteyama is clouded in. Open to people without skis, with a rooftop restaurant at the 2,000 m summit.",
-          "status": "idea"
+          "status": "idea",
+          "highlight": false
         },
         {
           "id": "shibu-onsen-nine-baths",
@@ -1441,7 +1468,8 @@
           "image": "https://images.unsplash.com/photo-1741698640733-81b4692e1067?q=80&w=1600&auto=format&fit=crop",
           "body": "Use the key from your ryokan, and the baths are open 6:00 to 22:00. All nine are within 400 m of each other, so allow 2.5 to 3 hours and do bath 9 (O-yu) last.",
           "status": "shortlist",
-          "date": "2026-12-11"
+          "date": "2026-12-11",
+          "highlight": true
         },
         {
           "id": "shibu-izakaya-chokkun",
@@ -1478,7 +1506,9 @@
           "category": "Do",
           "date": "2026-12-12",
           "body": "Japan's highest lift-served ski area. Non-skiers can reach the summit bakery by the covered Skylator and a chairlift. Often in cloud, so check the webcam first.",
-          "status": "shortlist"
+          "status": "shortlist",
+          "highlight": true,
+          "image": "https://i.ytimg.com/vi/i-xeZ2NKqbY/oardefault.jpg"
         },
         {
           "id": "shibu-gonki",
@@ -1499,7 +1529,9 @@
           "body": "Shiga Kogen Beer's taproom in a 150-year-old house, near the Snow Monkey Park bus stop. Friday to Sunday, 10:00 to 17:00.",
           "status": "idea"
         }
-      ]
+      ],
+      "country": "Japan",
+      "summary": "Snow monkeys, a village of nine bathhouses and a ride up into Shiga Kogen."
     },
     {
       "id": "shibu-onsen-shiga-kogen",
@@ -1733,7 +1765,8 @@
           "category": "Do",
           "date": "2026-12-14",
           "body": "Campus tour and lunch with some of the staff there, on the invitation of a contact. Meet at Ookayama Station at 12 noon, just outside the ticket gates; the campus is across the street. From Okubo it is Yamanote to Meguro, then the Tokyu Meguro line, about 35 minutes.",
-          "status": "booked"
+          "status": "booked",
+          "highlight": false
         },
         {
           "id": "tokyo-takao",
@@ -1755,7 +1788,8 @@
           "category": "Shop",
           "date": "2026-12-13",
           "body": "Bought a suit and trousers here for the Science Tokyo visit.",
-          "status": "shortlist"
+          "status": "shortlist",
+          "highlight": false
         },
         {
           "id": "tokyo-ginza-itoya",
@@ -1789,7 +1823,9 @@
           "body": "Rooftop view over Shibuya, best booked for sunset.",
           "status": "shortlist"
         }
-      ]
+      ],
+      "country": "Japan",
+      "summary": "Three nights in the city to finish Japan."
     },
     {
       "id": "tokyo-hanoi",
@@ -1874,10 +1910,37 @@
           "lat": 20.2539,
           "lng": 105.975,
           "date": "2026-12-17",
-          "body": "About 2h15 each way by train. The plan was Hoa Lu, the Trang An boats, the Hang Mua climb and Bich Dong Pagoda, getting around by electric scooter.",
-          "status": "booked"
+          "body": "A day trip from Hanoi by train, about 2h15 each way: a boat through the Trang An caves and temples, then the climb to the Lying Dragon lookout at Hang Mua.",
+          "status": "booked",
+          "highlight": true
+        },
+        {
+          "id": "ninh-binh-trang-an",
+          "title": "Trang An boat tour",
+          "category": "See",
+          "lat": 20.2538,
+          "lng": 105.9005,
+          "date": "2026-12-17",
+          "body": "Rowed boats between limestone peaks, through low caves to temples only reachable by water.",
+          "status": "shortlist",
+          "highlight": true,
+          "partOf": "ninh-binh-day-trip"
+        },
+        {
+          "id": "ninh-binh-hang-mua",
+          "title": "Hang Mua lookout",
+          "category": "See",
+          "lat": 20.2295,
+          "lng": 105.9338,
+          "date": "2026-12-17",
+          "body": "A steep stair climb to a stone dragon on the ridge, with the valley below.",
+          "status": "shortlist",
+          "highlight": true,
+          "partOf": "ninh-binh-day-trip"
         }
-      ]
+      ],
+      "country": "Vietnam",
+      "summary": "The Old Quarter, then a day out among the limestone peaks of Ninh Binh."
     },
     {
       "id": "hanoi-halong",
@@ -1949,7 +2012,8 @@
           "image": "https://ak-d.tripcdn.com/images/0356l12000s4mtpjz0CB0_W_1080_0.jpg_.webp",
           "body": "Leaves from Ha Long International Port, back at the same dock 17:00 to 17:15. Buffet lunch is included, drinks are not, and you need your passport and some cash.",
           "date": "2026-12-19",
-          "status": "booked"
+          "status": "booked",
+          "highlight": true
         },
         {
           "id": "halong-vui-fest",
@@ -1967,7 +2031,9 @@
           "body": "Japanese-style mineral hot spring resort about 22 minutes by car from Bai Chay. Bring a swimsuit.",
           "status": "shortlist"
         }
-      ]
+      ],
+      "country": "Vietnam",
+      "summary": "Limestone islands and caves on a day cruise."
     },
     {
       "id": "halong-hanoi",
@@ -2054,7 +2120,8 @@
           "lng": 103.7757,
           "image": "https://images.unsplash.com/photo-1608945065409-52e4a1b99438?q=80&w=1600&auto=format&fit=crop",
           "body": "World's longest three-rope cable car, up to the summit of Fansipan, the 'Roof of Indochina' at 3,143m. A small chance of frost or light snow in December.",
-          "status": "idea"
+          "status": "idea",
+          "highlight": true
         },
         {
           "id": "sapa-coupole-breakfast",
@@ -2087,7 +2154,9 @@
           "body": "North-west Vietnamese cooking with mountain views: salmon or sturgeon hotpot, black chicken, smoked buffalo.",
           "status": "shortlist"
         }
-      ]
+      ],
+      "country": "Vietnam",
+      "summary": "Up north by night train, with the cable car to Fansipan."
     },
     {
       "id": "sapa-laocai",
@@ -2189,7 +2258,9 @@
           "status": "booked"
         }
       ],
-      "spots": []
+      "spots": [],
+      "country": "Vietnam",
+      "summary": "Two days in the old town."
     },
     {
       "id": "hoian-dad",
@@ -2292,7 +2363,9 @@
           "body": "Vinyl cafe, wine bar and clothing store in an old villa in District 1. Listed closing times vary.",
           "status": "idea"
         }
-      ]
+      ],
+      "country": "Vietnam",
+      "summary": "Christmas in Ho Chi Minh City."
     },
     {
       "id": "saigon-dps",
@@ -2351,7 +2424,11 @@
           "category": "Day trip",
           "date": "2026-12-28",
           "status": "booked",
-          "body": "Monkey Forest first, then Tegalalang Rice Terrace, a water purification temple and a waterfall."
+          "body": "A day inland from Seminyak: Monkey Forest first, then Tegalalang Rice Terrace, a water purification temple and a waterfall.",
+          "highlight": true,
+          "lat": -8.5069,
+          "lng": 115.2625,
+          "from": "Seminyak"
         },
         {
           "id": "bali-azul-beach-club",
@@ -2377,11 +2454,15 @@
           "status": "shortlist"
         },
         {
-          "id": "bali-tegalalang-rice-terrace",
-          "title": "Tegalalang Rice Terrace",
+          "id": "bali-ubud-monkey-forest",
+          "title": "Ubud Monkey Forest",
           "category": "See",
-          "image": "https://images.unsplash.com/photo-1559628233-100c798642d4?q=80&w=1600&auto=format&fit=crop",
-          "status": "idea"
+          "image": "https://images.unsplash.com/photo-1709736874521-d95bdf765919?q=80&w=1600&auto=format&fit=crop",
+          "body": "Macaques grab phones, sunglasses and bags, so keep everything zipped away.",
+          "status": "shortlist",
+          "highlight": true,
+          "partOf": "bali-ubud-day-trip",
+          "date": "2026-12-28"
         },
         {
           "id": "bali-gunung-kawi-sebatu",
@@ -2406,12 +2487,14 @@
           "status": "idea"
         },
         {
-          "id": "bali-ubud-monkey-forest",
-          "title": "Ubud Monkey Forest",
+          "id": "bali-tegalalang-rice-terrace",
+          "title": "Tegalalang Rice Terrace",
           "category": "See",
-          "image": "https://images.unsplash.com/photo-1709736874521-d95bdf765919?q=80&w=1600&auto=format&fit=crop",
-          "body": "Macaques grab phones, sunglasses and bags, so keep everything zipped away.",
-          "status": "shortlist"
+          "image": "https://images.unsplash.com/photo-1559628233-100c798642d4?q=80&w=1600&auto=format&fit=crop",
+          "status": "shortlist",
+          "highlight": true,
+          "partOf": "bali-ubud-day-trip",
+          "date": "2026-12-28"
         },
         {
           "id": "bali-tibumana-waterfall",
@@ -2452,7 +2535,9 @@
           "body": "Quieter than the Ubud one, so only worth it if you skip Ubud's. Same rule: hold on to your phone and glasses.",
           "status": "idea"
         }
-      ]
+      ],
+      "country": "Indonesia",
+      "summary": "A day around Ubud for monkeys, rice terraces, a water temple and a waterfall."
     },
     {
       "id": "dps-bne",

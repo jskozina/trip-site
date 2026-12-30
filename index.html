@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F6F3EC">
-<title>Japan &amp; Vietnam</title>
+<title>Japan, Vietnam &amp; Bali</title>
+<meta name="description" content="Snow monkeys to rice terraces: twenty-six nights through Japan, Vietnam and Bali.">
+<meta property="og:title" content="Japan, Vietnam &amp; Bali">
+<meta property="og:description" content="Snow monkeys to rice terraces: twenty-six nights through Japan, Vietnam and Bali.">
+<meta property="og:image" content="https://i.ytimg.com/vi/hlwF3wMVCiA/oardefault.jpg">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -580,6 +584,7 @@ footer{
 }
 </style>
 <link rel="stylesheet" href="/live.css">
+<link rel="stylesheet" href="/highlights.css">
 </head>
 <body>
 <div class="wrap">
@@ -609,6 +614,7 @@ footer{
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="/live-core.js"></script>
 <script src="/live.js"></script>
+<script src="/highlights.js"></script>
 <script>
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
@@ -1235,7 +1241,26 @@ function renderMap(legs){
       .bindPopup(`<div class="map-popup">${img}<strong>${esc(c.title)}</strong><span>${esc(dateRange(c.start,c.end))}</span></div>`);
   });
 
+  // day trips hang off the place they were made from
+  cities.forEach(c => (c.spots||[]).forEach(x => {
+    if(x.category !== 'Day trip' || x.highlight !== true || x.lat == null) return;
+    L.polyline([[c.lat,c.lng],[x.lat,x.lng]], { color:'#B5451B', weight:2, dashArray:'4 5' }).addTo(map);
+    L.circleMarker([x.lat,x.lng], { radius:5, color:'#fff', weight:2, fillColor:'#B5451B', fillOpacity:1 }).addTo(map)
+      .bindPopup(`<div class="map-popup"><strong>${esc(x.title)}</strong><span>Day trip from ${esc(c.title)}</span></div>`);
+  }));
+
   map.fitBounds(latlngs, { padding:[28,28] });
+}
+
+/* after the trip the detail reads day by day, in the order it happened, with everything undated at the end */
+function groupSpotsByDay(spots){
+  const days = {};
+  spots.filter(s => s.date).forEach(s => (days[s.date] = days[s.date] || []).push(s));
+  const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const out = Object.keys(days).sort().map(k => { const x = new Date(k + 'T00:00:00Z'); return { cat:`${DOW[x.getUTCDay()]} ${x.getUTCDate()} ${MON[x.getUTCMonth()]}`, icon:'see', items:days[k] }; });
+  const rest = spots.filter(s => !s.date);
+  if(rest.length) out.push({ cat:'More ideas', icon:'see', items:rest });
+  return out;
 }
 
 function spotBucket(category){
@@ -1355,6 +1380,8 @@ function render(data){
     <div>Cities<b>${cities.length}</b></div>
     <div>Nights<b>${totalNights}</b></div>`;
 
+  const HL = t.mode === 'highlights';
+
   // now-mode
   const today = new Date(); today.setHours(0,0,0,0);
   const dep = t.depart ? d(t.depart) : null;
@@ -1362,13 +1389,14 @@ function render(data){
   if(window.TripCore){                      // the live clock decides where we are, so a travel day does not jump ahead
     try{ const st = TripCore.resolveNow(TripCore.buildModel(data), Date.now()); if(st.kind === 'city') current = st.leg; }catch(e){}
   }
+  if(HL) current = undefined;
   const bar = $('statusBar');
   if(current){
     bar.hidden = false; bar.classList.add('live');
     const left = Math.max(0, Math.round((d(current.end)-today)/86400000));
     $('statusNum').textContent = current.title;
     $('statusLbl').textContent = `now · ${left} night${left===1?'':'s'} to go`;
-  } else if(dep && today < dep){
+  } else if(!HL && dep && today < dep){
     bar.hidden = false;
     const days = Math.round((dep-today)/86400000);
     $('statusLbl').textContent = `day${days===1?'':'s'} until ${cities[0] ? cities[0].title : 'departure'}`;
@@ -1419,9 +1447,9 @@ function render(data){
     const isNow = current && current.id === l.id;
     const lt = l.tz ? localTime(l.tz) : null;
     const staysHtml = (l.stays||[]).map(s => itemCard(s,'stay',l.title,true)).join('');
-    const spotGroups = groupSpotsByCategory(l.spots||[]);
+    const spotGroups = HL ? groupSpotsByDay(l.spots||[]) : groupSpotsByCategory(l.spots||[]);
     const spotsHtml = spotGroups.map(g => `
-        <p class="subgrp-label">${svgIcon(g.cat.toLowerCase(),13)}${esc(g.cat)}<span class="cnt">${g.items.length}</span>${g.items.length>1?'<span class="swipe">Swipe →</span>':''}</p>
+        <p class="subgrp-label">${svgIcon(g.icon || g.cat.toLowerCase(),13)}${esc(g.cat)}<span class="cnt">${g.items.length}</span>${g.items.length>1?'<span class="swipe">Swipe →</span>':''}</p>
         <div class="card-grid">${g.items.map(s => itemCard(s,'spot',l.title)).join('')}</div>
       `).join('');
     const mapId = `legmap-${esc(l.id)}`;
@@ -1450,7 +1478,7 @@ function render(data){
           ${l.body ? `<p class="body-text">${esc(l.body)}</p>` : ''}
         </div>
         ${staysHtml ? `<p class="grp-label">Sleeping</p>${staysHtml}` : ''}
-        ${spotsHtml ? `<p class="grp-label">Eat, see, do</p><div class="mini-map" id="${mapId}"></div>${spotsHtml}` : ''}
+        ${spotsHtml ? `<p class="grp-label">${HL ? 'Day by day' : 'Eat, see, do'}</p><div class="mini-map" id="${mapId}"></div>${spotsHtml}` : ''}
         <div class="row"><a class="lnk" href="${mapLink(l)}" target="_blank" rel="noopener">Open in Maps</a></div>
       </div>
     </section>`);
@@ -1548,7 +1576,11 @@ async function boot(){
     document.title = document.title + ' (private)';
   }
   render(data);
-  if(window.TripLive) TripLive.init(data);
+  const highlights = (data.trip||{}).mode === 'highlights' && window.TripHighlights;
+  if(highlights){
+    TripHighlights.init(data, { open: PRIVATE_MODE, onOpen: () => requestAnimationFrame(fitCalLabels) });
+    if(window.TripLive) TripLive.init(data, { onPhotos: TripHighlights.setPhotos, onVideos: TripHighlights.setVideos });
+  } else if(window.TripLive) TripLive.init(data);
 }
 
 $('calendar').addEventListener('click', e => {
