@@ -71,7 +71,7 @@ legs: [ leg | transit ]
 
 ## Highlights front page
 
-`trip.mode: "highlights"` (set on 30 Dec 2026, after the trip) swaps the live map for a highlights page: a video hero, the route map, one chapter per city leg in trip order, then the full calendar and leg cards folded under "The full itinerary, day by day" (open by default on `/james`). Remove `trip.mode` to get the live view back. Code is `highlights.js` + `highlights.css`. It may become a sign-up landing page later; don't add any sign-up wording or buttons until asked.
+`trip.mode: "highlights"` (set on 30 Dec 2026, after the trip) swaps the live map for a highlights page: a video hero, the route map, one chapter per city leg in trip order, then the full calendar and leg cards folded under "The full itinerary, day by day" (open by default on `/james`). Remove `trip.mode` to get the live view back. Code is `highlights.js` + `highlights.css`. Don't add calls to action or forms until asked.
 
 - `trip.tagline` is the line under the title. `trip.heroVideo` is the YouTube link in the hero (`trip.heroTitle` is its label if it is not in `videos`).
 - City legs take `country` and `summary` (one plain factual sentence).
